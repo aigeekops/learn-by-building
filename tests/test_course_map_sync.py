@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import unittest
 
@@ -14,6 +15,10 @@ class CourseMapSyncTests(unittest.TestCase):
         self.assertEqual(second.count(SYNC.START),1)
         self.assertEqual(second.count('id="course-map-status-style"'),1)
         for content in ['KEEP MAP','KEEP COURSEWARE','KEEP RECORD ENGINE']:self.assertIn(content,second)
+        raw=second.split('const cmsOfficialLinks=',1)[1]
+        links,_=json.JSONDecoder().raw_decode(raw)
+        self.assertEqual(links['cs50p']['lesson'],'https://cs50.harvard.edu/python/weeks/0/')
+        self.assertEqual(links['cs50p']['assignment'][1],'https://cs50.harvard.edu/python/psets/0/tip/')
 
     def test_unrecognized_page_is_rejected(self):
         with self.assertRaises(ValueError):SYNC.transform('<html><body>other page</body></html>')

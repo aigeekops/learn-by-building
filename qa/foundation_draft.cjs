@@ -100,7 +100,7 @@ const output=path.join(path.dirname(draft),'foundation-qa');fs.mkdirSync(output,
       const entrance=page.locator(`#lbb-node-detail [data-action="course"][data-value="${c.id}"]`);
       const lessons=data.lessons.filter(l=>l.course===c.id),row=page.locator('#lbb-node-detail .course-row').filter({has:page.locator(`[data-action="course"][data-value="${c.id}"]`)});
       assert.equal(await entrance.count(),1,`${width} ${mode} ${c.id}: local entrance`);
-      assert.equal((await entrance.innerText()).trim(),'进入本站课件 →');
+      assert.equal((await entrance.innerText()).trim(),'本站补充 →');
       const cardText=await row.innerText();
       assert.match(cardText,new RegExp(lessons.length+'\\s*(?:讲|节)'),`${width} ${mode} ${c.id}: actual lesson count`);
       assert.doesNotMatch(cardText,/本站后续课程规划/);

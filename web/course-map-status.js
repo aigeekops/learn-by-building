@@ -1,15 +1,16 @@
 /* Derive map content availability from authored lessons, never from learning progress. */
+  const cmsOfficialLinks=__CMS_OFFICIAL_LINKS__;
   const cmsRobotics={mit2007:['mechanics','机械'],modern:['kinematics','运动学'],pid:['control','PID'],kalman:['estimation','状态估计'],ros:['ros','ROS 2']};
   const cmsSummaries={mechanics:'齿轮传动 · 电机负载 · 孔轴配合',kinematics:'坐标变换 · 两连杆正逆运动学',control:'比例反馈 · 离散 PID · 条件积分',estimation:'测量噪声 · Kalman 更新 · 假设检查',ros:'消息 · TF · 回放 · 仿真时钟'};
   let cmsCatalog={};
   function cmsCourse(id){
     const c=courses[id];
     const robotic=cmsRobotics[id],topic=robotic&&globalThis.RoboticsFoundationData?.topics.find(t=>t.id===robotic[0]);
-    if(topic&&c)return {id,kind:'authored',family:'robotics',count:topic.lessons.length,label:topic.lessons.length+' 课已整理',titles:topic.lessons.map(l=>l.title),summary:cmsSummaries[topic.id],first:topic.lessons[0]?.id,action:'rf-open'};
+    if(topic&&c)return {id,kind:'authored',family:'robotics',count:topic.lessons.length,label:topic.lessons.length+' 课已整理',titles:topic.lessons.map(l=>l.title),summary:cmsSummaries[topic.id],first:topic.lessons[0]?.id};
     const items=typeof aidData!=='undefined'?aidData.lessons.filter(l=>l.course===id):[];
     if(items.length&&c){
       const definition=aidData.courses.find(x=>x.id===id),scheduled=definition?.scheduled?.length?aidDirectory(definition).filter(l=>!l.available):[],pendingCount=scheduled.length;
-      return {id,kind:'authored',family:c.extensionTeaching?'extension':c.applicationTeaching?'application':c.foundationTeaching?'foundation':'ai',count:items.length,pendingCount,pendingTitles:scheduled.map(l=>l.title),label:pendingCount?items.length+'讲已更新 · '+pendingCount+'讲待更新':items.length+'讲已整理',titles:items.map(l=>l.title),summary:expansionById[id]?.summary||c.title,first:items[0].id,action:'aid-open'};
+      return {id,kind:'authored',family:c.extensionTeaching?'extension':c.applicationTeaching?'application':c.foundationTeaching?'foundation':'ai',count:items.length,pendingCount,pendingTitles:scheduled.map(l=>l.title),label:pendingCount?items.length+'讲已更新 · '+pendingCount+'讲待更新':items.length+'讲已整理',titles:items.map(l=>l.title),summary:expansionById[id]?.summary||c.title,first:items[0].id};
     }
     const original=typeof teachingUnits!=='undefined'?teachingUnits[id]:[];
     if(c?.localTeaching&&original?.length)return {id,kind:'prerequisite',count:original.length,label:original.length+' 个前置练习',titles:original.map(l=>l.title),summary:expansionById[id]?.summary||c.title};
@@ -121,6 +122,15 @@
       note.innerHTML=(foundation?'<span class="cms-foundation-group">'+foundation+'</span>':'')+(application?'<span class="cms-application-group">'+application+'</span>':'')+(robotics?'<span class="cms-robot-group">'+robotics+'</span>':'')||'从地图进入已有前置练习，后续课程按计划补充。';
     }
   }
+  function cmsOfficialAction(label,url,primary=false){
+    const action=document.createElement('a');
+    action.className=primary?'button primary':'button';
+    action.href=url;
+    action.target='_blank';
+    action.rel='noopener noreferrer';
+    action.textContent=label+' ↗';
+    return action;
+  }
   function cmsPaintDetail(){
     const detail=main.querySelector('#lbb-node-detail');if(!detail||detail.hidden)return;
     for(const row of detail.querySelectorAll('.course-row')){
@@ -131,15 +141,25 @@
       row.dataset.contentStatus=info.kind;
       row.dataset.cmsCourse=info.id;row.dataset.lessonCount=String(info.count);
       row.dataset.pendingCount=String(info.pendingCount||0);
+      const actions=entry.closest('.row');if(!actions)continue;
       if(info.family==='foundation'&&!row.querySelector('[data-action="fid-motion"]')){
-        const actions=entry.closest('.row');if(actions){const motion=document.createElement('span');motion.innerHTML=button(['cs50p','tools'].includes(info.id)?'逐步查看执行过程':'查看图示与计算','fid-motion',info.first);actions.insertBefore(motion.firstElementChild,entry.nextSibling);}
+        entry.insertAdjacentHTML('afterend',button(['cs50p','tools'].includes(info.id)?'逐步查看执行过程':'查看图示与计算','fid-motion',info.first));
       }
       if(info.family==='application'&&!row.querySelector('[data-action="app-demo"]')){
-        const actions=entry.closest('.row');if(actions){const demo=document.createElement('span');demo.innerHTML=button('逐步检查案例','app-demo',info.first);actions.insertBefore(demo.firstElementChild,entry.nextSibling);}
+        entry.insertAdjacentHTML('afterend',button('逐步检查案例','app-demo',info.first));
       }
-      if(info.kind!=='authored'||!info.first||row.querySelector('[data-cms-first]'))continue;
-      const actions=entry.closest('.row');if(!actions)continue;
-      const first=document.createElement('button');first.type='button';first.className='button cms-first-lesson';first.dataset.action=info.action;first.dataset.value=info.first;first.dataset.cmsFirst=info.id;first.textContent='开始第一课 →';actions.append(first);
+      const official=cmsOfficialLinks[info.id];
+      if(!official||actions.querySelector('[data-cms-start]'))continue;
+      entry.textContent='本站补充 →';
+      entry.classList.remove('primary');
+      const start=cmsOfficialAction('开始学习',official.lesson,true);
+      start.dataset.cmsStart=info.id;
+      actions.prepend(start);
+      if(official.assignment){
+        const assignment=cmsOfficialAction(...official.assignment);
+        assignment.dataset.cmsAssignment=info.id;
+        start.after(assignment);
+      }
     }
   }
   const cmsOldMap=renderMap,cmsOldDetail=renderNodeDetail,cmsOldFilter=filterMap;

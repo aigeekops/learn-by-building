@@ -8,18 +8,34 @@ import os
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parent.parent
 DEFAULT=ROOT.parents[1]/'output/learning-unified-20261108/index.html'
 START='/* COURSE_MAP_STATUS_START */'
 END='/* COURSE_MAP_STATUS_END */'
 
+def official_links():
+    links=json.loads((ROOT/'config/official_learning_links.json').read_text())
+    for course,entry in links.items():
+        urls=[entry['lesson']]
+        if 'assignment' in entry:
+            label,url=entry['assignment']
+            if not label.strip():raise ValueError('原课练习缺少名称：'+course)
+            urls.append(url)
+        for url in urls:
+            target=urlsplit(url)
+            if target.scheme!='https' or not target.hostname or target.username is not None:
+                raise ValueError('原课入口必须为公开 HTTPS 链接：'+course)
+    return links
+
 def transform(html):
     html=re.sub(re.escape(START)+r'.*?'+re.escape(END)+r'\n?','',html,flags=re.S)
     html=re.sub(r'<style id="course-map-status-style">.*?</style>\n?','',html,flags=re.S)
     marker='  const lessonInfo = {'
     if html.count(marker)!=1 or '  function renderMap(){' not in html:raise ValueError('未找到唯一地图结构，停止同步')
-    source=(ROOT/'web/course-map-status.js').read_text()
+    payload=json.dumps(official_links(),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+    source=(ROOT/'web/course-map-status.js').read_text().replace('__CMS_OFFICIAL_LINKS__',payload)
     html=html.replace(marker,START+'\n'+source+'\n'+END+'\n'+marker,1)
     css=(ROOT/'web/course-map-status.css').read_text()
     return html.replace('</head>','<style id="course-map-status-style">'+css+'</style>\n</head>',1)

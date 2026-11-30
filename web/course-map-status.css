@@ -5,7 +5,6 @@
 #lbb-course-prototype .cms-robot-chip small{font-size:10px;color:#9784a8}
 #lbb-course-prototype .cms-robot-chip:hover,#lbb-course-prototype .cms-robot-chip:focus-visible{border-color:#9270b5;background:#eee6f8;outline-offset:2px}
 #lbb-course-prototype .is-authored-course .atlas-course-phase>span:first-child{color:#52766c;font-weight:650}
-#lbb-course-prototype .cms-first-lesson{border-color:#cdbce0;color:#6a4a8c}
 #lbb-course-prototype .cms-pending-count{color:#85818d;font-weight:500}
 #lbb-course-prototype .cms-map-audit{position:relative;flex:none;font-size:10px;color:#69517e}
 #lbb-course-prototype .cms-map-audit summary{cursor:pointer;padding:7px 9px;border:1px solid #ded5eb;border-radius:7px;background:#faf8fd;white-space:nowrap}

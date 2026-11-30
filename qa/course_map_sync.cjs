@@ -25,7 +25,7 @@ const expected={mit2007:['mechanics',3,'rf-gears'],modern:['kinematics',3,'rf-tr
    }
    for(const [id,[topic,count,first]] of Object.entries(expected)){
     const card=page.locator(`.atlas-course-node[data-map-key="${id}"]`);assert.equal(await card.getAttribute('data-content-status'),'authored');assert.equal(await card.getAttribute('data-lesson-count'),String(count));assert.match(await card.locator('.atlas-course-phase').innerText(),new RegExp(count+' 课已整理'));
-    await card.click();await page.locator(`[data-cms-first="${id}"]`).click();await page.locator(`[data-rf-lesson="${first}"]`).waitFor();
+    await card.click();await page.locator(`#lbb-node-detail [data-action="course"][data-value="${id}"]`).click();await page.locator('#lbb-main [data-rf-action="open"]').first().click();await page.locator(`[data-rf-lesson="${first}"]`).waitFor();
     await page.locator('[data-rf-action="course"]').click();await page.locator('#lbb-main [data-action="map"]').first().click();
    }
    await page.locator('#lbb-map-search').fill('孔轴配合');assert.ok(!(await page.locator('.atlas-course-node[data-map-key="mit2007"]').getAttribute('class')).includes('is-dimmed'));await page.locator('#lbb-map-search').fill('');

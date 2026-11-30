@@ -1,0 +1,102 @@
+{
+  "cs50p": {
+    "lesson": "https://cs50.harvard.edu/python/weeks/0/",
+    "assignment": ["Tip Calculator 原题", "https://cs50.harvard.edu/python/psets/0/tip/"]
+  },
+  "tools": {
+    "lesson": "https://missing.csail.mit.edu/2026/course-shell/",
+    "assignment": ["原课练习", "https://missing.csail.mit.edu/2026/course-shell/#exercises"]
+  },
+  "linear": {
+    "lesson": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/",
+    "assignment": ["原课作业要求", "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/assignments/"]
+  },
+  "probability": {
+    "lesson": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class04-prep-a.pdf",
+    "assignment": ["课堂原题", "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class04_pset_pdf/"]
+  },
+  "cs229": {
+    "lesson": "https://see.stanford.edu/materials/aimlcs229/cs229-notes1.pdf",
+    "assignment": ["作业原题", "https://see.stanford.edu/materials/aimlcs229/problemset1.pdf"]
+  },
+  "d2l": {
+    "lesson": "https://zh.d2l.ai/chapter_preliminaries/ndarray.html",
+    "assignment": ["教材习题", "https://zh.d2l.ai/chapter_preliminaries/ndarray.html#id8"]
+  },
+  "cme295": {
+    "lesson": "https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf",
+    "assignment": ["期中原题", "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf"]
+  },
+  "cs336": {
+    "lesson": "https://github.com/stanford-cs336/lectures/blob/main/lecture_01.py",
+    "assignment": ["作业原题", "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf"]
+  },
+  "hfagents": {
+    "lesson": "https://huggingface.co/learn/agents-course/en/unit1/what-are-agents",
+    "assignment": ["原课测验", "https://huggingface.co/learn/agents-course/en/unit1/quiz1"]
+  },
+  "cs146s": {
+    "lesson": "https://docs.google.com/presentation/d/1uztIhjHAG6O_9QOD1N_3wdhwhABml1fANXEN2dGwdbg/edit",
+    "assignment": ["作业原题", "https://github.com/mihail911/modern-software-dev-assignments/blob/master/week1/assignment.md"]
+  },
+  "cs231n": {
+    "lesson": "https://cs231n.stanford.edu/slides/2025/lecture_2.pdf",
+    "assignment": ["作业原题", "https://cs231n.github.io/assignments2025/assignment1/"]
+  },
+  "fsdl": {
+    "lesson": "https://fullstackdeeplearning.com/course/2022/lecture-1-course-vision-and-when-to-use-ml/",
+    "assignment": ["原课实验", "https://fullstackdeeplearning.com/course/2022/lab-0-overview/"]
+  },
+  "cs234": {
+    "lesson": "https://web.stanford.edu/class/cs234/slides/lecture1post.pdf",
+    "assignment": ["作业原题", "https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf"]
+  },
+  "arduino": {
+    "lesson": "https://toptechboy.com/arduino-tutorial-2-understanding-how-light-emitting-diodes-leds-work/"
+  },
+  "mit2007": {
+    "lesson": "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/resources/mit2_007s09_lec13/",
+    "assignment": ["作业原题", "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/resources/mit2_007s09_hw03/"]
+  },
+  "modern": {
+    "lesson": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/",
+    "assignment": ["原书习题", "https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=135"]
+  },
+  "pid": {
+    "lesson": "https://www.youtube.com/watch?v=wkfEZmsQqiA"
+  },
+  "kalman": {
+    "lesson": "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python/blob/master/03-Gaussians.ipynb"
+  },
+  "ros": {
+    "lesson": "https://github.com/ros2/ros2_documentation/blob/jazzy/source/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.rst",
+    "assignment": ["官方实操", "https://github.com/ros2/ros2_documentation/blob/jazzy/source/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.rst#2-write-the-publisher-node"]
+  },
+  "bonn": {
+    "lesson": "https://www.youtube.com/watch?v=IVTV7vJgIkU"
+  },
+  "manipulation": {
+    "lesson": "https://manipulation.mit.edu/pick.html#monogram",
+    "assignment": ["原书习题", "https://github.com/RussTedrake/manipulation/blob/master/book/pick/exercises/07_rigid_transforms.ipynb"]
+  },
+  "nav2": {
+    "lesson": "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/",
+    "assignment": ["官方实操", "https://docs.nav2.org/jazzy/tutorials/general_tutorials/adding_a_nav2_task_server/"]
+  },
+  "moveit": {
+    "lesson": "https://moveit.picknik.ai/main/doc/examples/robot_model_and_robot_state/robot_model_and_robot_state_tutorial.html",
+    "assignment": ["官方实操", "https://moveit.picknik.ai/main/doc/tutorials/quickstart_in_rviz/quickstart_in_rviz_tutorial.html"]
+  },
+  "lerobot": {
+    "lesson": "https://huggingface.co/docs/lerobot/lerobot-dataset-v3",
+    "assignment": ["官方实操", "https://huggingface.co/docs/lerobot/using_dataset_tools"]
+  },
+  "cs224r": {
+    "lesson": "https://cs224r.stanford.edu/slides/02_cs224r_imitation_2026.pdf",
+    "assignment": ["作业原题", "https://cs224r.stanford.edu/material/hw1/CS224R_2026_Homework_1.pdf"]
+  },
+  "underactuated": {
+    "lesson": "https://underactuated.mit.edu/acrobot.html",
+    "assignment": ["原书习题", "https://github.com/RussTedrake/underactuated/blob/master/book/acrobot/exercises/cartpole_balancing.ipynb"]
+  }
+}

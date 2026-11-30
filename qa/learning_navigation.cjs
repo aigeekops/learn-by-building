@@ -1,15 +1,25 @@
 // Isolated browser-history regression. Build first; never use a saved browser profile.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const officialLinks=require('../config/official_learning_links.json');
+const catalog=require('../config/learning_app_catalog.json');
 const build=path.resolve(process.env.NAVIGATION_BUILD||'/tmp/pam-navigation-build-20261108');
 const cases=[['cme295','a3','authored'],['cs50p','plan-cs50p','authored'],['fsdl','plan-fsdl','authored'],['mit2007','plan-mit2007','robotics'],['cs231n','plan-cs231n','authored'],['nav2','plan-nav2','authored'],['linear','plan-linear','authored']];
+const startExample=officialLinks.cs50p;
+const exampleDestinations=[startExample.lesson,startExample.assignment[1]];
 (async()=>{
  const server=http.createServer((req,res)=>{const file=path.resolve(build,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!file.startsWith(build+path.sep)){res.writeHead(403).end();return;}try{res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html');res.end(fs.readFileSync(file));}catch{res.writeHead(404).end();}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch({headless:true}),results=[];
+ const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}),results=[];
  try{for(const source of [origin+'/index.html','file://'+build+'/standalone.html'])for(const width of [1440,390]){
   const ctx=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];
-  p.on('pageerror',e=>errors.push(e.message));await p.route(/^https?:/,r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+  p.on('pageerror',e=>errors.push(e.message));
+  await ctx.route(/^https?:/,r=>{
+   const url=r.request().url();
+   if(url.startsWith(origin+'/'))return r.continue();
+   if(exampleDestinations.includes(url))return r.fulfill({body:'Official destination'});
+   return r.abort();
+  });
   const base=source+'?integration-qa=nav-'+width+'-'+Date.now();
   const view=async v=>p.waitForFunction(v=>document.querySelector('#lbb-course-prototype')?.dataset.view===v,v);
   const location=()=>p.evaluate(()=>({hash:location.hash,length:history.length,state:history.state,title:document.querySelector('#lbb-main h1')?.textContent,tab:document.querySelector('#lbb-main [role="tab"][aria-selected="true"]')?.id}));
@@ -19,6 +29,31 @@ const cases=[['cme295','a3','authored'],['cs50p','plan-cs50p','authored'],['fsdl
   await p.goto('data:text/html,<h1>Previous site</h1>');await p.goto(base);await view('map');
   assert.equal((await location()).hash,'#learn/map');
   const initial=await p.evaluate(()=>LBBLearningEngine.backup());
+  await click('.learning-atlas [data-action="node"][data-value="plan-cs50p"]');
+  for(const [selector,url] of [['[data-cms-start="cs50p"]',startExample.lesson],['[data-cms-assignment="cs50p"]',startExample.assignment[1]]]){
+   const [popup]=await Promise.all([p.waitForEvent('popup'),p.locator(selector).click()]);
+   await popup.waitForURL(url);
+   await popup.close();
+   assert.equal((await location()).hash,'#learn/map');
+  }
+  await click('#atlas-expand-control');
+  for(const [id,expected] of Object.entries(officialLinks)){
+   const course=catalog.find(item=>item.id===id);
+   assert.ok(course,`${id}: the original learning entry belongs to a map course`);
+   const node=course.node||'plan-'+id;
+   await click(`.learning-atlas [data-action="node"][data-value="${node}"]`);
+   const row=p.locator(`#lbb-node-detail .course-row[data-cms-course="${id}"]`);
+   const start=row.locator('.row > a.button.primary:first-child[data-cms-start]');
+   assert.equal(await start.getAttribute('href'),expected.lesson,id);
+   assert.equal(await start.getAttribute('rel'),'noopener noreferrer',id);
+   const supplement=row.locator('button[data-action="course"]');
+   assert.equal(await supplement.textContent(),'本站补充 →',id);
+   assert.doesNotMatch(await supplement.getAttribute('class'),/\bprimary\b/,id);
+   const assignment=row.locator('a[data-cms-assignment]');
+   if(expected.assignment)assert.equal(await assignment.getAttribute('href'),expected.assignment[1],id);
+   else assert.equal(await assignment.count(),0,id);
+  }
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   for(const [id,node,kind] of cases){
    await course(id,node);const directory=await location();assert.equal(directory.hash,'#learn/course/'+id);
    await click('#lbb-breadcrumbs [data-action="course"]');assert.equal((await location()).length,directory.length);
@@ -69,7 +104,7 @@ const cases=[['cme295','a3','authored'],['cs50p','plan-cs50p','authored'],['fsdl
   const saved=await p.evaluate(()=>LBBLearningEngine.backup());await map();await p.goBack();await view('lesson');await p.goForward();await view('map');await p.reload();await view('map');
   assert.deepEqual((await p.evaluate(()=>LBBLearningEngine.backup())).tables,saved.tables,'restoration must not log activity for an adopted route');
   const retained=await p.evaluate(key=>JSON.parse(localStorage.getItem(key+':focus-v2')),seeded.key);assert.equal(retained.key,seeded.focus.key);assert.equal(retained.seconds,17);assert.equal(retained.running,false);
-  assert.deepEqual(errors,[]);results.push({source:source.startsWith('file:')?'standalone-file':'http-assets',width,courses:cases.length,errors});await ctx.close();
+  assert.deepEqual(errors,[]);results.push({source:source.startsWith('file:')?'standalone-file':'http-assets',width,courses:cases.length,officialEntries:Object.keys(officialLinks).length,errors});await ctx.close();
  }
  console.log(JSON.stringify(results,null,2));
  }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

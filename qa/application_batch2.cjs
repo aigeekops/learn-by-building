@@ -112,7 +112,7 @@ let current='starting';
    const point=page.locator(`.learning-atlas [data-action="node"][data-value="${node}"]`).first();assert.equal(await point.getAttribute('data-lesson-count'),'8');
    await point.click();const row=page.locator(`#lbb-node-detail .course-row[data-cms-course="${id}"]`);assert.equal(await row.getAttribute('data-lesson-count'),'8');assert.equal(await row.getAttribute('data-content-status'),'authored');
    await row.locator('[data-action="course"]').click();await page.locator(`.aid-course-overview[data-aid-course="${id}"]`).waitFor();assert.equal(await page.locator('.aid-course-unit').count(),8);
-   await map(mode);await point.click();await page.locator(`#lbb-node-detail [data-cms-first="${id}"]`).click();await page.locator(`[data-aid-lesson="${module.lessons[0].id}"]`).waitFor();assert.equal(await page.locator('[data-action="aid-play"]').getAttribute('aria-pressed'),'false');
+   await map(mode);await point.click();await page.locator(`#lbb-node-detail [data-action="course"][data-value="${id}"]`).click();await page.locator('#lbb-main [data-action="aid-open"]').first().click();await page.locator(`[data-aid-lesson="${module.lessons[0].id}"]`).waitFor();assert.equal(await page.locator('[data-action="aid-play"]').getAttribute('aria-pressed'),'false');
   }}
   current='existing course regressions';await page.setViewportSize({width:1440,height:1000});
   await page.goto(url({foundation:'cs50p',lesson:'cs50p-functions'}));await page.locator('#aid-tab-lab').click();await page.locator('#fid-motion-scene .fid-execution').waitFor();assert.equal(await page.locator('#fid-motion-scene').getAttribute('data-frame'),'cs50p-functions:0');assert.equal(await page.locator('[data-aid-line].is-active').count(),1);

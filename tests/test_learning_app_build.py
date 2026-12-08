@@ -63,6 +63,11 @@ class LearningAppBuildTests(unittest.TestCase):
 
     def test_practicum_is_built_with_the_site_and_promoted_once(self):
         direct = self.site / 'ai-engineering'
+        html = (self.site / 'index.html').read_text()
+        nav = re.search(r'<nav aria-label="全站导航">(.*?)</nav>', html, re.S).group(1)
+        entry = 'href="./ai-engineering/index.html#/studio"'
+        self.assertEqual(nav.count(entry), 1)
+        self.assertGreater(nav.index(entry), nav.index('data-action="projects"'))
         self.assertIn('<meta name="lbb-home" content="../index.html">', (direct / 'index.html').read_text())
         self.assertIn('studio_solution_agent.py', (direct / 'practicum-files.js').read_text())
         self.assertTrue((direct / 'runtime/python-root.tar.gz').is_file())

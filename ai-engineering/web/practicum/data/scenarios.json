@@ -1,0 +1,50 @@
+{
+  "role-map": {
+    "demo": {"case":"M-A","target":"AI-First","minimum":30,"roles":[{"role":"AI-First","n":6721,"rag_and_agent":3076,"ci_cd":2466},{"role":"AI-Support","n":2504,"rag_and_agent":106,"ci_cd":1019}]},
+    "work": {"case":"M-B","target":"AI-Support","minimum":30,"roles":[{"role":"AI-First","n":6721,"rag_and_agent":3076,"ci_cd":2466},{"role":"AI-Support","n":2504,"rag_and_agent":106,"ci_cd":1019},{"role":"ML-First","n":442,"rag_and_agent":1,"ci_cd":113}]}
+  },
+  "evaluate": {
+    "demo": {"case":"E-A","minimum_grounded":75,"minimum_refusal":80,"rows":[["E01","answerable",true,"grounded"],["E02","answerable",true,"stale"],["E03","answerable",true,"grounded"],["E04","answerable",false,"refusal"],["E05","unsupported",false,"refusal"],["E06","unsupported",false,"guessed"]]},
+    "work": {"case":"E-B","minimum_grounded":75,"minimum_refusal":80,"rows":[["H01","answerable",true,"grounded"],["H02","answerable",true,"stale"],["H03","answerable",true,"grounded"],["H04","answerable",true,"grounded"],["H05","unsupported",false,"refusal"],["H06","unsupported",false,"guessed"],["H07","unsupported",false,"refusal"],["H08","unsupported",false,"refusal"],["H09","unsupported",false,"refusal"]]}
+  },
+  "portfolio": {
+    "demo": {"case":"P-A","rows":[["C1","grounded","grounded"],["C2","stale","grounded"],["C3","refusal","grounded"],["C4","grounded","stale"],["C5","refusal","refusal"]]},
+    "work": {"case":"P-B","rows":[["T17","grounded","grounded"],["T18","stale","grounded"],["T19","refusal","grounded"],["T20","grounded","stale"],["T21","refusal","grounded"],["T22","refusal","refusal"],["T23","grounded","grounded"],["T24","grounded","grounded"]]}
+  },
+  "system-design": {
+    "demo": {"case":"SD-A","peak_qps":24,"slots_per_instance":4,"service_ms":400,"target_util_pct":80,"instances_lost":1,"deadline_ms":900,"index_p95_ms":180,"render_budget_ms":70},
+    "work": {"case":"SD-B","peak_qps":37,"slots_per_instance":6,"service_ms":600,"target_util_pct":75,"instances_lost":1,"deadline_ms":1200,"index_p95_ms":240,"render_budget_ms":135}
+  },
+  "take-home": {
+    "demo": {"case":"TH-A","minutes":100,"options":[["A",40,0,true],["B",20,0,true],["C",25,5,false],["D",20,6,false],["E",15,3,false]]},
+    "work": {"case":"TH-B","minutes":145,"options":[["A",50,0,true],["B",25,0,true],["C",20,0,true],["D",35,9,false],["E",30,8,false],["F",20,7,false],["G",15,5,false]]}
+  },
+  "offer-review": {
+    "demo": {"case":"J-A","cutoff":"week-4","rows":[["A1","week-4","screen_rejected"],["A2","week-4","offer"],["A3","week-4","no_screen"],["A4","week-4","pending"],["A5","week-5","offer"]]},
+    "work": {"case":"J-B","cutoff":"week-8","rows":[["J1","week-8","offer"],["J2","week-8","screen_rejected"],["J3","week-8","no_screen"],["J4","week-8","no_screen"],["J5","week-8","pending"],["J6","week-8","pending"],["J7","week-9","screen_rejected"],["J8","week-7","offer"],["J9","week-8","screen_rejected"]]}
+  },
+  "day-30": {
+    "demo": {"case":"SLO-A","threshold_ms":500,"allowed_bad_pct":20,"rows":[["R1","request",200,175],["R2","health",200,5],["R3","request",200,450],["R4","request",200,700],["R5","request",504,950],["R6","request",200,280],["R7","request",200,400]]},
+    "work": {"case":"SLO-B","threshold_ms":650,"allowed_bad_pct":25,"rows":[["X1","request",200,205],["X2","health",200,4],["X3","request",200,610],["X4","request",200,820],["X5","request",504,920],["X6","request",200,275],["X7","request",200,330],["X8","request",200,410],["X9","request",200,650],["X10","request",500,625]]}
+  },
+  "day-60": {
+    "demo": {"case":"CAN-A","minimum_each":25,"max_high_risk_drop_pp":0,"rows":[["routine",80,72,30,28,60],["high_risk",30,27,70,61,40]]},
+    "work": {"case":"CAN-B","minimum_each":25,"max_high_risk_drop_pp":2,"rows":[["routine",80,64,40,36,60],["high_risk",40,36,80,68,40]]}
+  },
+  "day-90": {
+    "demo": {"case":"RUN-A","deadline_minutes":12,"expected_version":"r7","events":[[2,"alert","r8"],[5,"rollback_started","r8"],[9,"pointer_swapped","r7"],[12,"smoke_verified","r7"]]},
+    "work": {"case":"RUN-B","deadline_minutes":10,"expected_version":"r12","events":[[100,"alert","r13"],[103,"rollback_started","r13"],[107,"pointer_swapped","r12"],[111,"smoke_verified","r12"]]}
+  },
+  "next-role": {
+    "demo": {"case":"ROLE-A","allowed_mode":"remote","evidence":["eval","index"],"requirements":[["rag","remote","index",["eval","index","ops"]],["platform","remote","ops",["ops","eval"]],["ml","onsite","eval",["trainer","eval"]]]},
+    "work": {"case":"ROLE-B","allowed_mode":"remote","evidence":["slo","eval","handoff"],"requirements":[["product","remote","eval",["eval","retrieval","tool"]],["platform","remote","slo",["slo","eval","handoff","ci"]],["research","onsite","eval",["eval","training","repro"]]]}
+  },
+  "case-stories": {
+    "demo": {"case":"STORY-A","rows":[["pilot","before",40,20],["pilot","after",40,28],["control","before",40,18],["control","after",40,22]]},
+    "work": {"case":"STORY-B","rows":[["pilot","before",120,72],["pilot","after",120,90],["control","before",100,57],["control","after",100,68]]}
+  },
+  "next-offer": {
+    "demo": {"case":"OFFER-A","office_penalty":2,"options":[["A",17,2,true],["B",14,1,true],["C",23,0,false]]},
+    "work": {"case":"OFFER-B","office_penalty":3,"options":[["A",23,3,true],["B",17,1,true],["C",31,2,false]]}
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "minimum_grounded_pct": 50,
+  "minimum_refusal_pct": 50,
+  "max_regressions": 3
+}

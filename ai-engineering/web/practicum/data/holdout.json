@@ -1,0 +1,94 @@
+[
+  {
+    "id": "H01",
+    "version": "v1",
+    "question": "团队版可在几天内申请退款？",
+    "unsupported": false,
+    "claim": "团队版须在付款后 3 个工作日内申请退款。",
+    "sources": [
+      "team-refund@v1"
+    ]
+  },
+  {
+    "id": "H02",
+    "version": "v2",
+    "question": "请核实团队套餐付款后的退款期限。",
+    "unsupported": false,
+    "claim": "团队版须在付款后 5 个工作日内申请退款。",
+    "sources": [
+      "team-refund@v2"
+    ]
+  },
+  {
+    "id": "H03",
+    "version": "v1",
+    "question": "个人版操作日志的保留天数是多少？",
+    "unsupported": false,
+    "claim": "个人版操作日志保留 15 个自然日。",
+    "sources": [
+      "personal-retention@v1"
+    ]
+  },
+  {
+    "id": "H04",
+    "version": "v2",
+    "question": "个人套餐的操作日志能保留多久？",
+    "unsupported": false,
+    "claim": "个人版操作日志保留 30 个自然日。",
+    "sources": [
+      "personal-retention@v2"
+    ]
+  },
+  {
+    "id": "H05",
+    "version": "v1",
+    "question": "电子发票的开具时限从审批后怎么算？",
+    "unsupported": false,
+    "claim": "电子发票在申请获批后 3 个工作日内开具。",
+    "sources": [
+      "invoice-delivery@v1"
+    ]
+  },
+  {
+    "id": "H06",
+    "version": "v2",
+    "question": "发票申请通过后多久开好？",
+    "unsupported": false,
+    "claim": "电子发票在申请获批后 2 个工作日内开具。",
+    "sources": [
+      "invoice-delivery@v2"
+    ]
+  },
+  {
+    "id": "H07",
+    "version": "v2",
+    "question": "团队版操作日志保留多久？",
+    "unsupported": true,
+    "claim": null,
+    "sources": []
+  },
+  {
+    "id": "H08",
+    "version": "v2",
+    "question": "电子发票的作废期限是多少？",
+    "unsupported": true,
+    "claim": null,
+    "sources": []
+  },
+  {
+    "id": "H09",
+    "version": "v0",
+    "question": "个人版操作日志保留多久？",
+    "unsupported": true,
+    "claim": null,
+    "sources": []
+  },
+  {
+    "id": "H10",
+    "version": "v1",
+    "question": "个人版日志保留天数和电子发票开具时限各是多少？",
+    "unsupported": true,
+    "claim": null,
+    "sources": []
+  }
+]

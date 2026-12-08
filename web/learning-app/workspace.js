@@ -9,6 +9,15 @@
   const fmt = (value, digits = 3) => Number.isFinite(value) ? value.toFixed(digits) : '−∞';
   const button = (text, action, value, primary = false) => '<button class="button cursor-interaction' + (primary ? ' primary' : '') + '" data-action="' + action + '"' + (value ? ' data-value="' + value + '"' : '') + '>' + text + '</button>';
   const link = (text, href) => '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + text + ' ↗</a>';
+  const practicumLink = (route, label='进入 AI 工程实训 →') =>
+    `<a class="button primary" data-ai-practicum="${esc(route)}" href="./ai-engineering/index.html#/studio/${esc(route)}">${esc(label)}</a>`;
+  const mapPracticums = {
+    b1: ['extract/build','练结构化抽取 →'],
+    b2: ['rag/build','练版本化文档问答 →'],
+    b3: ['agent/build','练库存补货 Agent →'],
+    b4: ['agent/build','练库存补货 Agent →'],
+    b5: ['fsdl/build','练模型构件发布与回滚 →']
+  };
   const pad = n => String(n).padStart(2, '0');
   const branches = [
     {id:'A', title:'大模型原理与研发', sub:'理解模型怎样学习，亲手构建', nodes:['a1','a2','a3','a4','a5']},
@@ -280,6 +289,8 @@
     const plannedRows = (n.planIds||[]).map(id=>{const p=expansionById[id];return `<div class="course-row"><div><span class="atlas-detail-status planned">${esc(p.phase)}</span><h4>${esc(p.label)} · ${esc(p.title)}</h4><p>${esc(p.summary)}</p><div class="atlas-source-links">${p.sources.map(([name,url])=>link(esc(name),url)).join('')}</div>${button('加入我的路线','personal-add',p.id)}<p class="atlas-planned-caption">本站后续课程规划；具体单元与材料版本在制作时核对。</p></div></div>`;}).join('');
     const project = n.project ? `<div class="course-row"><div><h4>Learn ESP32 · ${n.project==='control'?'速度与反馈控制':'在线开发板实验'}</h4><p>在线教学模拟；再用独立的实测与标定检验。</p></div><a class="button" href="https://aigeekops.github.io/learn-esp32/${n.project==='control'?'#speed':'#board'}" target="_blank" rel="noopener noreferrer">去在线实验 ↗</a></div>` : '';
     container.innerHTML = `<div class="detail-heading"><div><div class="eyebrow">${esc(n.code)} · ${esc(n.kicker)}</div><h2>${esc(n.title)}</h2><p>${esc(n.desc)}</p></div><button class="detail-close cursor-interaction" data-action="close-node" aria-label="收起知识点详情">收起 ×</button></div><div class="detail-body"><div class="detail-prereq"><h3>先会这些</h3><p>${esc(n.prereq)}</p><div class="next-note"><h3>怎样检验理解</h3><p>${esc(n.check)}</p></div></div><div>${currentRows+plannedRows+project||'<p class="lead">按当前问题进入相应课程，用独立实践检验。</p>'}${nodeId==='b5'?button('打开项目实践 →','projects'):''}</div></div>`;
+    const practicum=mapPracticums[nodeId];
+    if(practicum)container.querySelector(".detail-body > div:last-child").insertAdjacentHTML("beforeend",`<div class="row">${practicumLink(...practicum)}</div>`);
     const trigger = main.querySelector(`[data-action="node"][data-value="${nodeId}"]`);
     if(trigger&&(matchMedia('(min-width:671px)').matches||matchMedia('(hover:hover) and (pointer:fine)').matches)){
       const host=main.querySelector('.branching-screen').getBoundingClientRect(),mainRect=main.getBoundingClientRect();
@@ -1146,17 +1157,28 @@
     main.insertAdjacentHTML('beforeend',`<div class="workspace-section-top workspace-resource-toolbar"><span>${rows.length} 组课程与材料</span><div class="workspace-view-switch">${p?`<button type="button" data-action="workspace-resource-scope" data-value="route" aria-pressed="${resourceScope==='route'}">本路线资料</button>`:''}<button type="button" data-action="workspace-resource-scope" data-value="all" aria-pressed="${resourceScope==='all'}">全部资料</button></div></div><div class="workspace-resource-grid">${rows.map(item=>`<article class="workspace-card workspace-resource"><div class="workspace-note-meta"><span>${item.course?'当前专题 · 含课例':esc(item.phase)}</span>${p&&(p.currentCourseId||p.startCourseId)===item.id?'<span class="workspace-current-tag">正在学习</span>':''}</div><h2>${esc(item.label)}</h2><h3>${esc(item.title)}</h3><div class="workspace-source-list">${item.sources.map(([title,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(title)} <span>↗</span></a>`).join('')}</div><div class="row">${item.course?button('打开站内课程 →','workspace-open-course',item.id,true):button('查看学习目标','workspace-course-info',item.id)}${p&&!p.courseIds.includes(item.id)?button('加入个人路线','personal-add',item.id):''}</div></article>`).join('')}</div>`);
   }
   const integratedProjects=[
+    {id:'rag-notes',title:'文档问答 RAG',subtitle:'用 Python 和可选的自有模型实现按版本检索、引用核验和资料不足时的拒答。',courses:['hfagents','cme295','fsdl'],outcome:'交付可调用的问答接口和留出评测。切换一次故障索引，按请求 ID 查明原因并完成回滚。',step:'在浏览器终端跑起步程序，对同一个问题请求 v1 和 v2，观察两份引用是否不同。',aiPracticum:'rag/build'},
+    {id:'inventory-agent',title:'库存补货 Agent',subtitle:'让模型查库存、询价并提交可确认的补货草稿。',courses:['hfagents','cs146s'],outcome:'展示报价超时、停止等待、草稿核对和重复投递的实测结果。',step:'发送一次低库存请求，再按同一个业务键重放，核对最终草稿编号。',aiPracticum:'agent/build'},
+    {id:'purchase-order-extract',title:'采购单结构化抽取',subtitle:'抽取订单字段与原文证据，以整数分重算明细和总额。',courses:['hfagents','fsdl','cs146s'],outcome:'提交通过公开集与留出集的抽取接口并排查一次坏 JSON 或金额差异。',step:'先用一张样本采购单核对币种、数量、金额与原文，再写字段契约。',aiPracticum:'extract/build'},
+    {id:'fsdl-release-lab',title:'FSDL 模型发布与回滚',subtitle:'比较同一数据上两次训练结果，在实际 HTTP 服务里演练构件拒绝和回滚。',courses:['fsdl','cs229'],outcome:'导出训练门禁与 HTTP 回执，说明损坏构件为何被拒绝，以及怎样确认已恢复。',step:'从终端各跑一次 1 轮和 100 轮训练，比较验证准确率与训练损失。',aiPracticum:'fsdl/build'},
     {id:'python-data',title:'把一组数据，做成可复现的实验',subtitle:'从读取数据、处理异常到测试与结果说明。',courses:['cs50p','tools','cs229'],outcome:'一份能重新运行的程序、输入数据和解释。',step:'读取一小组数据，保存输入与输出；换一组输入后，再用测试检查。'},
     {id:'small-lm',title:'从零构建一个小语言模型',subtitle:'连接模型结构、训练、资源预算和独立评测。',courses:['cs336','cme295','d2l'],outcome:'可运行的小模型、资源预算与独立测试结果。',step:'先进入资源核算课例，用自己的假设复算训练时间，再写下实现小模型前的先修缺口。',sample:'cs336'},
     {id:'agent-loop',title:'让 Agent 完成一次可检查的修复',subtitle:'任务、上下文、工具动作、测试与结果，形成闭环。',courses:['cs146s','hfagents','cme295'],outcome:'一次工具轨迹、代码修改与测试结果。',step:'重放 Coding Agent 课例，指出每次行动的依据，再独立补上验证环节。',sample:'cs146s'},
-    {id:'rag-notes',title:'做一个带依据的资料助手',subtitle:'从选取资料，到检索、回答和固定问题集评测。',courses:['hfagents','cme295','fsdl'],outcome:'能指出来源的回答，以及可重复的评测样例。',step:'先准备五个问题与资料出处，记录检索结果和回答错误，再选一项改进。'},
     {id:'mobile-nav',title:'让一辆小车完成导航任务',subtitle:'电机与测量、坐标与定位、地图与路径，在同一个任务中协作。',courses:['arduino','ros','bonn','nav2'],outcome:'可回放的导航过程、轨迹误差和失败案例；仿真与真机分开记录。',step:'从在线开发板练习或 ROS 2 仿真准备开始，记录一次输入与响应，并列出导航需要的模块。',external:['打开 ESP32 实验室 ↗','https://aigeekops.github.io/learn-esp32/']},
     {id:'arm-grasp',title:'完成一次受约束的抓取与放置',subtitle:'连接运动学、碰撞规划、相机标定和执行。',courses:['modern','manipulation','moveit'],outcome:'一条可复现的抓取流程，注明坐标、限制与失败条件。',step:'先选一个两连杆或官方最小示例，核对坐标、可达范围和关节限制，再规划后续操作。'}
   ];
   function renderProjectPage(){
     const p=activePersonal(),recommended=p?integratedProjects.filter(x=>x.courses.some(id=>p.courseIds.includes(id))):integratedProjects,rows=projectScope==='all'?integratedProjects:recommended;
     main.innerHTML=workspaceHeading('BUILD / 用作品连接知识','项目实践','从当前课程出发，做出能解释、能检查、能复现的作品。');
-    main.insertAdjacentHTML('beforeend',`<div class="workspace-section-top workspace-resource-toolbar"><span>${rows.length} 个实践 · ${p&&projectScope==='route'?'与当前路线相关':'按目标选择一个作品'}</span><div class="workspace-view-switch"><button type="button" data-action="workspace-project-scope" data-value="route" aria-pressed="${projectScope==='route'}">${p?'本路线推荐':'实践方向'}</button><button type="button" data-action="workspace-project-scope" data-value="all" aria-pressed="${projectScope==='all'}">全部项目</button></div></div><div class="workspace-project-grid">${rows.map(x=>`<article class="workspace-card workspace-project"><span class="eyebrow">${x.courses.map(id=>esc(expansionById[id].label)).join(' · ')}</span><h2><button type="button" class="workspace-project-title" data-action="workspace-project-detail" data-value="${x.id}" title="查看实践目标与步骤">${x.title}</button></h2><p>${x.subtitle}</p><div class="row">${x.sample?button('进入站内课例 →','workspace-project-sample',x.id,true):button('查看实践步骤','workspace-project-detail',x.id,true)}${p?button('安排为学习任务','workspace-project-task',x.id):button('加入我的路线','personal')}${x.external?`<a href="${x.external[1]}" target="_blank" rel="noopener noreferrer">${x.external[0]}</a>`:''}</div></article>`).join('')}</div>`);
+    const cards=rows.map(x=>{
+      const start=x.aiPracticum?practicumLink(x.aiPracticum):x.sample
+        ?button('进入站内课例 →','workspace-project-sample',x.id,true)
+        :button('查看实践步骤','workspace-project-detail',x.id,true);
+      const plan=p?button('安排为学习任务','workspace-project-task',x.id):button('加入我的路线','personal');
+      const external=x.external?`<a href="${x.external[1]}" target="_blank" rel="noopener noreferrer">${x.external[0]}</a>`:'';
+      return `<article class="workspace-card workspace-project"><span class="eyebrow">${x.courses.map(id=>esc(expansionById[id].label)).join(' · ')}</span><h2><button type="button" class="workspace-project-title" data-action="workspace-project-detail" data-value="${x.id}" title="查看实践目标与步骤">${esc(x.title)}</button></h2><p>${esc(x.subtitle)}</p><div class="row">${start+plan+external}</div></article>`;
+    }).join('');
+    main.insertAdjacentHTML('beforeend',`<p class="row"><a class="button primary" href="./ai-engineering/index.html#/studio">打开 AI Engineering 工作台 →</a></p><div class="workspace-section-top workspace-resource-toolbar"><span>${rows.length} 个实践 · ${p&&projectScope==='route'?'与当前路线相关':'按目标选择一个作品'}</span><div class="workspace-view-switch"><button type="button" data-action="workspace-project-scope" data-value="route" aria-pressed="${projectScope==='route'}">${p?'本路线推荐':'实践方向'}</button><button type="button" data-action="workspace-project-scope" data-value="all" aria-pressed="${projectScope==='all'}">全部项目</button></div></div><div class="workspace-project-grid">${cards}</div>`);
   }
   function workspaceModal(title,fields,handler,submitText='保存'){
     let dialog=root.querySelector('#lbb-workspace-dialog');if(!dialog){dialog=document.createElement('dialog');dialog.id='lbb-workspace-dialog';dialog.className='workspace-dialog';root.append(dialog);}
@@ -1167,8 +1189,9 @@
   const workspaceField=(label,name,control)=>`<label for="workspace-${name}">${label}</label>${control.replace('<input','<input id="workspace-'+name+'"').replace('<textarea','<textarea id="workspace-'+name+'"').replace('<select','<select id="workspace-'+name+'"')}`;
   function editWorkspaceTask(task,project){
     const p=activePersonal();if(!p){go('personal');return;}
-    const projectCourse=project?.practicum?project.courses.find(id=>p.courseIds.includes(id)):null;
-    if(project?.practicum&&!projectCourse){workspaceToast('请先在个人路线中加入实训关联课程，再安排任务。');return;}
+    const isPracticum=project?.practicum||project?.aiPracticum;
+    const projectCourse=isPracticum?project.courses.find(id=>p.courseIds.includes(id)):null;
+    if(isPracticum&&!projectCourse){workspaceToast('请先在个人路线中加入实训关联课程，再安排任务。');return;}
     const idempotency=crypto.randomUUID(),initial={title:project?project.title:task?.title||'',due:task?.due||routeDay(),minutes:task?.minutes||p.minutes,note:project?project.step+'\n验收：'+project.outcome:cleanLearningText(task?.note||'')};
     workspaceModal(task?'调整学习安排':project?'把实践安排进路线':'安排一次学习',workspaceField('任务名称','title',`<input name="title" maxlength="300" required value="${esc(initial.title)}">`)+`<div class="workspace-form-grid"><div>${workspaceField('安排日期','due',`<input name="due" type="date" value="${initial.due}" required>`)}</div><div>${workspaceField('计划分钟','minutes',`<input name="minutes" type="number" min="1" max="1440" value="${initial.minutes}" required>`)}</div></div>`+workspaceField('步骤与验收','note',`<textarea name="note" rows="6" maxlength="4000">${esc(initial.note)}</textarea>`),async d=>{if(task)await workbenchCall('updateTask',{...d,id:task.id,routeId:p.id});else await workbenchCall('createTask',{...d,profile:p,requestId:idempotency,courseId:projectCourse||p.currentCourseId||p.startCourseId});await refreshWorkspace();go('today');},'保存学习安排');
   }

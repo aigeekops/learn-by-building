@@ -1,0 +1,11 @@
+[
+  {
+    "source": "own-refund-policy-v2",
+    "version": "v2",
+    "scope": "personal",
+    "field": "refund",
+    "title": "个人版退款期限",
+    "text": "这是自定义语料的示例。个人版须在付款后 21 个自然日内申请退款。请保留引用 ID。",
+    "claim": "个人版须在付款后 21 个自然日内申请退款。"
+  }
+]

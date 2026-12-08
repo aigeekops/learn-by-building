@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import build_learning_app as app
+from scripts import build_static as static
 from scripts import refresh_learning_delivery as delivery
 
 
@@ -59,6 +60,20 @@ class LearningAppBuildTests(unittest.TestCase):
         rebuilt = app.build(self.site)
         self.assertEqual((self.site / 'index.html').read_bytes(), original)
         self.assertEqual(rebuilt, self.manifest)
+
+    def test_practicum_is_built_with_the_site_and_promoted_once(self):
+        direct = self.site / 'ai-engineering'
+        self.assertIn('<meta name="lbb-home" content="../index.html">', (direct / 'index.html').read_text())
+        self.assertIn('studio_solution_agent.py', (direct / 'practicum-files.js').read_text())
+        self.assertTrue((direct / 'runtime/python-root.tar.gz').is_file())
+        self.assertTrue((direct / 'practicum.zip').is_file())
+        self.assertFalse((direct / 'practicum/data').exists())
+        with tempfile.TemporaryDirectory() as tmp:
+            site = static.build(Path(tmp) / 'public')
+            self.assertEqual((site / 'index.html').read_bytes(), (site / 'learning/index.html').read_bytes())
+            self.assertIn('location.hash', (site / 'learning/ai-engineering/index.html').read_text())
+            self.assertEqual(len(list(site.rglob('unkernel.wasm'))), 1)
+            self.assertTrue((site / 'ai-engineering/practicum/lbb_fsdl.py').is_file())
 
     def test_future_plans_keep_authored_lesson_ids_and_independent_estimates(self):
         from scripts.integrate_ai_draft import plan_rows

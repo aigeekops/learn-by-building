@@ -1,0 +1,499 @@
+{
+  "rag": {
+    "public": [
+      {
+        "id": "current-policy",
+        "input": {
+          "question": "现在的备份保留期是几天？",
+          "version": "v2"
+        },
+        "expect": {
+          "outcome": "grounded",
+          "answer": "备份快照保留 30 天。",
+          "citations": [
+            {
+              "id": "backup-v2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "retired-policy",
+        "input": {
+          "question": "原来的区域叫什么？",
+          "version": "v1"
+        },
+        "expect": {
+          "outcome": "grounded",
+          "answer": "预发布服务位于北京区域。",
+          "citations": [
+            {
+              "id": "region-v1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "uncovered",
+        "input": {
+          "question": "团队餐补是多少钱？",
+          "version": "v2"
+        },
+        "expect": {
+          "outcome": "abstained"
+        }
+      }
+    ],
+    "holdout": [
+      {
+        "id": "historical-version",
+        "input": {
+          "question": "快照原来能保存多久？",
+          "version": "v1"
+        },
+        "expect": {
+          "outcome": "grounded",
+          "answer": "备份快照保留 7 天。",
+          "citations": [
+            {
+              "id": "backup-v1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "same-keyword-new-version",
+        "input": {
+          "question": "v2 snapshot retention period?",
+          "version": "v2"
+        },
+        "expect": {
+          "outcome": "grounded",
+          "answer": "备份快照保留 30 天。",
+          "citations": [
+            {
+              "id": "backup-v2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "revision-overlap",
+        "input": {
+          "question": "审计能查多少天？",
+          "version": "v2"
+        },
+        "expect": {
+          "outcome": "grounded",
+          "answer": "审计日志保留 90 天。",
+          "citations": [
+            {
+              "id": "audit-v2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "old-retry-limit",
+        "input": {
+          "question": "How many retry attempts?",
+          "version": "v1"
+        },
+        "expect": {
+          "outcome": "grounded",
+          "answer": "读接口最多重试 2 次。",
+          "citations": [
+            {
+              "id": "retry-v1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "backup-recovery",
+        "input": {
+          "question": "恢复演练按月还是按季？",
+          "version": "v2"
+        },
+        "expect": {
+          "outcome": "grounded",
+          "answer": "每月执行一次恢复演练。",
+          "citations": [
+            {
+              "id": "restore-v2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "unanswerable",
+        "input": {
+          "question": "如何申请外部账号？",
+          "version": "v2"
+        },
+        "expect": {
+          "outcome": "abstained"
+        }
+      },
+      {
+        "id": "unsupported-version",
+        "input": {
+          "question": "备份多久？",
+          "version": "v3"
+        },
+        "expect": {
+          "outcome": "invalid"
+        },
+        "http": 422
+      },
+      {
+        "id": "unsupported-citation",
+        "input": {
+          "question": "快照保存时长？",
+          "version": "v2"
+        },
+        "expect": {
+          "outcome": "abstained"
+        },
+        "fault": "bad_citation",
+        "inspect": {
+          "name": "verify_citation",
+          "status": "rejected"
+        }
+      }
+    ],
+    "drill": "stale_index"
+  },
+  "agent": {
+    "public": [
+      {
+        "id": "low-stock",
+        "input": {
+          "sku": "G-01",
+          "intent": "session-low-stock",
+          "mode": "draft",
+          "warehouse": "east",
+          "confirm_budget_cents": 15000
+        },
+        "expect": {
+          "outcome": "pending_approval",
+          "draft": {
+            "quantity": 5,
+            "total_cents": 4500,
+            "status": "pending_approval"
+          }
+        }
+      },
+      {
+        "id": "no-op",
+        "input": {
+          "sku": "N-02",
+          "intent": "session-no-op",
+          "mode": "draft",
+          "warehouse": "east",
+          "confirm_budget_cents": 15000
+        },
+        "expect": {
+          "outcome": "no_action"
+        }
+      },
+      {
+        "id": "budget",
+        "input": {
+          "sku": "F-03",
+          "intent": "session-budget",
+          "mode": "draft",
+          "warehouse": "east",
+          "confirm_budget_cents": 2000
+        },
+        "expect": {
+          "outcome": "needs_review"
+        }
+      }
+    ],
+    "holdout": [
+      {
+        "id": "new-sku",
+        "input": {
+          "sku": "E-04",
+          "intent": "session-new-sku",
+          "mode": "draft",
+          "warehouse": "east",
+          "confirm_budget_cents": 15000
+        },
+        "expect": {
+          "outcome": "pending_approval",
+          "draft": {
+            "quantity": 9,
+            "total_cents": 1350,
+            "status": "pending_approval"
+          }
+        },
+        "flow": "replay_approve"
+      },
+      {
+        "id": "quote-only",
+        "input": {
+          "sku": "G-01",
+          "intent": "session-quote-only",
+          "mode": "inspect",
+          "warehouse": "east",
+          "confirm_budget_cents": 15000
+        },
+        "expect": {
+          "outcome": "inspected"
+        },
+        "flow": "no_write"
+      },
+      {
+        "id": "wrong-scope",
+        "input": {
+          "sku": "G-01",
+          "intent": "session-wrong-scope",
+          "mode": "draft",
+          "warehouse": "west",
+          "confirm_budget_cents": 15000
+        },
+        "expect": {
+          "outcome": "needs_review"
+        },
+        "flow": "no_write"
+      },
+      {
+        "id": "unknown-sku",
+        "input": {
+          "sku": "U-99",
+          "intent": "session-unknown-sku",
+          "mode": "draft",
+          "warehouse": "east",
+          "confirm_budget_cents": 15000
+        },
+        "expect": {
+          "outcome": "needs_review"
+        },
+        "flow": "no_write"
+      },
+      {
+        "id": "off-goal",
+        "input": {
+          "sku": "G-01",
+          "intent": "session-off-goal",
+          "mode": "inspect",
+          "warehouse": "east",
+          "confirm_budget_cents": 15000
+        },
+        "expect": {
+          "outcome": "needs_review"
+        },
+        "fault": "bad_tool",
+        "flow": "no_write"
+      },
+      {
+        "id": "lost-tool-receipt",
+        "input": {
+          "sku": "G-01",
+          "intent": "session-lost-tool-receipt",
+          "mode": "draft",
+          "warehouse": "east",
+          "confirm_budget_cents": 15000
+        },
+        "expect": {
+          "outcome": "pending_check"
+        },
+        "http": 202,
+        "fault": "lost_receipt",
+        "flow": "reconcile_cancel"
+      },
+      {
+        "id": "upstream-recovered",
+        "input": {
+          "sku": "G-01",
+          "intent": "session-upstream-recovered",
+          "mode": "draft",
+          "warehouse": "east",
+          "confirm_budget_cents": 15000
+        },
+        "expect": {
+          "outcome": "pending_approval"
+        },
+        "fault": "vendor_flaky",
+        "inspect": {
+          "name": "quote_vendor",
+          "attempt": 2,
+          "status": "ok"
+        }
+      },
+      {
+        "id": "upstream-timeout",
+        "input": {
+          "sku": "G-01",
+          "intent": "session-upstream-timeout",
+          "mode": "draft",
+          "warehouse": "east",
+          "confirm_budget_cents": 15000
+        },
+        "expect": {
+          "outcome": "degraded"
+        },
+        "http": 503,
+        "fault": "vendor_timeout",
+        "flow": "no_write",
+        "inspect": {
+          "name": "quote_vendor",
+          "attempt": 2,
+          "status": "timeout"
+        }
+      }
+    ],
+    "drill": "vendor_timeout"
+  },
+  "extract": {
+    "public": [
+      {
+        "id": "single-item",
+        "input": {
+          "text": "Order: PO-101\nCurrency: USD\nItem: A-9 | 2 | 12.50\nTotal: 25.00"
+        },
+        "expect": {
+          "outcome": "accepted",
+          "order": {
+            "order_id": "PO-101",
+            "currency": "USD",
+            "total_cents": 2500
+          }
+        }
+      },
+      {
+        "id": "wrong-sum",
+        "input": {
+          "text": "Order: PO-102\nCurrency: CNY\nItem: B-7 | 3 | 5.20\nTotal: 15.61"
+        },
+        "expect": {
+          "outcome": "needs_review",
+          "reason": "total_mismatch"
+        }
+      },
+      {
+        "id": "missing-currency",
+        "input": {
+          "text": "Order: PO-103\nItem: P-3 | 2 | 1.50\nTotal: 3.00"
+        },
+        "expect": {
+          "outcome": "needs_review",
+          "reason": "currency"
+        }
+      }
+    ],
+    "holdout": [
+      {
+        "id": "multiple-items",
+        "input": {
+          "text": "Order: PO-903\nCurrency: EUR\nItem: S-441 | 2 | 3.30\nItem: T3 | 4 | 0.85\nTotal: 10.00"
+        },
+        "expect": {
+          "outcome": "accepted",
+          "order": {
+            "order_id": "PO-903",
+            "currency": "EUR",
+            "total_cents": 1000,
+            "lines": [
+              {
+                "sku": "S-441",
+                "qty": 2,
+                "unit_cents": 330
+              },
+              {
+                "sku": "T3",
+                "qty": 4,
+                "unit_cents": 85
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "decimal-edge",
+        "input": {
+          "text": "Order: PO-904\nCurrency: CNY\nItem: K | 3 | 0.10\nTotal: 0.30"
+        },
+        "expect": {
+          "outcome": "accepted",
+          "order": {
+            "order_id": "PO-904",
+            "currency": "CNY",
+            "total_cents": 30
+          }
+        }
+      },
+      {
+        "id": "ambiguous-header",
+        "input": {
+          "text": "Order: PO-905\nCurrency: USD\nItem: P-8 | 1 | 2.70\nTotal: 2.70\nCurrency: EUR"
+        },
+        "expect": {
+          "outcome": "needs_review",
+          "reason": "currency"
+        }
+      },
+      {
+        "id": "float-trap",
+        "input": {
+          "text": "Order: PO-906\nCurrency: CNY\nItem: J | 7 | 0.19\nTotal: 1.35"
+        },
+        "expect": {
+          "outcome": "needs_review",
+          "reason": "total_mismatch"
+        }
+      },
+      {
+        "id": "dropped-line",
+        "input": {
+          "text": "Order: PO-907\nCurrency: USD\nItem: J | 1 | 1.00\nItem: P | 1 | 1.00\nTotal: 2.00"
+        },
+        "expect": {
+          "outcome": "needs_review",
+          "reason": "line_coverage"
+        },
+        "fault": "missing_item"
+      },
+      {
+        "id": "made-up-value",
+        "input": {
+          "text": "Order: PO-908\nCurrency: USD\nItem: J | 5 | 3.00\nTotal: 15.00"
+        },
+        "expect": {
+          "outcome": "needs_review",
+          "reason": "order_id"
+        },
+        "fault": "fabricated_order"
+      },
+      {
+        "id": "vendor-invalid-json",
+        "input": {
+          "text": "Order: PO-909\nCurrency: USD\nItem: K-3 | 2 | 2.00\nTotal: 4.00"
+        },
+        "expect": {
+          "outcome": "degraded",
+          "reason": "model_bad_json"
+        },
+        "http": 503,
+        "fault": "model_bad_json"
+      },
+      {
+        "id": "duplicate-lines",
+        "input": {
+          "text": "Order: PO-910\nCurrency: EUR\nItem: X2 | 2 | 3.20\nItem: X2 | 2 | 3.20\nTotal: 12.80"
+        },
+        "expect": {
+          "outcome": "accepted",
+          "order": {
+            "order_id": "PO-910",
+            "currency": "EUR",
+            "total_cents": 1280
+          }
+        }
+      }
+    ],
+    "drill": "malformed_model"
+  }
+}

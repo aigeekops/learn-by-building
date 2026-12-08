@@ -16,6 +16,12 @@ Python 3.11+ 标准库 + SQLite + 原生 HTML/CSS/JS，**零第三方依赖、�
 
 ## 快速开始
 
+### AI Engineering 实战
+
+从课程地图的 AI 应用节点或「项目实践」进入工作台。选择文档问答 RAG、库存补货 Agent、采购单结构化抽取或 FSDL 模型发布实验，在浏览器内的 Linux 终端编写和运行代码。项目也可安排进个人学习路线，验收以实际请求、评测和回执为准。
+
+运行 `python3 scripts/build_static.py` 会一起生成课程站和 AI Engineering 工作台。通过本机 HTTP 打开构建目录，或使用公开站点的实战入口。[在线实训](https://aigeekops.github.io/learn-by-building/ai-engineering/) · [实训源码与运行说明](ai-engineering/README.md)
+
 ### 完整课程学习版
 
 六门进阶课新增28讲，含已实跑的PyTorch、CPU DDP、FSDL完整本地项目与机械设计文件；见[课程更新与复现](docs/course-expansion-2026-11-09.md)。

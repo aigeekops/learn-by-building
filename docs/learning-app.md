@@ -32,6 +32,8 @@ python3 scripts/build_learning_app.py --serve
 
 ## 源码归属
 
+AI Engineering 实训源码位于 `ai-engineering/web/`。课程构建从仓库内复制固定版本的浏览器运行时，并生成上机文件清单与项目 ZIP。综合站点把实训发布在 `ai-engineering/`，`learning/ai-engineering/` 保留指向同一份实训的入口，并传递项目位置。各项目可从 AI 路线节点和「项目实践」进入，可将当前项目安排为个人学习任务；完成证据来自实际项目回执。
+
 `web/learning-app/layout.html` 保存页面骨架；`workspace.js` 保存地图、导航与个人路线界面；`map.css`、`layout.css`、`page.css` 分别保存视觉样式；`icons.js` 提供本地图标；`data-engine.js` 保存个人路线与记录引擎的适配。`config/learning_app_catalog.json` 保存未来路线使用的公共课程目录。
 
 构建从当前公共配置生成记录 schema 与课程数据，再复用 `refresh_learning_delivery.py` 及既有 AI、基础课、机器人课和动画布局接入模块。课程正文、模型和练习仍编辑各自的 `config/`、`web/` 模块；不编辑构建目录。构建不依赖 `.codex/visualizations/` 或项目之外的研究快照。

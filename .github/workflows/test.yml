@@ -13,3 +13,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/*.test.cjs
+      - run: python3 ai-engineering/scripts/package-course.py
+      - run: node --test ai-engineering/test/workbench.test.cjs
+      - run: python3 -B -m unittest discover -s ai-engineering/test -p '*_checks.py' -q

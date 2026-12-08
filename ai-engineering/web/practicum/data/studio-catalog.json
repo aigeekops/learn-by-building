@@ -1,0 +1,144 @@
+{
+  "docs": [
+    {
+      "id": "backup-v1",
+      "version": "v1",
+      "terms": [
+        "备份",
+        "保留期",
+        "快照",
+        "backup",
+        "retention",
+        "snapshot"
+      ],
+      "text": "备份快照保留 7 天。"
+    },
+    {
+      "id": "backup-v2",
+      "version": "v2",
+      "terms": [
+        "备份",
+        "保留期",
+        "快照",
+        "backup",
+        "retention",
+        "snapshot"
+      ],
+      "text": "备份快照保留 30 天。"
+    },
+    {
+      "id": "retry-v1",
+      "version": "v1",
+      "terms": [
+        "重试",
+        "退避",
+        "retry",
+        "backoff"
+      ],
+      "text": "读接口最多重试 2 次。"
+    },
+    {
+      "id": "retry-v2",
+      "version": "v2",
+      "terms": [
+        "重试",
+        "退避",
+        "retry",
+        "backoff"
+      ],
+      "text": "读接口最多重试 3 次，包含第一次失败后的重发。"
+    },
+    {
+      "id": "region-v1",
+      "version": "v1",
+      "terms": [
+        "地区",
+        "区域",
+        "region",
+        "机房"
+      ],
+      "text": "预发布服务位于北京区域。"
+    },
+    {
+      "id": "region-v2",
+      "version": "v2",
+      "terms": [
+        "地区",
+        "区域",
+        "region",
+        "机房"
+      ],
+      "text": "预发布服务位于上海区域。"
+    },
+    {
+      "id": "audit-v1",
+      "version": "v1",
+      "terms": [
+        "日志",
+        "审计",
+        "audit",
+        "log"
+      ],
+      "text": "审计日志保留 14 天。"
+    },
+    {
+      "id": "audit-v2",
+      "version": "v2",
+      "terms": [
+        "日志",
+        "审计",
+        "audit",
+        "log"
+      ],
+      "text": "审计日志保留 90 天。"
+    },
+    {
+      "id": "restore-v1",
+      "version": "v1",
+      "terms": [
+        "演练",
+        "恢复",
+        "restore",
+        "drill"
+      ],
+      "text": "每季度执行一次恢复演练。"
+    },
+    {
+      "id": "restore-v2",
+      "version": "v2",
+      "terms": [
+        "演练",
+        "恢复",
+        "restore",
+        "drill"
+      ],
+      "text": "每月执行一次恢复演练。"
+    }
+  ],
+  "stock": {
+    "G-01": {
+      "on_hand": 3,
+      "target": 8,
+      "unit_cents": 900,
+      "vendor": "North"
+    },
+    "N-02": {
+      "on_hand": 9,
+      "target": 8,
+      "unit_cents": 400,
+      "vendor": "North"
+    },
+    "F-03": {
+      "on_hand": 1,
+      "target": 6,
+      "unit_cents": 6000,
+      "vendor": "South"
+    },
+    "E-04": {
+      "on_hand": 2,
+      "target": 11,
+      "unit_cents": 150,
+      "vendor": "South"
+    }
+  }
+}

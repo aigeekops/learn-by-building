@@ -1,0 +1,94 @@
+[
+  {
+    "id": "D01",
+    "version": "v1",
+    "question": "个人版的退款期限是多少？",
+    "unsupported": false,
+    "claim": "个人版须在付款后 7 个自然日内申请退款。",
+    "sources": [
+      "personal-refund@v1"
+    ]
+  },
+  {
+    "id": "D02",
+    "version": "v2",
+    "question": "个人套餐付款后，最迟多久内申请退款？",
+    "unsupported": false,
+    "claim": "个人版须在付款后 14 个自然日内申请退款。",
+    "sources": [
+      "personal-refund@v2"
+    ]
+  },
+  {
+    "id": "D03",
+    "version": "v1",
+    "question": "团队版的数据导出格式有哪些？",
+    "unsupported": false,
+    "claim": "团队版可将数据导出为 CSV。",
+    "sources": [
+      "team-export@v1"
+    ]
+  },
+  {
+    "id": "D04",
+    "version": "v2",
+    "question": "团队套餐可以导出哪些文件？",
+    "unsupported": false,
+    "claim": "团队版可将数据导出为 CSV 或 JSONL。",
+    "sources": [
+      "team-export@v2"
+    ]
+  },
+  {
+    "id": "D05",
+    "version": "v1",
+    "question": "技术工单首次响应要等多久？",
+    "unsupported": false,
+    "claim": "技术工单会在 8 个工作小时内得到首次响应。",
+    "sources": [
+      "support-response@v1"
+    ]
+  },
+  {
+    "id": "D06",
+    "version": "v2",
+    "question": "技术支持工单的第一次回复需要多少时间？",
+    "unsupported": false,
+    "claim": "技术工单会在 4 个工作小时内得到首次响应。",
+    "sources": [
+      "support-response@v2"
+    ]
+  },
+  {
+    "id": "D07",
+    "version": "v2",
+    "question": "个人版支持的导出格式有哪些？",
+    "unsupported": true,
+    "claim": null,
+    "sources": []
+  },
+  {
+    "id": "D08",
+    "version": "v2",
+    "question": "技术工单的退款期限是多少？",
+    "unsupported": true,
+    "claim": null,
+    "sources": []
+  },
+  {
+    "id": "D09",
+    "version": "v3",
+    "question": "新版团队版的数据导出格式有哪些？",
+    "unsupported": true,
+    "claim": null,
+    "sources": []
+  },
+  {
+    "id": "D10",
+    "version": "v2",
+    "question": "团队版导出格式和技术工单首次响应分别是什么？",
+    "unsupported": true,
+    "claim": null,
+    "sources": []
+  }
+]

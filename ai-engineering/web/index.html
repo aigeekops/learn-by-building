@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="从真实失败记录到独立可验证的交付。AI Engineering 课程、Linux 上机和阶段评审。">
+  <title>AI Engineering 学习工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./runtime/xterm-6.0.0/xterm.css">
+  <script defer src="./course-core.js"></script>
+  <script defer src="./course-career.js"></script>
+  <script defer src="./cases-core.js"></script>
+  <script defer src="./cases-career.js"></script>
+  <script defer src="./case-rules.js"></script>
+  <script defer src="./lab-data.js"></script>
+  <script defer src="./practicum-files.js"></script>
+  <script defer src="./project-plan.js"></script>
+  <script defer src="./model.js"></script>
+  <script defer src="./ui.js"></script>
+  <script defer src="./school.js"></script>
+  <script defer src="./engineering.js"></script>
+  <script defer src="./coding.js"></script>
+  <script defer src="./practical.js"></script>
+  <script defer src="./activities.js"></script>
+  <script defer src="./scene.js"></script>
+  <script defer src="./project-workspace.js"></script>
+  <script defer src="./studio-plan.js"></script>
+  <script defer src="./studio-models.js"></script>
+  <script defer src="./studio.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <button class="skip" data-action="skip">跳到主要内容</button>
+  <header class="topbar"><div class="top-inner">
+    <button class="icon-btn menu-btn" data-action="menu" aria-label="打开学习目录" aria-haspopup="dialog"><i data-icon="menu"></i></button>
+    <a class="brand" id="home" href="#/studio" aria-label="AI Engineering 学习工作台首页"><span class="logo" aria-hidden="true"><b></b><b></b><b></b></span><strong>AI Engineering</strong><span class="brand-sub">学习工作台</span></a>
+    <nav class="topnav" aria-label="工作台导航" id="topnav"></nav>
+    <div class="top-tools">
+      <button class="search-btn" data-action="search" aria-label="搜索课程与步骤"><i data-icon="search"></i><span>搜索课程</span><kbd>⌘ K</kbd></button>
+      <button class="icon-btn" data-action="theme" id="theme" aria-label="切换到深色主题"></button>
+    </div>
+  </div></header>
+  <div class="shell">
+    <aside class="side" id="sidebar" aria-label="学习目录"></aside>
+    <main id="main" tabindex="-1"><noscript>请开启 JavaScript 以使用课程图解、练习和本地学习记录。</noscript></main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dlg-title"><div id="dialog-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="step-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+</body>
+</html>

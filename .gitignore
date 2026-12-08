@@ -24,3 +24,7 @@ qa/*-acceptance.json
 *.tar.gz
 *.tar.gz.sha256
 .DELIVERY.md
+/ai-engineering/dist/
+!/ai-engineering/web/practicum/data/
+!/ai-engineering/web/runtime/python-root.tar.gz
+!/ai-engineering/web/runtime/python-root.tar.gz.sha256

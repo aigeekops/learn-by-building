@@ -24,6 +24,14 @@ DEFAULT_TRACKING_SCRIPT='https://cloud.umami.is/script.js'
 WEBSITE_ID=re.compile(r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\Z')
 PROMOTED=('index.html','learning-map-courses-integrated.html','standalone.html',
           'build-info.json','LICENSE','.nojekyll')
+PRACTICUM_ALIAS = """<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>AI Engineering 实训</title>
+<script>location.replace("../../ai-engineering/index.html" + location.hash)</script>
+<a href="../../ai-engineering/index.html#/studio">打开 AI Engineering 实训</a>
+</html>
+"""
 
 def tracking_script(website_id=None,script_url=None):
     """Build one analytics tag for an opted-in deploy; '' when no id is supplied.
@@ -78,6 +86,11 @@ def build(destination,tracking=''):
         for name in PROMOTED:
             shutil.copy2(app/name,stage/name)
         shutil.copytree(app/'assets',stage/'assets')
+        # Serve the large runtime once. The compatibility page retains project deep links.
+        practicum = app / 'ai-engineering'
+        shutil.move(practicum, stage / 'ai-engineering')
+        practicum.mkdir()
+        (practicum / 'index.html').write_text(PRACTICUM_ALIAS, encoding='utf-8')
         (stage/'public-config.json').write_text(
             json.dumps(public_value(public_configuration()),ensure_ascii=False,separators=(',',':'))+'\n')
         if tracking:

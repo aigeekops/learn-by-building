@@ -1,0 +1,110 @@
+[
+  {
+    "source": "personal-refund@v1",
+    "version": "v1",
+    "scope": "personal",
+    "field": "refund",
+    "title": "个人版退款期限",
+    "text": "个人版须在付款后 7 个自然日内申请退款。客服按付款记录的日期核算期限。",
+    "claim": "个人版须在付款后 7 个自然日内申请退款。"
+  },
+  {
+    "source": "personal-refund@v2",
+    "version": "v2",
+    "scope": "personal",
+    "field": "refund",
+    "title": "个人版退款期限",
+    "text": "个人版须在付款后 14 个自然日内申请退款。订单页会显示付款日期和退款申请入口。",
+    "claim": "个人版须在付款后 14 个自然日内申请退款。"
+  },
+  {
+    "source": "team-refund@v1",
+    "version": "v1",
+    "scope": "team",
+    "field": "refund",
+    "title": "团队版退款期限",
+    "text": "团队版须在付款后 3 个工作日内申请退款。团队管理员可以在结算页查到付款日。",
+    "claim": "团队版须在付款后 3 个工作日内申请退款。"
+  },
+  {
+    "source": "team-refund@v2",
+    "version": "v2",
+    "scope": "team",
+    "field": "refund",
+    "title": "团队版退款期限",
+    "text": "团队版须在付款后 5 个工作日内申请退款。团队管理员可以在账单页提交申请。",
+    "claim": "团队版须在付款后 5 个工作日内申请退款。"
+  },
+  {
+    "source": "team-export@v1",
+    "version": "v1",
+    "scope": "team",
+    "field": "export",
+    "title": "团队版数据导出格式",
+    "text": "团队版可将数据导出为 CSV。导出完成后由管理员下载文件。",
+    "claim": "团队版可将数据导出为 CSV。"
+  },
+  {
+    "source": "team-export@v2",
+    "version": "v2",
+    "scope": "team",
+    "field": "export",
+    "title": "团队版数据导出格式",
+    "text": "团队版可将数据导出为 CSV 或 JSONL。管理员在导出任务里选择文件类型。",
+    "claim": "团队版可将数据导出为 CSV 或 JSONL。"
+  },
+  {
+    "source": "personal-retention@v1",
+    "version": "v1",
+    "scope": "personal",
+    "field": "retention",
+    "title": "个人版操作日志保留天数",
+    "text": "个人版操作日志保留 15 个自然日。保留期从该条日志的创建日算起。",
+    "claim": "个人版操作日志保留 15 个自然日。"
+  },
+  {
+    "source": "personal-retention@v2",
+    "version": "v2",
+    "scope": "personal",
+    "field": "retention",
+    "title": "个人版操作日志保留天数",
+    "text": "个人版操作日志保留 30 个自然日。日志页面会显示记录创建日。",
+    "claim": "个人版操作日志保留 30 个自然日。"
+  },
+  {
+    "source": "support-response@v1",
+    "version": "v1",
+    "scope": "support",
+    "field": "response",
+    "title": "技术工单首次响应",
+    "text": "技术工单会在 8 个工作小时内得到首次响应。计时起点是系统收到工单的时间。",
+    "claim": "技术工单会在 8 个工作小时内得到首次响应。"
+  },
+  {
+    "source": "support-response@v2",
+    "version": "v2",
+    "scope": "support",
+    "field": "response",
+    "title": "技术工单首次响应",
+    "text": "技术工单会在 4 个工作小时内得到首次响应。首次响应由值班人员在工单中登记。",
+    "claim": "技术工单会在 4 个工作小时内得到首次响应。"
+  },
+  {
+    "source": "invoice-delivery@v1",
+    "version": "v1",
+    "scope": "invoice",
+    "field": "delivery",
+    "title": "电子发票开具时限",
+    "text": "电子发票在申请获批后 3 个工作日内开具。申请人可以在发票列表中核对审批状态。",
+    "claim": "电子发票在申请获批后 3 个工作日内开具。"
+  },
+  {
+    "source": "invoice-delivery@v2",
+    "version": "v2",
+    "scope": "invoice",
+    "field": "delivery",
+    "title": "电子发票开具时限",
+    "text": "电子发票在申请获批后 2 个工作日内开具。审批日期可在发票详情页查看。",
+    "claim": "电子发票在申请获批后 2 个工作日内开具。"
+  }
+]

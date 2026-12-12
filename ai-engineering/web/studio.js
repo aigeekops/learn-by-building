@@ -51,7 +51,7 @@
   }
   function catalog(id,page){
     return '<div class="side-intro"><span class="side-title">项目开发</span></div>'+
-      '<a class="start-btn" href="'+path()+'">'+icon("compass",16)+'全部项目</a>'+
+      '<a class="start-btn studio-all" href="'+path()+'">'+icon("compass",17)+'全部项目</a>'+
       Object.entries(plans).map(([key,item])=>
         '<div class="studio-side-project"><a class="lesson-link" href="'+path(key)+'" '+(key===id?'aria-current="page"':"")+'>'+
         icon(item.icon,17)+h(item.name)+'</a>'+

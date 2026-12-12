@@ -117,7 +117,10 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .field-readout span{color:var(--muted);font-size:.74rem}.field-readout strong{font-size:.88rem;font-weight:620}
 .step-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;margin-top:auto}.btn{min-height:36px;padding:7px 13px;font-size:.88rem;line-height:1.4;border:1px solid transparent}
 .btn.primary{background:#2a54cd;color:white;border-color:#2a54cd}.btn.primary:hover{background:#2146b1}.btn.soft{color:var(--text);border-color:var(--line);background:var(--surface)}
-.btn.soft:hover:not(:disabled),.start-btn:hover,.search-btn:hover{border-color:var(--blue);color:var(--blue)}.btn.danger{background:#ab4338;color:#fff}
+.btn.soft:hover:not(:disabled),.start-btn:hover,.search-btn:hover{border-color:var(--blue);color:var(--blue)}
+/* The all-projects entry is a list row, not a card: same box as the project rows. */
+.studio-all{padding:8px 7px 8px 16px;margin:0 0 2px 2px;border:0;background:none;border-radius:6px;font-size:.855rem;font-weight:600;line-height:1.5}
+.studio-all:hover{background:var(--surface);border:0;color:var(--blue)}.btn.danger{background:#ab4338;color:#fff}
 .text-btn{color:var(--blue);padding:3px 6px}.delivery{padding:13px 16px;background:color-mix(in srgb,var(--surface) 70%,var(--tint))}
 .delivery h3{gap:7px;color:var(--blue);font-size:.86rem}.delivery p{font-size:.86rem;margin:6px 0 0;line-height:1.7}
 .lesson-desk{margin-top:17px;overflow:hidden}.desk-tabs,.section-tabs{display:flex;align-items:stretch;gap:12px;border-bottom:1px solid var(--line)}

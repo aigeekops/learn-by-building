@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选题研究台 · Learn by Building</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="stream.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header><strong>Learn by Building</strong><span>选题研究台</span><small id="mode">读取配置中</small></header>
+<main>
+  <section>
+    <h1>这条选题有依据吗？</h1>
+    <p>默认使用虚构产品「栖木」。只保存到本机，审批不会发文。</p>
+    <form id="brief">
+      <label for="topic">待调查的问题</label>
+      <textarea id="topic" maxlength="240" rows="2" required>栖木 2.0 新增了什么功能？</textarea>
+      <div class="actions" id="examples">
+        <button type="button">栖木 2.0 新增了什么功能？</button>
+        <button type="button">海外销量多少？</button>
+        <button type="button">市场份额是多少？</button>
+      </div>
+      <details>
+        <summary id="source-title">本次材料</summary>
+        <label for="docs">每条保留唯一编号、标题、原文和出处。只填允许使用的素材。</label>
+        <textarea id="docs" spellcheck="false" rows="12"></textarea>
+      </details>
+      <label for="key">任务编号</label>
+      <div class="actions"><input id="key" pattern="[a-zA-Z0-9_-]{1,64}" required><button type="button" id="fresh">换新编号</button></div>
+      <div class="actions">
+        <button class="primary" id="start" disabled>开始研究</button>
+        <button type="button" id="stop" hidden>停止接收</button>
+        <button type="button" id="resume">按编号恢复</button>
+      </div>
+    </form>
+    <div id="status" role="status"></div>
+  </section>
+  <section>
+    <div class="actions split"><h2>执行轨迹</h2><span id="state">等待任务</span></div>
+    <p id="current">每次工具调用保留序号、耗时与结果。</p>
+    <ol id="trace"></ol>
+    <div id="verdict" hidden>
+      <h2>人工核对</h2>
+      <p>检查原句是否足以回答问题。数字、条件或适用范围缺失时退回。</p>
+      <label for="staff">本地审核口令</label><input id="staff" type="password" autocomplete="off">
+      <div class="actions">
+        <button class="primary" id="accept">通过</button><button id="reject">退回</button>
+      </div>
+    </div>
+    <button id="export" hidden>导出选题与轨迹</button>
+  </section>
+</main>
+</body>
+</html>

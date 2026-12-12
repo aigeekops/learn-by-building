@@ -1,0 +1,120 @@
+/* One shell for the lecture shelf and the applied project paths. */
+#study-mode {
+  display:block; width:calc(100% - 12px); margin:0 6px 16px; min-height:40px;
+  color:var(--ink); background-color:var(--raised); border:1px solid var(--line);
+  border-radius:7px; padding:4px 7px; font:600 .86rem var(--sans);
+}
+#project-list { margin-bottom:22px; }
+#project-list h3 { margin:16px 9px 8px; color:var(--muted); font-size:.81rem; font-weight:500; }
+#project-list .week { width:100%; margin:2px 0; line-height:1.55; }
+#project-list .week .done { font-size:.72rem; }
+#project-entry,#project-return button { color:var(--blue); }
+#project-return {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  background:var(--raised); padding:4px 12px; border-bottom:1px solid var(--line);
+}
+#project-return button { font-size:.84rem; min-height:34px; padding:5px 6px; text-align:left; }
+#project-return button:hover { text-decoration:underline; }
+body[data-project] :is(#tour-open,#task-scene,#project-entry,#modules),
+body[data-project="task"] #layout > :is(.workspace,.inspector,.lab,.splitter){ display:none; }
+body[data-project="task"] #layout {
+  grid-template-areas:"directory mission evidence";
+  grid-template-columns:var(--directory-width) minmax(0,1fr) clamp(275px,24vw,390px);
+  grid-template-rows: minmax(0,1fr);
+}
+#project-main,#project-evidence {
+  min-width:0; min-height:0; overflow:auto; overflow-wrap:anywhere; scrollbar-gutter:stable;
+}
+#project-main { grid-area:mission; background:var(--panel); --pad:clamp(20px,2.5vw,42px); }
+#project-evidence { grid-area:evidence; padding:27px 21px; border-left:1px solid var(--line); }
+.project-heading { padding:24px var(--pad) 14px; }
+#project-no { font-size:.85rem; font-weight:600; color:var(--blue); }
+#project-title { margin:8px 0; font-size:clamp(21px,2vw,31px); font-weight:680; letter-spacing:-.03em; }
+#project-task { font-size:.96rem; max-width:49em; color:#d0ded5; line-height:1.75; }
+#project-tabs {
+  display:flex; align-items:stretch; flex-wrap:wrap; gap:0 clamp(10px,1.6vw,28px);
+  border-bottom:1px solid var(--line); padding:0 var(--pad); position:sticky; top:0;
+  background:var(--panel); z-index:1;
+}
+#project-tabs button {
+  color:var(--muted); border:0; border-bottom:2px solid transparent; min-height:44px;
+  font-weight:600; font-size:.91rem; padding:0; border-radius:0;
+}
+#project-tabs button:is([aria-pressed="true"],:hover) { color:var(--blue); border-color:var(--blue); }
+#project-content { padding:20px var(--pad) 40px; font-size:.94rem; line-height:1.75; }
+#project-content h2,#project-evidence h2 { font-size:1.14rem; margin:0 0 10px; letter-spacing:-.02em; }
+#project-content h3 { font-size:1rem; margin:16px 0 8px; }
+#project-content p,#project-content li { max-width:52em; }
+#project-content .context { color:var(--muted); font-size:.85rem; margin:6px 0 12px; }
+#project-content .lessons { margin:8px 0 12px; }
+#project-content .lesson-row {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;
+  border-top:1px solid var(--line); padding:10px 0; font-size:.9rem;
+}
+#project-content .lesson-row > span { flex:1; min-width:155px; }
+#project-content .lesson-row button { color:var(--blue); padding:5px 3px; font-size:.85rem; }
+#project-content .lesson-row button:hover { text-decoration:underline; }
+#project-content .advance {
+  display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0; align-items:center; justify-content:space-between;
+}
+#project-content .advance .primary { color:var(--base); background:var(--good); border-color:var(--good); }
+#project-content .advance .primary:hover { background:#a7e7d4; }
+#project-content .lecture-body { margin:8px 0; }
+#project-content .lecture-body h2 { border-top:1px solid var(--line); padding-top:20px; margin-top:22px; }
+#project-content .lecture-body :is(h2,h3) { scroll-margin-top:75px; }
+#project-content .lecture-body :is(pre,code) { white-space:pre-wrap; overflow-wrap:anywhere; }
+#project-content .lecture-body table { display:block; overflow:auto; }
+#project-evidence p,#project-question { font-size:.9rem; line-height:1.75; }
+#project-question { display:block; font-weight:550; }
+#project-interview { margin:20px 0; border-bottom:1px solid var(--line); }
+#project-interview summary { padding:13px 0; }
+#project-interview details { padding-bottom:6px; }
+#project-evidence label { font-size:.94rem; font-weight:600; }
+#evidence {
+  color:var(--ink); background:var(--panel); border:1px solid var(--line); width:100%;
+  font:14px/1.65 var(--sans); resize:vertical; padding:10px 12px; border-radius:7px; margin:9px 0;
+}
+#evidence::placeholder { color:var(--muted); }
+#project-evidence .sign-off,.mission-day {
+  display:flex; gap:9px; cursor:pointer; font-size:.9rem; font-weight:450;
+}
+#project-evidence input,.mission-day input { accent-color:var(--good); margin:4px 0 0; flex:none; align-self:flex-start; }
+#project-evidence #storage { font-size:.78rem; color:var(--muted); margin:6px 0 18px; }
+#project-evidence .button { margin:0 4px 8px 0; }
+.mission-day { padding:12px 0; border-bottom:1px solid var(--line); }
+.mission-day strong { flex:none; color:var(--blue); font-weight:550; }
+.mission-day:has(:checked) { color:var(--muted); }
+.proof-options { display:flex; gap:6px; flex-wrap:wrap; margin:12px 0; }
+.proof-options button { white-space:normal; text-align:left; font-weight:500; }
+.proof-options button[aria-pressed="true"] { border-color:var(--blue); color:var(--blue); background:var(--raised); }
+.proof-run { margin:14px 0; }
+.project-command { padding:12px; background:var(--base); font-size:.85rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+.proof-row { display:grid; grid-template-columns:5em 1fr; gap:9px; padding:10px 0; border-top:1px solid var(--line); }
+.proof-row span:first-child { color:var(--blue); font-weight:600; }
+.proof-prompt { color:var(--warning); }
+.proof-table { width:100%; font-size:.86rem; border-collapse:collapse; }
+.proof-table :is(th,td) { text-align:left; padding:8px 5px; border-bottom:1px solid var(--line); }
+.proof-table th { color:var(--muted); font-weight:500; }
+@media (max-width:1000px) {
+  body[data-project="task"] .mobile-nav { grid-template-columns:repeat(3,1fr); }
+  body[data-project="task"] .mobile-nav [data-panel="lab"],
+  body[data-project="task"] .layout:not([data-panel="stage"]) #project-main,
+  body[data-project="task"] .layout:not([data-panel="guide"]) #project-evidence { display:none; }
+  #project-main,#project-evidence { --pad:16px; overflow:visible; padding-bottom:45px; scrollbar-gutter:auto; }
+  #project-evidence { padding:22px 17px; border:0; }
+  #evidence,#study-mode { font-size:16px; }
+  #project-tabs { top:calc(var(--workbench-bar-height) + 45px); gap:0 15px; }
+  #project-tabs button { font-size:.88rem; }
+  #project-content .lecture-body :is(h2,h3) { scroll-margin-top:175px; }
+  #project-content .lesson-row button,#project-return button { min-height:44px; }
+  .project-heading { padding-top:18px; }
+  #project-content .advance .button { white-space:normal; }
+}
+@media(max-width:440px){
+  #project-tabs { gap:0; justify-content:space-between; }
+  #project-tabs button { font-size:.83rem; }
+  .mission-day { gap:6px; }
+  .proof-table { font-size:.8rem; }
+  .proof-table :is(th,td) { padding:7px 2px; }
+  body[data-project] #next-week { padding-inline:7px; }
+}

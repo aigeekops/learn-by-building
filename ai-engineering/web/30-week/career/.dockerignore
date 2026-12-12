@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!api.py
+!editorial.py
+!support.py
+!model.py
+!editorial.json
+!handbook.json
+!studio/
+!studio/**

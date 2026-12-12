@@ -1,0 +1,16 @@
+services:
+  research:
+    build: .
+    environment:
+      LBB_STAFF_KEY: ${LBB_STAFF_KEY:?请设置本地审核口令}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - desk-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/samples', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+volumes:
+  desk-data:

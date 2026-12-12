@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统细节 · 学习路线助手</title>
+  <link rel="stylesheet" href="task-journey.css">
+  <script defer src="lectures.js"></script>
+  <script defer src="journey-lesson.js"></script>
+  <link rel="stylesheet" href="journey-scenes.css">
+  <link rel="stylesheet" href="journey-deep-scenes.css">
+  <link rel="stylesheet" href="journey-study.css">
+  <script defer src="journey-http.js"></script>
+  <script defer src="journey-linux.js"></script>
+  <script defer src="journey-scenes.js"></script>
+  <script defer src="journey-deep-scenes.js"></script>
+  <script defer src="course-cpu.js"></script>
+  <script defer src="course-gpu.js"></script>
+  <script defer src="task-journey.js"></script>
+
+<link rel="stylesheet" href="course-select.css">
+</head>
+<body>
+<main>
+  <header class="mast"><a href="index.html" class="home" aria-label="返回课程动画首页"><span class="book-icon" aria-hidden="true"></span><span lang="en">Learn by Building</span><span class="mast-divider">/</span><span class="home-label">课程动画首页</span></a><a href="index.html#syllabus">30 周分镜目录 ↗</a></header>
+  <div class="opening"><div><h1 id="system-heading">一次查找怎样穿过系统</h1>
+  <p id="system-intro" class="intro">给第 24 周讲义做一个带出处的查询。跟着一条引用，看 Agent 怎样取证、修错，再申请写回。</p></div>
+  <details class="scenario-settings"><summary>演示设置</summary>
+  <div class="settings">
+    <label>输入方式 <select id="input-mode"><option value="text">文字</option><option value="voice">语音听写</option></select></label>
+    <label>这次遇到什么 <select id="condition">
+      <option value="normal">第一次自测发现行号偏一行</option>
+      <option value="network">尚未收到回复就超时</option>
+      <option value="stream">工具参数传到一半断流</option>
+      <option value="schema">模型漏填查询字段</option>
+      <option value="material">讲义里找不到标题</option>
+      <option value="cancel">运行测试时取消</option>
+      <option value="budget">用完修复次数仍有失败</option>
+      <option value="receipt">已经写回，回执丢失</option>
+    </select></label>
+  </div>
+
+  </details></div>
+
+  <article class="film" id="player" aria-label="贯穿任务演示">
+    <nav class="film-modes" aria-label="选择讲解"><button type="button" data-film="task" aria-pressed="true">查找案例</button><button type="button" data-film="http" aria-pressed="false">HTTP 请求与响应</button><button type="button" data-film="linux" aria-pressed="false">Linux 命令执行</button><button type="button" data-film="cpu" aria-pressed="false">CPU 内部</button><button type="button" data-film="gpu" aria-pressed="false">GPU 内部</button></nav>
+    <div class="stage">
+      <div class="screen">
+        <div id="scene-art" aria-label="当前步骤图解"></div>
+        <div class="route-map" id="route-map">
+          <ol class="lanes" aria-label="参与这次任务的组件"><li>用户界面</li><li>会话</li><li>模型服务</li><li>执行器</li><li>文件系统</li></ol>
+          <div class="wire" id="wire" aria-hidden="true"><span class="trail"></span><span class="packet"></span></div>
+        </div>
+      </div>
+      <aside class="scene-note">
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          <div class="step-meta"><span class="step-dot" aria-hidden="true"></span><span id="scene-count"></span></div>
+          <h2 id="scene-title"></h2><p id="scene-copy"></p>
+        </div>
+        <div id="decision" class="decision" hidden><strong id="decision-label"></strong><button id="accept" type="button"></button><button id="decline" type="button"></button></div>
+        <button type="button" id="enter-detail" class="enter-detail" hidden></button>
+        <details class="trace-detail"><summary id="trace-summary">查看传递的数据</summary>
+          <div class="transfer"><span id="direction"></span><strong id="payload-label"></strong></div><pre class="payload" id="payload"></pre>
+        </details>
+        <div id="detail-reading" hidden><strong>怎样观察</strong><p id="detail-inspect"></p></div>
+        <dl class="ledger" id="ledger">
+          <div><dt>出处</dt><dd id="evidence-state">等待读取</dd></div>
+          <div><dt>自测</dt><dd id="test-state">尚未运行</dd></div>
+          <div><dt>正式版本</dt><dd id="write-state">原版</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <nav class="transport" aria-label="动画播放">
+      <button type="button" id="play" class="primary" aria-pressed="false">播放动画</button>
+      <button type="button" id="prev">上一步</button><button type="button" id="next">下一步</button>
+      <label class="pace-label"><span>速度</span><select id="pace" aria-label="播放速度"><option value="1">1×</option><option value="0.7">0.7×</option><option value="1.5">1.5×</option></select></label>
+      <button type="button" id="restart">从头再看</button>
+    </nav>
+    <nav id="chapters" class="chapters" aria-label="定位任务环节"></nav>
+    <div class="detail-nav" id="detail-nav" hidden><label for="detail-step">定位步骤</label><select id="detail-step"></select><button type="button" id="back-to-task">回到查找案例</button></div>
+  </article>
+  <div class="study">
+    <section class="under">
+      <h2>把这一步放大</h2>
+      <p class="focus-question" id="zoom-title"></p>
+      <div class="micro" id="byte-lab" hidden>
+        <div class="micro-head"><strong>跟一个「查」字</strong><button id="send-bytes" type="button">交给解码器</button></div>
+        <div class="byte-strip" id="byte-strip" aria-hidden="true"></div>
+        <output id="byte-note" aria-live="polite"></output>
+      </div>
+      <div class="micro" id="weight-lab" hidden>
+        <div class="micro-head"><strong>一小步注意力计算</strong><button id="flip-vector" type="button">翻转查询的第二维</button></div>
+        <p id="vector-values"></p>
+        <div class="weights"><span>标题</span><progress id="weight-a" max="1" aria-label="标题的注意力权重"></progress><span id="percent-a"></span>
+          <span>旁注</span><progress id="weight-b" max="1" aria-label="旁注的注意力权重"></progress><span id="percent-b"></span></div>
+      </div>
+      <div class="micro" id="line-lab" hidden>
+        <div class="micro-head"><strong>把引用放回原文件</strong><button id="switch-line" type="button">对照另一版</button></div>
+        <div class="source-window" id="source-window"></div><output id="line-note" aria-live="polite"></output>
+      </div>
+      <div class="micro" id="paint-lab" hidden>
+        <div class="micro-head"><strong>从行号到发亮的像素</strong><button id="paint-step" type="button">看下一层</button></div>
+        <div class="pixel-proof"><output id="paint-note" aria-live="polite"></output><canvas id="digits" width="36" height="16" aria-label="浏览器画出的行号点阵" hidden></canvas></div>
+      </div>
+      <ol class="zoom-steps" id="zoom-steps"></ol>
+      <div class="references" id="references"></div>
+    </section>
+    <section class="course" id="course" tabindex="-1">
+      <h2>回到 30 周课程</h2>
+      <label for="weeks">选择一周，进入北京七日行程的对应分镜</label>
+      <select id="weeks"></select>
+      <strong id="week-lens"></strong><p id="week-hook"></p>
+      <nav class="course-links" aria-label="本周课件"><a id="weekly-film">看本周任务分镜</a><a id="theory">读原理</a><a id="demo">看演示</a><a id="practice">做实践</a></nav>
+    </section>
+  </div>
+
+  <details id="source-lab" class="lab">
+    <summary>动手核对 · 在真实讲义里查一行</summary>
+    <p>在随课保存的第 24 周 Markdown 里匹配二级标题。试试「进程」，再试一个讲义里没有的词。</p>
+    <label>标题关键词 <input id="query" type="text" value="从你敲的命令" maxlength="100"></label>
+    <pre id="lookup" aria-live="polite"></pre>
+    <p><a href="lectures/w24-theory.md">打开原始 Markdown 核对行号</a> · <a href="linux-path-preview.html">看同一标题的真实进程记录</a></p>
+  </details>
+  <details id="http-proof" class="lab"><summary>在本机复现两轮 HTTP/2 请求</summary><p>在资料包根目录运行下方命令。Node 会在环回地址临时启动一个明文 HTTP/2 服务，发送 72 字节的查询，接收工具调用，再把本地讲义的出处随第二轮请求送回。程序结束时自动关闭服务。</p><pre>node design/learning-workbench/labs/trace-http2.cjs</pre><p>核对服务端收到的流编号 1 和 3、两次 HTTP 200 和最终引用。这个实验使用 h2c，前面 DNS、TLS 握手与远端推理的画面是另行讲解的 HTTPS 路径。<a href="labs/trace-http2.cjs">查看实验源码</a></p></details>
+  <details id="clock-lab" class="lab">
+    <summary>再放大 · CPU 怎样在一个时钟沿记住一位</summary>
+    <p id="clock-source"></p>
+    <p>把读回的行号想成一串二进制位。这里只取一位，接到一个上升沿触发的 D 触发器。先翻转输入 D，再推进半个周期，看输出 Q 在哪一刻跟上。</p>
+    <div class="clock-controls">
+      <button id="flip" type="button">翻转输入 D</button><button id="tick" type="button">推进半个周期</button><button id="clock-reset" type="button">重置波形</button>
+    </div>
+    <div id="wave" aria-hidden="true"></div><output id="clock-note" aria-live="polite"></output>
+    <p>这张图只跟踪一个寄存器位。实际读取可能命中缓存，也可能等待内存，所需周期随机器和当时的状态变化。<a href="https://www.ti.com/product/SN74HC74">上升沿 D 触发器资料</a> · <a href="https://www.nand2tetris.org/project03">Nand2Tetris 时序逻辑实验</a></p>
+  </details>
+  <footer>行号取自本地讲义，三条断言在浏览器运行。其余动画按一条示例路径重放，网络时序、模型计算和文件写回均为教学模拟。</footer>
+  <noscript>请开启 JavaScript 播放动画。也可以直接打开 <a href="index.html">学习工作台</a> 或 <a href="lectures/README.md">讲义目录</a>。</noscript>
+</main>
+</body>
+</html>

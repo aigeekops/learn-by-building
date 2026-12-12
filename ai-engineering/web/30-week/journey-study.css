@@ -1,0 +1,148 @@
+/* Reading notes below the player: one wide teaching column and a course margin. */
+.study, .lab, main > footer {
+  --study-ink: #101b1b;
+  --study-quiet: #4e625a;
+  --study-green: #285c4d;
+  --study-rule: #c4d0c4;
+  --study-mono: "IBM Plex Mono", Menlo, Consolas, "PingFang SC", monospace;
+  color: var(--study-ink);
+}
+.study {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(15rem, .85fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: start;
+  padding: clamp(22px, 3vw, 36px) 0;
+  margin-top: clamp(16px, 2.5vw, 30px);
+  border: 0;
+  border-bottom: 1px solid var(--study-rule);
+}
+.study .under { min-width: 0; padding: 0; }
+.study .course {
+  min-width: 0;
+  padding: 0 0 6px clamp(18px, 2.8vw, 40px);
+  border: 0;
+  border-left: 1px solid var(--study-rule);
+}
+.study h2 { font-size: clamp(1.25rem, 2.1vw, 1.55rem); line-height: 1.35; letter-spacing: -.025em; }
+.study .focus-question { margin: 9px 0 0; font-size: 1rem; font-weight: 500; line-height: 1.65; }
+.study .micro {
+  margin: 14px 0 10px;
+  padding: 13px clamp(12px, 2vw, 22px) 15px;
+  border: 1px solid #bed6cb;
+  border-left: 3px solid #448a77;
+  border-radius: 5px 12px 12px 5px;
+  background: #e7ece2;
+  font-size: .9rem;
+}
+.micro-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px 12px; }
+.micro-head strong { font-size: .98rem; }
+.micro button, .lab button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #9bb6a7;
+  border-radius: 7px;
+  color: var(--study-green);
+  background: #fcfaf4;
+  font-size: .85rem;
+  font-weight: 620;
+}
+.micro button:hover:enabled, .lab button:hover:enabled { border-color: var(--study-green); background: #fff; }
+.micro output, .micro #vector-values { display: block; margin-top: 9px; line-height: 1.7; overflow-wrap: anywhere; }
+.micro .byte-strip { display: flex; gap: 6px; margin: 12px 0 0; }
+.micro .byte-strip span {
+  padding: 4px 13px;
+  border: 1px dashed #88a297;
+  border-radius: 4px;
+  color: #365c4e;
+  background: #fcfaf4;
+  font: 600 .95rem/1.4 var(--study-mono);
+}
+.micro .byte-strip span.received { border: 1px solid var(--study-green); color: #fff; background: var(--study-green); }
+.micro .weights {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 4em;
+  align-items: center;
+  gap: 4px 9px;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.micro .weights progress { width: 100%; height: 12px; accent-color: var(--study-green); }
+.micro .pixel-proof { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px; }
+.micro #digits { width: 126px; height: 56px; image-rendering: pixelated; }
+.micro .source-window {
+  margin-top: 11px;
+  border: 1px solid #cad3c8;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fcfaf4;
+  font: .85rem/1.65 var(--study-mono);
+}
+.micro .source-window div {
+  display: grid;
+  grid-template-columns: 2.8em minmax(0, 1fr);
+  padding: 4px 9px;
+  overflow-wrap: anywhere;
+}
+.micro .source-window div[aria-current="true"] { color: #155342; background: #d8ebdd; }
+.micro .source-window div.miss[aria-current="true"] { color: #803622; background: #f7e2d7; }
+.study .zoom-steps {
+  max-width: 70ch;
+  margin-top: 12px;
+  padding-inline-start: 1.55em;
+  color: var(--study-ink);
+  font-size: .95rem;
+  line-height: 1.78;
+}
+.study .zoom-steps li { padding: 3px 0 3px .2em; }
+.study .zoom-steps li::marker { color: var(--study-green); font: 600 .83rem var(--study-mono); }
+.study .references, .study .course-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; margin-top: 12px; }
+.study a, .lab a { color: var(--study-green); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.study .references a, .study .course-links a { padding: 5px 0; font-size: .87rem; }
+.course label { display: block; margin: 9px 0 7px; color: var(--study-quiet); font-size: .9rem; }
+.course select, .lab input {
+  min-height: 42px;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #a4b8aa;
+  border-radius: 7px;
+  background: #fcfaf4;
+  color: var(--study-ink);
+  font: inherit;
+}
+.course select { width: 100%; }
+.course #week-lens { display: block; margin: 19px 0 5px; color: var(--study-green); font-size: 1rem; }
+.course p { font-size: .94rem; line-height: 1.78; }
+.lab { padding: 0; border-bottom: 1px solid var(--study-rule); font-size: .95rem; }
+.lab > summary {
+  display: list-item;
+  padding: 15px 2px;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.lab > summary::marker { color: var(--study-green); }
+.lab[open] { padding-bottom: 17px; }
+.lab p { max-width: 72ch; margin: 0 0 10px; color: var(--study-quiet); line-height: 1.8; }
+.lab label, .lab .clock-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 10px; margin: 0 0 8px; }
+.lab pre, .lab #wave { padding: 12px 14px; border-radius: 7px; background: #182625; color: #f3f7ed; }
+.lab pre { margin: 3px 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: .88rem/1.65 var(--study-mono); }
+.lab #wave { margin: 11px 0; max-width: 600px; }
+.wave-row { display: grid; grid-template-columns: 3em repeat(12, minmax(0, 1fr)); align-items: center; height: 29px; }
+.wave-row b { font: .81rem var(--study-mono); }
+.wave-row i { display: block; height: 13px; color: #80cfb4; }
+.wave-row:first-child i { color: #e9b879; }
+.wave-row i[data-bit="1"] { border-top: 2px solid; }
+.wave-row i[data-bit="0"] { border-bottom: 2px solid; }
+.wave-row i.edge { border-left: 2px solid; }
+.lab #clock-note { display: block; margin: 8px 0; overflow-wrap: anywhere; font: .88rem/1.7 var(--study-mono); }
+main > footer { margin-top: 20px; color: var(--study-quiet); font-size: .83rem; line-height: 1.7; }
+:is(.study, .lab) :focus-visible { outline: 3px solid var(--study-green); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .study { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .study .course { border: 0; border-top: 1px solid var(--study-rule); padding: 19px 0 0; }
+  .study .micro { padding-inline: 12px; }
+  .micro button, .lab button { min-height: 42px; }
+  .study .references a, .study .course-links a { display: inline-flex; align-items: center; min-height: 40px; }
+  .lab > summary { padding-block: 13px; }
+}

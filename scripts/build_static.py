@@ -32,6 +32,14 @@ PRACTICUM_ALIAS = """<!doctype html>
 <a href="../../ai-engineering/index.html#/studio">打开 AI Engineering 实训</a>
 </html>
 """
+COURSE_ALIAS = """<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>30 周原理课程</title>
+<script>location.replace("../../../ai-engineering/30-week/index.html" + location.hash)</script>
+<a href="../../../ai-engineering/30-week/index.html">打开 30 周原理课程</a>
+</html>
+"""
 
 def tracking_script(website_id=None,script_url=None):
     """Build one analytics tag for an opted-in deploy; '' when no id is supplied.
@@ -91,6 +99,9 @@ def build(destination,tracking=''):
         shutil.move(practicum, stage / 'ai-engineering')
         practicum.mkdir()
         (practicum / 'index.html').write_text(PRACTICUM_ALIAS, encoding='utf-8')
+        # The learning/ copy keeps working links without a second 2.7 MB course.
+        (practicum / '30-week').mkdir()
+        (practicum / '30-week' / 'index.html').write_text(COURSE_ALIAS, encoding='utf-8')
         (stage/'public-config.json').write_text(
             json.dumps(public_value(public_configuration()),ensure_ascii=False,separators=(',',':'))+'\n')
         if tracking:

@@ -1,0 +1,7 @@
+[
+  {"id":"R1","version":1,"scope":"public","title":"退款到账","text":"旧版流程中，退款需要七个工作日到账。"},
+  {"id":"R1","version":2,"scope":"public","title":"退款到账","text":"退款审核通过后，款项会在三个工作日内原路退回。"},
+  {"id":"R2","version":1,"scope":"public","title":"退货运费","text":"因质量问题退货，商家承担寄回运费。其他原因请先联系售后。"},
+  {"id":"F1","version":1,"scope":"public","title":"发票抬头","text":"发票抬头在订单详情页填写，开具前可以修改。"},
+  {"id":"S1","version":1,"scope":"staff","title":"复核队列","text":"复核队列的内部代号为松树，处理记录只向客服开放。"}
+]

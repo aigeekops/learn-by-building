@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src data:; connect-src https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
+  <title>浏览器 Python 运行容器</title>
+</head>
+<body>
+<script id="worker-source" type="text/plain">
+const runtimeUrl = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+
+const outputLimit = 12000;
+let runtime;
+
+self.onmessage = async ({ data: { code, packages } }) => {
+  let python;
+  try {
+    runtime ??= import(runtimeUrl + "pyodide.mjs").then(({ loadPyodide }) =>
+      loadPyodide({ indexURL: runtimeUrl, stdout: () => {}, stderr: () => {} })
+    );
+    python = await runtime;
+    if (packages.includes("numpy")) await python.loadPackage("numpy");
+  } catch (error) {
+    self.postMessage({ type: "load-error", output: String(error).slice(0, outputLimit) });
+    return;
+  }
+
+  let output = "";
+  let truncated = false;
+  function write(line) {
+    const remaining = outputLimit - output.length;
+    const text = line + "\n";
+    output += text.slice(0, remaining);
+    truncated ||= text.length > remaining;
+  }
+
+  python.setStdin({ stdin: () => null });
+  python.setStdout({ batched: write });
+  python.setStderr({ batched: write });
+  const globals = python.toPy({ __name__: "__main__" });
+  let failed = false;
+  self.postMessage({ type: "running" });
+  try {
+    await python.runPythonAsync(code, { globals, return_mode: "none" });
+  } catch (error) {
+    failed = true;
+    write(String(error).trim());
+  } finally {
+    globals.destroy();
+  }
+  if (truncated) output += "\n输出已截断。";
+  self.postMessage({ type: "complete", output, failed });
+};
+</script>
+<script>
+let worker;
+
+window.addEventListener("message", ({ source, data }) => {
+  if (source !== parent || data?.type !== "run" || typeof data.code !== "string") return;
+
+  if (!worker) {
+    // A data URL worker has an opaque origin and inherits this frame's CSP.
+    const script = document.getElementById("worker-source").textContent;
+    const url = "data:text/javascript;charset=utf-8," + encodeURIComponent(script);
+    try {
+      worker = new Worker(url, { type: "module" });
+    } catch (error) {
+      parent.postMessage({ type: "load-error", output: String(error) }, "*");
+      return;
+    }
+    worker.onmessage = ({ data: result }) => parent.postMessage(result, "*");
+    worker.onerror = (error) => {
+      parent.postMessage({ type: "load-error", output: error.message || "Python 运行资源加载失败。" }, "*");
+    };
+  }
+
+  worker.postMessage({ code: data.code, packages: Array.isArray(data.packages) ? data.packages : [] });
+});
+</script>
+</body>
+</html>

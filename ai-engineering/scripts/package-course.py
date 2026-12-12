@@ -91,6 +91,12 @@ def build(destination=DIST, *, integrated=False, offline=None, esbuild=None):
         for name in PUBLIC_PRACTICUM:
             shutil.copy2(PRACTICUM / name, stage / "practicum" / name)
         (stage / "practicum-files.js").write_text(listing, encoding="utf-8")
+        # The 30-week principle course ships as a folder of static pages beside
+        # the workbench; its pages link to each other with relative paths only.
+        course = WEB / "30-week"
+        if course.is_dir():
+            shutil.copytree(course, stage / "30-week",
+                            ignore=shutil.ignore_patterns(".*", "__pycache__", "*.pyc"))
         write_zip(stage / "practicum.zip", ((name, source.encode("utf-8")) for name, source in sources.items()))
         if offline:
             (stage / "offline-engine.js").write_bytes(offline_engine(esbuild))

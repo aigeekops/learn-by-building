@@ -33,7 +33,8 @@
   function nav(){
     const links=[
       ["studio",Studio.path(),"compass","实战"],["lesson",S.routeState(state),"book","课程"],
-      ["lab",S.labPath(state.last.id),"code","上机"],["journal","#/journal/progress","journal","记录"]
+      ["lab",S.labPath(state.last.id),"code","上机"],["journal","#/journal/progress","journal","记录"],
+      ["30week","./30-week/index.html","layers","30 周原理"]
     ];
     const learningHome=document.querySelector('meta[name="lbb-home"]')?.content;
     if(learningHome)links.push(["learning",learningHome+"#learn/projects","left","动手学"]);

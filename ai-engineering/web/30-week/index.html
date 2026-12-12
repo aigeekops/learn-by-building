@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跟着一家五口的北京行程，看懂 AI 助手 · Learn by Building</title>
+<script>
+if (/^#week-\d+-(theory|practice|demo|record)$/.test(location.hash)) location.replace("workbench.html" + location.search + location.hash);
+</script>
+<link rel="stylesheet" href="course-home.css">
+<link rel="stylesheet" href="course-film-view.css">
+<link rel="stylesheet" href="journey-deep-scenes.css">
+<link rel="stylesheet" href="course-zoom-view.css">
+<link rel="stylesheet" href="course-select.css">
+<script defer src="course-film-early.js"></script>
+<script defer src="course-film-late.js"></script>
+<script defer src="journey-http.js"></script>
+<script defer src="journey-linux.js"></script>
+<script defer src="course-cpu.js"></script>
+<script defer src="course-gpu.js"></script>
+<script defer src="course-timeline.js"></script>
+<script defer src="journey-deep-scenes.js"></script>
+<script defer src="course-zoom-view.js"></script>
+<script defer src="course-film-view.js"></script>
+<script defer src="course-home.js"></script>
+</head><body><main>
+<header class="home-nav"><a href="index.html"><i aria-hidden="true"></i><b lang="en">Learn by Building</b></a><nav><a href="workbench.html#agent">Agent 全栈实战</a><a href="#syllabus">课程目录</a><a href="career.html">求职工作台</a><a href="workbench.html">学习工作台 ↗</a><a href="../index.html">AI 工作台</a></nav></header>
+<div class="film-heading"><h1>跟着一家五口的北京行程，<span class="agent-term">看懂 AI 助手</span></h1><p>孩子要午睡，一家人想慢慢逛，故宫又有闭馆日。跟着这张七日行程表，看助手怎样从一句话走到一家人能照着走的安排。</p></div>
+<article class="cinema" id="film" aria-label="一家五口的北京七日游 · 30 周连续动画">
+  <div class="story-path">
+    <nav id="story-route" class="story-route" aria-label="贯穿 30 周的五段故事"></nav>
+    <p id="story-context" class="story-context"></p>
+  </div>
+  <header class="film-nav">
+    <div class="chapter-control"><label for="week-picker">课程周次</label><select id="week-picker" aria-label="跳到课程章节"></select></div>
+    <span id="cut-counter"></span>
+  </header>
+  <nav id="http-route" class="http-route" aria-label="第 16 周通信往返" hidden>
+    <a href="#zoom-http-url">发送请求</a><a href="#zoom-http-tool-fragments" title="Function calling · 模型提议查询故宫开放规则">函数调用</a><a href="#zoom-http-tool-execute">查景区规则</a><a href="#zoom-http-tool-pair">工具回传</a><a href="#week-16-step-1">回到对话</a>
+  </nav>
+  <section id="family-calendar" class="family-calendar" aria-label="本幕的七日行程进度" hidden><p id="calendar-caption"></p><ol id="calendar-days"></ol></section>
+  <p id="bridge-note" class="bridge-note" hidden></p>
+  <div id="short-stage" class="short-stage">
+    <div class="stage-path">
+      <section class="request-window"><div class="window-head"><i></i><i></i><i></i><b>家人与助手</b></div>
+      <div class="ask"><span class="prompt-mark" aria-hidden="true">›</span><p id="family-request">想带家里人 10 月去北京玩一周，帮我排排行程吧。</p></div>
+      <div id="opening-chat"></div>
+      <details class="greeting" id="greeting"><summary>如果只说「你好」？</summary><p>“你好！有什么可以帮你？”</p><p>排七天行程，还得知道具体日期、住在哪儿，以及家人想怎么逛。</p></details></section>
+      <div class="machine"><span class="wire-in" aria-hidden="true"></span><span class="wire-out" aria-hidden="true"></span><div class="die" aria-hidden="true"><i></i><i></i><i></i><b>AI</b></div><strong>整理行程</strong></div>
+      <section class="plan-paper"><div class="paper-head"><b>北京七日游</b><span id="party-size">同行者待确认</span></div>
+      <div class="paper-row"><span>住处</span><strong id="trip-base">待询问</strong></div><div class="paper-row"><span>日期</span><strong id="trip-date">待询问</strong></div>
+      <div id="paper-stamp">等家人说说平时的作息。</div></section>
+    </div>
+  </div>
+  <section id="story-stage" class="story-stage" aria-labelledby="story-question" hidden>
+    <h2 id="story-question" class="story-question"></h2>
+    <div class="story-paper">
+      <div class="story-paper-head"><b>北京 · 一家五口</b><span>行程手记</span></div>
+      <h3 id="story-sheet-title"></h3>
+      <dl id="story-sheet" class="story-sheet"></dl>
+    </div>
+  </section>
+  <section id="family-update" class="family-update" aria-labelledby="family-update-title" hidden>
+    <h3 id="family-update-title">家人发来新消息</h3><div id="update-chat"></div>
+    <div id="walk-revision" class="walk-revision" hidden>
+      <p><b>周二 · 故宫</b><span>原草案约 75 分钟 → 短线约 55 分钟</span>去掉御花园绕行，预约成功才去。</p>
+      <p><b>周五 · 颐和园</b><span>原草案约 85 分钟 → 平路约 55 分钟</span>取消爬山，改走东宫门一侧，中间坐休。</p>
+    </div>
+  </section>
+  <div id="weekly-stage" hidden></div>
+  <div id="zoom-stage" hidden></div>
+  <div class="narration"><div><small id="scene-index"></small><h2 id="headline"></h2></div><div class="words"><p id="caption"></p><div id="choices" hidden><button id="approve">保存这份行程</button><button id="deny">只看行程</button></div></div></div>
+  <div class="film-seek"><input id="seek" type="range" min="1" step="1" value="1" aria-label="全片进度，左右键逐幕定位"></div>
+  <nav class="controls" aria-label="播放控制"><button id="play" class="play"></button><button id="previous">上一步</button><button id="next">下一步</button><button id="replay">从头连播</button><label><span>速度</span><select id="speed" aria-label="播放速度"><option value="1">1×</option><option value="0.65">0.65×</option><option value="1.6">1.6×</option><option value="2">2×</option></select></label></nav>
+</article>
+<section id="plan-sources" class="delivery" hidden>
+  <h2>一家五口的北京七日行程 · 2027 年 10 月 17–23 日</h2>
+  <div id="verified-answer">
+    <p><strong>周一上午去北海，周二上午参观故宫。</strong> 初稿把故宫排在普通周一，查到闭馆规则后，两天的活动互换。听到家人担心体力，助手又缩短了故宫和颐和园的路线。每个游览日只留一个上午的重点，13:00–15:00 回东四附近的住处休息。</p>
+    <p>下表按城内长距离乘车估算，三项分别计去程接驳、游览和返程接驳的步行。去程接驳后先坐休再开逛，返程接驳前再坐休，每段连续步行至多 20 分钟。到场预计排队超过 15 分钟就改休整。下午若临时加活动，计入当天剩余步行时间。</p>
+    <ol id="final-itinerary" class="final-itinerary"></ol>
+    <p>故宫这天以 12:10 离开、返程 40 分钟作课堂估算，预计 12:50 到住处，距午休还有 10 分钟。总返程时间包含乘车和接驳。出门前复核预约、当日公告和路况；时间或体力吃紧就提前折返。</p>
+  </div>
+  <details class="family-receipts" id="family-receipts"><summary>回看这份行程是怎么做出来的</summary><ol>
+    <li><a href="#week-1-step-3">家人确认日期、住处和作息</a>，先画出七天，每天在东四留一段午休。</li>
+    <li><a href="#zoom-http-tool-execute">查故宫开放规则</a>，发现周一闭馆，把故宫和北海对调。</li>
+    <li><a href="#week-20-step-1">收到家人中途发来的消息</a>，保留查过的开放规则，追问能接受的排队和步行量。</li>
+    <li><a href="#week-20-step-3">缩短两个上午的路线</a>，把往返接驳也算进去，给超时排队准备备选。</li>
+    <li><a href="#zoom-linux">核对开放规则原文</a>，修正错引的行号。<a href="#week-26">三份记录汇合时</a>，缺哪份就补哪份。</li>
+    <li><a href="#zoom-cpu">验算午休时间</a>，对照七天的体力预算，把行程和仍需行前确认的事项交回家人。</li>
+  </ol></details>
+  <p id="pending-answer" hidden>家人的要求和七天草案还在。故宫开放规则缺了出处，周一、周二先标为待核对。</p>
+  <div class="source-links"><a href="beijing-sources.html#family">家人的要求</a><a id="hours-source" href="beijing-sources.html#hours">故宫开放规则</a><span id="missing-source" hidden>开放规则待补</span><a href="beijing-sources.html#plan">行程草案与估时</a></div>
+  <button type="button" id="toggle-source" aria-pressed="false">试着移走开放规则</button>
+</section>
+<section id="systems" class="systems"><h2>直达片中镜头</h2><div>
+ <a href="#zoom-http"><b>HTTP</b><span>建连、查开放规则与流式回复</span></a><a href="#zoom-linux"><b>Linux</b><span>谁读到了周一闭馆的原文</span></a><a href="#zoom-cpu"><b>CPU</b><span>12:10 离开，赶得上午休吗</span></a><a href="#zoom-gpu"><b>GPU</b><span>“午休”如何联系上前文的孩子</span></a>
+</div></section>
+<section id="week-notes" class="week-notes"><div><strong id="week-name"></strong><p id="week-outcome"></p><p id="observe"></p></div><nav><a id="lesson-theory">读本周原理</a><a id="lesson-practice">做本周实践</a><a id="lesson-demo">看单周实验</a></nav></section>
+<section class="syllabus" id="syllabus"><div class="syllabus-head"><h2>这份行程背后的 30 周课程</h2><p>选择一周，回到它在任务里发生的那一步。第 3–15 周穿插模型上线前的训练和处理这次对话时的内部演示。</p></div><div id="week-groups"></div></section>
+
+<footer>课程用模拟家庭对话重演任务处理过程。日期、等候和步行用时取教学示例值；网络、训练与硬件镜头采用可复算的简化数据。行程保存仅在本页模拟。<a href="lectures/README.md">讲义目录</a></footer>
+<noscript>请开启 JavaScript 播放影片，或打开<a href="lectures/README.md">完整课程目录</a>。</noscript>
+</main></body></html>

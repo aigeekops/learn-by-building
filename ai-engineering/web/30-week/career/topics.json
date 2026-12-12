@@ -1,0 +1,50 @@
+[
+  {
+    "topic": "栖木 2.0 新增了什么功能？",
+    "want": "release@1"
+  },
+  {
+    "topic": "海外销量多少？",
+    "want": null
+  },
+  {
+    "topic": "市场份额是多少？",
+    "want": null
+  },
+  {
+    "topic": "测试集包含英文访谈吗？",
+    "want": "plan@1"
+  },
+  {
+    "topic": "转写时长限制是多少？",
+    "want": "limit@1"
+  },
+  {
+    "topic": "字幕导出格式？",
+    "want": "export@1"
+  },
+  {
+    "topic": "离线模式下原始音频存在哪？",
+    "want": "privacy@1"
+  },
+  {
+    "topic": "三轮耗时分别多少秒？",
+    "want": "bench@1"
+  },
+  {
+    "topic": "栖木 1.0 支持什么？",
+    "want": "old@1"
+  },
+  {
+    "topic": "签约客户多少家？",
+    "want": null
+  },
+  {
+    "topic": "价格多少钱？",
+    "want": null
+  },
+  {
+    "topic": "自动翻译几种语言？",
+    "want": null
+  }
+]

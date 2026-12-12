@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一句话怎样变成工具操作？ · 第 24 周前导篇</title>
+<style>
+:root{color-scheme:light;--ink:#101b1b;--sub:#4e625a;--line:#c4d0c4;--blue:#285c4d;--sun:#e9b879;--mint:#80cfb4;--mono:Menlo,Consolas,"PingFang SC",monospace;font:16px/1.5 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#f5f1e7;color:var(--ink)}
+*{box-sizing:border-box}body,h1,h2,p,pre{margin:0}button,select{font:inherit}button,select,summary{cursor:pointer}button,select{border:1px solid var(--line);border-radius:6px;background:#fcfaf4;color:var(--ink);padding:6px 10px}button{font-weight:600}button:disabled{opacity:.48;cursor:default}button:hover:enabled,select:hover{border-color:var(--blue)}:focus-visible{outline:3px solid #367863;outline-offset:3px}a{color:var(--blue);text-underline-offset:.18em}main{width:min(1060px,calc(100% - 36px));margin:auto;padding:15px 0 35px}header,nav,.settings,.controls,.choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:10px;justify-content:space-between;font-size:13px}h1{margin-top:18px;font-size:clamp(24px,3.3vw,37px);line-height:1.25;letter-spacing:-.04em}.intro{font-size:14px;color:var(--sub);margin:5px 0 14px}.settings{margin-bottom:12px;font-size:14px;gap:8px 18px}.settings label{display:flex;align-items:center;gap:7px}.film{border-radius:12px;overflow:hidden;background:#182625;border:1px solid #40594e;color:#f5f1e7}.map{height:252px;position:relative;isolation:isolate;background:#182625}.stations{list-style:none;position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:center;justify-items:center;margin:0;padding:0}.station{width:74%;z-index:2;border:1px solid #527369;border-radius:8px;min-height:62px;display:flex;align-items:center;flex-direction:column;justify-content:center;background:#20332e;color:#a8bcaf;font-size:16px;font-weight:670}.station small{font-size:12px;font-weight:480;color:#a8bcaf}.station[data-active=source]{border-color:#80cfb4;background:#2a4339}.station[data-active=target]{border:2px solid var(--sun);background:#2a4339;color:#fff2ce}.station[data-active=target] small{color:#e9b879}.station[data-dormant=true]{border-style:dashed;opacity:.68}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.payload{padding:9px 17px;background:#101b1b;border-block:1px solid #40594e;display:grid;grid-template-columns:9em 1fr;gap:12px;align-items:center}.payload strong{font-size:13px;color:var(--mint)}.payload pre{font:14px/1.55 var(--mono);color:#f5f1e7;white-space:pre-wrap;overflow-wrap:anywhere}.caption{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 17px;align-items:baseline;min-height:83px}.caption output{font:14px var(--mono);color:var(--sun)}.caption h2{font-size:19px;line-height:1.35}.caption p{color:#d9e4d9;font-size:14px;margin-top:4px}.controls{background:#fcfaf4;color:var(--ink);border-top:1px solid var(--line);padding:9px 15px;justify-content:space-between}.controls button{font-size:14px}#play{background:var(--blue);color:#f5f1e7;min-width:100px}.choices{padding:10px 16px;background:#2a4339;border-top:1px solid #718176}.choices strong{font-size:14px;color:#e9b879}.choices button{font-size:14px;padding:5px 10px}.choices[hidden]{display:none}details{margin-top:14px;border-block:1px solid var(--line);font-size:14px}summary{font-weight:650;padding:10px 0}details p{margin:0 0 10px;color:var(--sub)}code{font-family:var(--mono)}
+@media(max-width:610px){main{width:calc(100% - 16px);padding-top:7px}h1{margin-top:13px}.settings{gap:6px 10px;font-size:13px}.settings select{padding:4px}.map{height:216px}.station{width:85%;min-height:57px;font-size:14px}.station small{font-size:10px}.payload{grid-template-columns:1fr;gap:2px;padding:7px 10px}.payload pre{font-size:12px}.caption{padding:8px 10px;gap:7px}.caption h2{font-size:16px}.caption p{font-size:13px}.controls{padding:7px;gap:5px}.controls button{padding:5px 7px;font-size:13px}#play{min-width:75px}.choices{padding:7px}.choices strong{width:100%}}
+</style>
+<link rel="stylesheet" href="course-select.css">
+</head><body><main><header><nav aria-label="课程位置"><a href="index.html#week-24-demo">学习工作台</a><a href="task-journey.html#week-21">贯穿任务</a><span>第 24 周 · 前导篇</span></nav><a href="linux-path-preview.html">看下一集的真实查找记录 ›</a></header>
+<h1>你说一句，我怎样动手？</h1><p class="intro">沿用上次在 blogAi 工作区查第 24 周讲义的场景。看看一句要求怎样变成工具调用，又怎样带回答案。</p>
+<div class="settings"><label>怎么告诉我<select id="input"><option value="text">发文字</option><option value="voice">发语音 · 听写示例</option><option value="audio">实时语音（原生音频示例）</option></select></label><label>要我做什么<select id="action"><option value="read">查找讲义里的小节</option><option value="write">修改工作区外的讲义</option></select></label></div>
+<article class="film" aria-label="本地 Agent 通信过程"><div id="map" class="map"><ul class="stations">
+<li class="station" id="user">你<small>输入与回答</small></li><li class="station" id="session">Codex 会话<small>组织请求和结果</small></li><li class="station" id="model">大模型<small>生成文字或调用</small></li>
+<li class="station" id="file">文件工具<small>第 24 周讲义</small></li><li class="station" id="runtime">本地执行器<small>沙箱与权限策略</small></li><li class="station" id="review">授权审核<small>需要时才进入</small></li></ul><canvas id="wire" aria-hidden="true"></canvas></div>
+<div class="payload"><strong id="object"></strong><pre id="value"></pre></div><div class="caption" aria-live="polite" aria-atomic="true"><output id="count"></output><div><h2 id="headline"></h2><p id="explain"></p></div></div>
+<div class="choices" id="choices" hidden><strong>给这一次模拟请求选个审核结果</strong><button id="allow">本次放行</button><button id="deny">本次未获准</button></div>
+<nav class="controls" aria-label="播放控制"><button id="play">▶ 播放</button><div><button id="restart">重置</button> <button id="prev">上一步</button> <button id="next">下一步</button></div></nav></article>
+<details><summary>关于这段教学模拟</summary><p>蓝图概括了客户端、模型和执行器的分工。示例工具名、载荷和审核结果用于说明流程。此页只在浏览器内播放，不采集音频，也不会读写本地讲义。文字输入、语音听写、审批方式和实际可用工具随产品及会话配置而变化。</p><p>听写示例先转写，确认后再发文本。原生音频示例使用支持音频的模型，直接传入声音并传回语音。这里只展示两条可行路径，当前客户端采用哪条路径取决于产品和所选模式。无论消息从哪里来，文件操作都要经过执行器的权限检查。</p><p>上次实录的工作区在 blogAi，课程目录位于工作区外。那次执行可以读取课程文件，写回课程目录需要额外放行。放行后，操作系统仍会检查文件权限，工具的成功或失败由工具结果说明。查找示例中的第 36 行来自下一集的真实记录。 <a href="linux-path-preview.html">查看真实记录</a> · <a href="https://www.w3.org/TR/mediacapture-streams/">浏览器音频采集规范</a></p></details>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const nodes=["user","session","model","file","runtime","review"];
+const field=$("input"),work=$("action"), reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const file="lectures/w24-theory.md";
+let frames=[],position=0,verdict=null,running=false,elapsed=0,clock=0,request=0;
+const duration=2600;
+function makeFrames(){
+ const writing=work.value==="write",dictation=field.value==="voice",audio=field.value==="audio";
+ const utterance=writing?"把第 24 周讲义中的小标题改为「一条命令怎样启动」。":"找出第 24 周讲义里讲命令启动的小节。";
+ const call=writing?'edit_file({file: "'+file+'", heading: "一条命令怎样启动"})':'search_file({file: "'+file+'", query: "从你敲的命令"})';
+ const add=(from,to,title,why,object,value,id="")=>({from,to,title,why,object,value,id});
+ const f=[add("user","session",dictation?"客户端先接收语音":audio?"客户端接入实时语音":"文字成为一条用户消息",dictation?"这条回放用预设语句演示听写，语音先进入客户端。":audio?"这里离线演示支持音频输入和输出的实时会话，波形代表你说的话。":"你提出目标，客户端把原话放进本轮会话。",dictation||audio?"语音片段 · 模拟":"用户消息",dictation||audio?"▁▃▇▂▅▆▂  语音内容示意  "+utterance:utterance)];
+ if(dictation)f.push(add("session","user","听写稿先回到输入框","客户端把识别出的文字显示出来，你可以核对文件名和动作。","听写稿",utterance),
+ add("user","session","你确认文字，再点发送","这条听写示例接下来以确认后的文本作为用户消息。","已确认文字",utterance));
+ f.push(add("session","model",audio?"音频沿连接送入支持语音的模型":"会话把任务和可用工具发给模型",audio?"例如使用 WebRTC 时，客户端通过音频轨发送声音，模型结合会话上下文及可用工具处理这段请求。":"本轮请求包含相关上下文、用户消息和工具说明。模型据此选择回答或请求工具。",audio?"发给模型 · 音频轨":"发给模型",audio?"▁▃▇▂▅▆▂  输入音频  ＋  本次会话的工具说明":utterance+"  ＋  "+(writing?"编辑工具说明":"查找工具说明")),
+ add("model","session","模型用结构化参数提出一次调用","模型给出工具名和参数。此时还没有文件操作，调用编号用于稍后配对结果。","工具调用 · #1",call),
+ add("session","runtime","执行器核对这次要做的动作","执行器检查具体工具、目标路径和当前沙箱策略。消息里说「帮我改」并不会改变文件系统权限。","待检查", (writing?"写入":"读取")+"  ·  工作区外的课程目录  ·  "+file));
+ if(writing) {
+ f.push(add("runtime","review","写入目标超出当前可写范围","本例需要额外放行。播放停在这里，文件工具仍未运行。","待授权","申请对这一份讲义执行本次修改","gate"));
+ if(!verdict)return f;
+ f.push(add("review","runtime",verdict==="allow"?"本次修改获得放行":"本次修改未获放行",verdict==="allow"?"许可只覆盖刚才检查的动作与目标。执行器现在可以发起那次工具操作。":"执行器结束这次请求，并准备向模型报告权限结果。","审核结果",verdict==="allow"?"本次编辑可执行":"未授权 · 文件工具调用次数 0"));
+ }
+ if(!writing||verdict==="allow"){
+ f.push(add("runtime","file",writing?"执行器调用写文件工具":"读取在当前授权范围内",writing?"动画现在才进入写入步骤。本轮演示假定系统允许文件工具完成修改。":"执行器调用查找工具，让它读取指定讲义并寻找匹配的行。","运行工具 · #1",writing?"模拟执行 edit_file":"模拟执行 search_file","run"));
+ f.push(add("file","runtime",writing?"文件工具返回编辑结果":"文件工具返回命中的那一行",writing?"这个演示分支返回一处修改成功，实际任务以真实工具回执为准。":"工具把行号和标题交回执行器。到这里，程序才拿到了回答所需的证据。","工具回执",writing?"模拟结果 · 修改 1 处":"36:## 从你敲的命令，到系统收到的启动请求"));
+ }
+ const result=writing?(verdict==="allow"?"模拟编辑成功 · 修改 1 处":"未获授权 · 工具未执行"):"命中讲义第 36 行";
+ f.push(add("runtime","session","执行器把结果交回会话","会话把本次运行结果与先前的调用编号配对。","回执 · #1",result),
+ add("session","model","会话把工具结果再发给模型","模型收到上一轮调用的结果，才能据此组织最终答复。复杂任务也可以继续请求工具。","模型输入 · 工具结果 #1",result),
+ add("model","session",audio?"模型根据工具回执生成音频答复":"模型根据回执生成答复",audio?"模型已取得这一轮的工具结果。音频回复通过实时会话传回客户端，画面用字幕表示内容。":"成功、没找到、没有权限会得到不同的答复。",audio?"回复音频 · 内容字幕":"回答文本",writing?(verdict==="allow"?"模拟运行已把小标题改为「一条命令怎样启动」。":"这次编辑未获授权，讲义没有改动。"):"在第 36 行，小节标题是「从你敲的命令，到系统收到的启动请求」。"));
+ f.push(add("session","user",audio?"客户端把返回的音频播放给你":"回答回到你的对话窗口",audio?"这里用波形和字幕重放音频返回路径。":"这里用文字呈现答复。",audio?"你听到的答复 · 字幕":"你看到的答复",f.at(-1).value,"done"));
+ return f;
+}
+function blocked(){return frames[position].id==="gate"&&!verdict;}
+function display(){
+ const f=frames[position];
+ for(const n of nodes){const d=$(n);d.dataset.active=n===f.to?"target":n===f.from?"source":"";d.dataset.dormant=String(n==="review"&&work.value==="read");}
+ $("object").textContent=f.object;$("value").textContent=f.value;$("headline").textContent=f.title;$("explain").textContent=f.why;
+ $("count").textContent=(position+1)+" / "+(work.value==="write"&&!verdict?"…":frames.length);
+ $("prev").disabled=position===0;$("next").disabled=blocked()||position===frames.length-1;
+ $("choices").hidden=!blocked();
+ $("play").disabled=blocked();$("play").textContent=running?"Ⅱ 暂停":position===frames.length-1&&!blocked()?"↻ 再看一次":"▶ 播放";
+ draw();
+}
+function stop(){running=false;cancelAnimationFrame(request);}
+function reset(){stop();verdict=null;position=0;elapsed=0;frames=makeFrames();display();}
+function jump(i){
+ stop();position=Math.max(0,Math.min(frames.length-1,i));
+ if(frames[position].id==="gate"&&verdict){verdict=null;frames=makeFrames();}
+ elapsed=duration;display();
+}
+function draw(){
+ const el=$("wire"),map=$("map").getBoundingClientRect();if(!map.width)return;
+ const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(map.width*dpr),h=Math.round(map.height*dpr);
+ if(el.width!==w||el.height!==h){el.width=w;el.height=h;}
+ const ctx=el.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,map.width,map.height);
+ const center=n=>{const r=$(n).getBoundingClientRect();return{x:r.left-map.left+r.width/2,y:r.top-map.top+r.height/2,w:r.width,h:r.height};};
+ const f=frames[position],a=center(f.from),b=center(f.to);
+ const frac=reduce.matches?1:Math.min(1,elapsed/1350);
+ if(f.from===f.to){ctx.beginPath();ctx.arc(a.x,a.y+a.h/2+7,3+frac*2,0,Math.PI*2);ctx.fillStyle="#e9b879";ctx.fill();return;}
+ const horizontal=Math.abs(a.x-b.x)>Math.abs(a.y-b.y);
+ const dx=Math.sign(b.x-a.x),dy=Math.sign(b.y-a.y);
+ const x1=horizontal?a.x+dx*a.w/2:a.x,y1=horizontal?a.y:a.y+dy*a.h/2;
+ const x2=horizontal?b.x-dx*b.w/2:b.x,y2=horizontal?b.y:b.y-dy*b.h/2;
+ const x=x1+(x2-x1)*frac,y=y1+(y2-y1)*frac;
+ ctx.lineCap="round";ctx.lineWidth=2;ctx.strokeStyle="#527369";ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ ctx.strokeStyle="#e9b879";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x,y);ctx.stroke();
+ ctx.fillStyle="#e9b879";ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+ if(frac>=.96){const angle=Math.atan2(y2-y1,x2-x1);ctx.save();ctx.translate(x2,y2);ctx.rotate(angle);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-8,-4);ctx.lineTo(-8,4);ctx.closePath();ctx.fill();ctx.restore();}
+}
+function tick(now){
+ if(!running)return;elapsed+=Math.max(0,now-clock);clock=now;
+ if(elapsed>=duration){
+ if(position>=frames.length-1){stop();elapsed=duration;display();return;}
+ position++;elapsed=0;if(blocked()){stop();elapsed=duration;display();return;}display();
+ }
+ draw();request=requestAnimationFrame(tick);
+}
+function play(){
+ if(blocked())return;
+ if(running){stop();display();return;}
+ if(position===frames.length-1){reset();}
+ if(elapsed>=duration)elapsed=0;
+ running=true;clock=performance.now();display();request=requestAnimationFrame(tick);
+}
+function decide(v){if(!blocked())return;verdict=v;frames=makeFrames();position++;elapsed=0;running=true;clock=performance.now();display();request=requestAnimationFrame(tick);}
+$("allow").onclick=()=>decide("allow");$("deny").onclick=()=>decide("deny");$("play").onclick=play;$("restart").onclick=reset;
+$("next").onclick=()=>{if(!blocked())jump(position+1);};$("prev").onclick=()=>jump(position-1);
+field.onchange=work.onchange=reset;new ResizeObserver(draw).observe($("map"));document.addEventListener("visibilitychange",()=>{if(document.hidden&&running){stop();display();}});
+reduce.addEventListener("change",()=>{if(reduce.matches&&running){stop();elapsed=duration;display();}});
+reset();
+</script></body></html>

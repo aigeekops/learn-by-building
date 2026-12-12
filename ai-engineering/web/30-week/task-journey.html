@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>课程任务动画</title>
+<script>
+const system = /^#(?:http|linux|cpu|gpu)(?:-|$)/.test(location.hash) || ["#clock-lab","#source-lab"].includes(location.hash);
+location.replace((system ? "system-journey.html" : "index.html") + location.search + location.hash);
+</script></head><body><a href="index.html">进入课程任务动画</a></body></html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一条查找命令怎样变成 Codex 的回答？ · 第 24 周</title>
+<style>
+:root{color-scheme:light;--ink:#101b1b;--muted:#4e625a;--rule:#c4d0c4;--paper:#f5f1e7;--blue:#285c4d;--sans:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,"PingFang SC",monospace;font:16px/1.5 var(--sans);color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,p,pre{margin:0}button,select{font:inherit}button,summary,select{cursor:pointer}button{border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);padding:6px 11px;font-weight:620}button:hover:enabled{border-color:var(--blue)}button:disabled{opacity:.48;cursor:default}a{color:var(--blue);text-underline-offset:.2em}code,pre,output{font-family:var(--mono)}:focus-visible{outline:3px solid #367863;outline-offset:3px}
+main{width:min(1060px,calc(100% - 40px));margin:auto;padding:12px 0 38px}header,nav,.controls,.nav-buttons,.switcher,.evidence-head{display:flex;align-items:center;gap:12px}header{justify-content:space-between;padding:0 0 10px;border-bottom:1px solid var(--rule);font-size:13px}header nav span{border-left:1px solid var(--rule);padding-left:12px}header a{text-decoration:none}#expand{font-size:13px;background:transparent}h1{font-size:clamp(24px,3.3vw,37px);letter-spacing:-.045em;line-height:1.24;margin:17px 0 5px}.intro{font-size:14px;color:var(--muted);margin-bottom:15px}
+.player{border:1px solid #20332e;border-radius:12px;overflow:hidden;background:#182625;color:#f5f1e7}.screen{width:100%;height:clamp(300px,32vw,356px);display:block}.caption{border-top:1px solid #40594e;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:12px;padding:10px 21px 11px;background:#182625}.caption output{color:#e9b879;font-size:14px}.caption h2{font-size:19px;line-height:1.4}.caption p{margin-top:2px;color:#d9e4d9;font-size:14px;min-height:1.5em}.controls{padding:9px 16px;background:#fcfaf4;color:var(--ink);border-top:1px solid var(--rule)}#play{min-width:100px;min-height:38px;background:#285c4d;color:#f5f1e7;border-color:#285c4d}.beats{display:flex;flex:1;gap:3px;min-width:24px}.beat{height:28px;padding:0;border:none;background:transparent;flex:1}.beat:after{content:"";display:block;height:5px;border-radius:4px;background:#d9e4d9}.beat.past:after{background:#a8bcaf}.beat[aria-current=step]:after{background:var(--blue)}.nav-buttons{gap:5px}.nav-buttons button{font-size:13px;min-height:36px}
+aside{margin-top:13px}details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px solid var(--rule)}summary{padding:11px 2px;font-size:14px;font-weight:650}details[open] summary{color:var(--blue)}.inside{padding:0 4px 14px 17px;font-size:14px}.switcher{flex-wrap:wrap}.switcher label{font-weight:600}.switcher select{max-width:100%;padding:5px 8px;border:1px solid var(--rule);border-radius:5px;background:#fcfaf4;color:var(--ink)}.inside p{margin:6px 0}.evidence-head{justify-content:space-between;margin:10px 0 5px}.evidence-head button{font-size:13px}pre{padding:10px 12px;border-radius:6px;background:#182625;color:#f5f1e7;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.links{color:var(--muted);font-size:13px}.links a{margin-right:10px}.focus aside,.focus .intro{display:none}.focus main{max-width:1250px}.focus .screen{height:min(61vh,530px)}
+@media(max-width:660px){main{width:calc(100% - 16px);padding-top:7px}header,header nav{gap:7px;font-size:12px}header nav span{padding-left:7px}.series{display:none}h1{margin:12px 0 4px}.intro{font-size:13px;margin-bottom:9px}.screen,.focus .screen{height:464px}.caption{padding:9px 10px;gap:7px}.caption h2{font-size:16px}.caption p{font-size:13px}.controls{padding:7px;gap:6px}#play{min-width:77px;padding:5px;font-size:14px}.nav-buttons button{padding:4px 7px}.inside{padding-left:7px}}
+@media(max-width:365px){.screen,.focus .screen{height:451px}}
+</style>
+
+<link rel="stylesheet" href="course-select.css">
+</head>
+<body><main>
+<header><nav aria-label="课程位置"><a href="index.html#week-24-demo">‹ 学习工作台</a><span>第 24 周</span><span class="series">Agent 的 Linux 执行基础</span><span>第 1 集</span></nav><button id="expand" aria-pressed="false">全屏演示</button></header>
+<h1>我让系统查一份讲义，答案怎样回到对话？</h1>
+<p class="intro">我改这节课时，先要找到讲「命令启动」的小节。跟着我交给系统的 <code>rg</code> 查找命令，看它怎样带回一行原文。</p>
+<article class="player" aria-label="Codex 运行查找命令的动画">
+<canvas id="film" class="screen" role="img" aria-label="一次工具调用的执行过程">下面的逐步字幕提供同一条执行记录。</canvas>
+<div class="caption" aria-live="polite" aria-atomic="true"><output id="count"></output><div><h2 id="title"></h2><p id="explain"></p></div></div>
+<nav class="controls" aria-label="播放控制"><button id="play">播放</button><div id="beats" class="beats" role="group" aria-label="按步骤跳转"></div><div class="nav-buttons"><button id="prev">上一步</button><button id="next">下一步</button></div></nav>
+</article>
+<aside>
+<p class="links"><a href="task-journey.html#week-24">在贯穿任务中看这次查找</a> <a href="message-to-action.html">前导篇 · 一句话怎样变成工具调用？</a></p>
+<details id="experiment"><summary>换个条件，看看我会收到什么</summary><div class="inside"><div class="switcher"><label for="scenario">这次查找</label><select id="scenario"><option value="hit">在讲义中找原来的标题</option><option value="empty">在同一份讲义中找一个虚构标题</option><option value="missing">保留原来的标题，把文件名写错</option></select><button id="run-case">播放这次查找</button></div><p>先猜一下，后两种情况都找不到标题，执行器拿到的退出码会一样吗？</p></div></details>
+<details id="proof"><summary>看这次运行的原始结果，在自己的终端复现</summary><div class="inside">
+<p>我用 <code>exec_command</code> 在资料包根目录启动一个很小的 Python 记录程序。它找到 <code>rg</code> 的可执行路径，通过 <code>subprocess.Popen</code> 启动子进程，然后用 <code>communicate()</code> 收取两个输出流和退出状态。</p>
+<p id="scope"></p><div class="evidence-head"><strong>在资料包根目录运行</strong><button id="copy">复制命令</button></div><pre id="command"></pre>
+<div class="evidence-head"><strong>本次执行记录</strong></div><pre id="record"></pre><p class="links">原理与参考　<a href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen.communicate">Python 子进程</a><a href="https://man7.org/linux/man-pages/man2/execve.2.html">Linux 程序装入</a><a href="https://man7.org/linux/man-pages/man7/pipe.7.html">Linux 管道</a><a href="https://x.com/antiAIvo/status/2128310015006289958">纳米AI 的命令演示</a></p>
+</div></details></aside>
+</main><script type="application/json" id="evidence">{"cwd":"/Users/pam/projects/Learn-by-Building-完整资料包","host":"Darwin","parent":71515,"program":"/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path/rg","cases":{"hit":{"argv":["/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path/rg","-n","-m","1","-F","--","## 从你敲的命令","lectures/w24-theory.md"],"pid":71520,"pipes":[true,true],"code":0,"stdout":"36:## 从你敲的命令，到系统收到的启动请求\n","stderr":"","outBytes":58,"errBytes":0},"empty":{"argv":["/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path/rg","-n","-m","1","-F","--","## 这节课的虚构小标题","lectures/w24-theory.md"],"pid":71521,"pipes":[true,true],"code":1,"stdout":"","stderr":"","outBytes":0,"errBytes":0},"missing":{"argv":["/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path/rg","-n","-m","1","-F","--","## 从你敲的命令","lectures/w24-missing.md"],"pid":71522,"pipes":[true,true],"code":2,"stdout":"","stderr":"rg: lectures/w24-missing.md: IO error for operation on lectures/w24-missing.md: No such file or directory (os error 2)\n","outBytes":0,"errBytes":119}}}</script><script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const evidence = JSON.parse($("evidence").textContent);
+  const film = $("film"), ctx = film.getContext("2d");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const sans = '"Inter","PingFang SC","Microsoft YaHei",sans-serif';
+  const mono = 'Menlo,Consolas,"PingFang SC",monospace';
+  const colors = {ink:"#f5f1e7", muted:"#a8bcaf", idle:"#628577", line:"#527369",
+    gold:"#e9b879", mint:"#80cfb4", error:"#c78e73", bg:"#101b1b"};
+  let key, record, file, query, line, steps, index, progress, playing, lastTime, raf;
+  let width, height, ratio, copyTimer;
+  const cap = (n, a = 0, b = 1) => Math.max(a, Math.min(b,n));
+  const has = (id, at = .57) => {
+    const pos = steps.findIndex(step => step.id === id);
+    return pos >= 0 && (pos < index || (pos === index && progress >= at));
+  };
+
+  function prepare(value) {
+    key = value;
+    record = evidence.cases[key];
+    file = record.argv.at(-1);
+    query = record.argv.at(-2);
+    line = record.stdout.split(":")[0];
+    const name = file.split("/").at(-1);
+    const result = key === "hit" ? "第 " + line + " 行" : key === "empty" ? "没有匹配" : "文件不存在";
+    steps = [
+      {id:"task", short:"写命令", title:"我先把要找的内容写成一条命令",
+        text:"这次用 rg 查找标题。-F 按原文匹配，-n 带回行号，-m 1 让它找到第一处就停止。", ms:2900},
+      {id:"send", short:"交参数", title:"执行前，先定好从哪里找文件",
+        text:"我让本地记录程序在资料包根目录运行。它按 PATH 找到 rg，把要查的文字和相对文件名分别放进参数列表。", token:"argv + cwd", ms:2900},
+      {id:"start", short:"起进程", title:"操作系统启动 rg，它有了自己的进程号",
+        text:"记录程序的 PID 是 " + evidence.parent + "。系统为 rg 启动子进程 " + record.pid + "，装入可执行文件。rg 的标准输出和标准错误各连一根管道。", token:"rg", ms:3200},
+      {id:"open", short:"开文件", title:key === "missing" ? "rg 尝试打开文件，系统报告文件不存在" : "rg 按工作目录和相对路径打开讲义",
+        text:key === "missing" ? "这次参数里的文件名是 " + name + "。这个文件不存在，rg 在打开文件时就得到了错误。" :
+          "相对路径 " + file + " 从资料包根目录算起。操作系统打开文件后，rg 才能读取其中的内容。", token:name, ms:2700}
+    ];
+    if (key !== "missing") steps.push({id:"scan", short:"查正文", title:key === "hit" ? "标题命中，rg 给它加上行号 " + line : "文件能打开，但正文没有这个标题",
+      text:key === "hit" ? "文件中的原文是「" + record.stdout.trim().replace(/^\d+:##\s*/,"") + "」。rg 把行号、冒号和这行文字拼成结果。" :
+        "同一份讲义里没有「" + query.replace(/^## /,"") + "」。这次标准输出是空的。", token:key === "hit" ? "第 " + line + " 行" : "未匹配", ms:2800});
+    steps.push(
+      {id:"pipe", short:"收输出", title:key === "hit" ? "这一行先写进管道" : key === "missing" ? "诊断写进标准错误管道" : "管道关闭，记录程序读到末尾",
+        text:key === "hit" ? "rg 往标准输出（文件描述符 1）写入 " + record.outBytes + " 字节。记录程序从管道另一端读到标题和行号。" :
+          key === "missing" ? "rg 通过标准错误（文件描述符 2）写下诊断。这次读到 " + record.errBytes + " 字节错误信息，标准输出为 0 字节。" :
+          "这个进程退出时关闭写端。管道里没有数据，记录程序从标准输出读到 0 字节。", token:key === "hit" ? line + ":## 从你敲的命令…" : key === "missing" ? "文件不存在" : "EOF", ms:3000},
+      {id:"wait", short:"取状态", title:"输出收完后，还要看 rg 怎样退出",
+        text:"记录程序收齐两个流并等待子进程结束。" + (key === "hit" ? "这次退出码为 0，表示找到了匹配。" : key === "empty" ? "退出码为 1，是 rg 约定的「没有匹配」。" : "退出码为 2，这次查找发生了文件错误。"),
+        token:"exit " + record.code, ms:2600},
+      {id:"answer", short:"回对话", title:"现在我能把查找结果告诉你了",
+        text:key === "hit" ? "第 24 周讲义的第 " + line + " 行就是这个小节。这个数字直接来自工具返回的那行文字。" :
+          key === "empty" ? "我可以回答「在这份讲义里没找到这个标题」。依据是退出码 1 和空的标准输出。" :
+          "我会先核对文件名。工具明确报告了文件不存在，目前还不能据此判断讲义里有没有这个标题。", token:result, ms:2300}
+    );
+    index = 0; progress = 0;
+    $("beats").replaceChildren(...steps.map((step,i) => {
+      const b=document.createElement("button"); b.className="beat"; b.title=(i+1)+" · "+step.short; b.setAttribute("aria-label",b.title);
+      b.addEventListener("click",()=>jump(i)); return b;
+    }));
+    $("command").textContent = "rg -n -m 1 -F -- '" + query + "' " + file + "\nprintf 'exit = %s\\n' \"$?\"";
+    $("record").textContent = [
+      "cwd      " + evidence.cwd, "program  " + evidence.program, "argv     " + JSON.stringify(record.argv.slice(1)),
+      "PID      " + evidence.parent + " → " + record.pid, "stdout   " + record.outBytes + " B  " + JSON.stringify(record.stdout),
+      "stderr   " + record.errBytes + " B  " + JSON.stringify(record.stderr), "exit     " + record.code
+    ].join("\n");
+    $("scope").textContent = "PID、管道类型、字节数、输出和退出码来自这台 macOS 上的实际运行。动画按教学节奏重放 Unix 进程和管道的工作方式。";
+    clearTimeout(copyTimer); $("copy").textContent="复制命令";
+    sync();
+  }
+
+  function sync() {
+    const f=steps[index];
+    $("count").textContent=(index+1)+" / "+steps.length;
+    $("title").textContent=f.title; $("explain").textContent=f.text;
+    film.setAttribute("aria-label", f.title + "。" + f.text);
+    $("prev").disabled=index===0; $("next").disabled=index===steps.length-1;
+    [...$("beats").children].forEach((b,i)=>{
+      b.classList.toggle("past",i<index);
+      if (i===index) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
+    });
+    $("play").textContent=playing ? "Ⅱ 暂停" : index===steps.length-1&&progress>=.99 ? "↻ 再看一遍" : index===0 ? "▶ 播放" : "▶ 继续";
+  }
+
+  function write(value,x,y,size=15,color=colors.ink,options={}) {
+    ctx.fillStyle=color;ctx.font=(options.weight||500)+" "+size+"px "+(options.code?mono:sans);
+    ctx.textAlign=options.align||"left";ctx.textBaseline="middle";
+    let str=String(value);
+    if (options.max && ctx.measureText(str).width>options.max) {
+      while(str.length&&ctx.measureText(str+"…").width>options.max) str=str.slice(0,-1);
+      str+="…";
+    }
+    ctx.fillText(str,x,y);
+  }
+  function box(x,y,w,h,r,fill,stroke,thick=1) {
+    ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.lineWidth=thick;ctx.strokeStyle=stroke;ctx.stroke();}
+  }
+  function station(b,title,status,active,done) {
+    const border=active?colors.gold:done?"#517b77":colors.line;
+    box(b.x,b.y,b.w,b.h,9,active?"#2a4339":"#20332e",border,active?2:1);
+    write(title,b.x+12,b.y+17,15,done||active?colors.ink:colors.muted,{weight:680});
+    write(status,b.x+b.w-10,b.y+17,11,active?colors.gold:done?colors.mint:colors.idle,{align:"right",code:true});
+  }
+
+  function layout() {
+    const narrow=width<640 && height>=440;
+    if(narrow) {
+      const x=30,w=width-40;
+      return {narrow, term:{x,y:8,w,h:128}, runner:{x,y:149,w,h:67}, proc:{x,y:230,w,h:76}, doc:{x,y:320,w,h:height-333}};
+    }
+    const gap=cap(width*.16,91,165),side=16,x=Math.round(width*.38)+side;
+    const right=x+gap, rw=width-right-side, unit=(height-46)/3;
+    return {narrow,term:{x:side,y:23,w:x-side,h:height-46},runner:{x:right,y:13,w:rw,h:unit-7},
+      proc:{x:right,y:23+unit,w:rw,h:unit-4},doc:{x:right,y:33+unit*2,w:rw,h:unit}};
+  }
+  function port(b,side,fraction) { return {x:side==="left"?b.x:b.x+b.w,y:b.y+b.h*fraction}; }
+
+  function track(points, token, t, narrow, error) {
+    const ink=error?colors.error:colors.gold;
+    let length=0;const lines=[];
+    for(let i=1;i<points.length;i++) {
+      const a=points[i-1],b=points[i],d=Math.hypot(b.x-a.x,b.y-a.y);
+      if(d>0){lines.push({a,b,d,start:length});length+=d;}
+    }
+    if (!length) return;
+    function at(distance) {
+      const seg=lines.find(item=>distance<=item.start+item.d)||lines.at(-1);
+      const f=cap((distance-seg.start)/seg.d);
+      return {x:seg.a.x+(seg.b.x-seg.a.x)*f,y:seg.a.y+(seg.b.y-seg.a.y)*f};
+    }
+    function drawPath(distance,color,thickness) {
+      ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
+      for(const part of lines) {
+        if(distance>=part.start+part.d) ctx.lineTo(part.b.x,part.b.y);
+        else {const p=at(distance);ctx.lineTo(p.x,p.y);break;}
+      }
+      ctx.lineWidth=thickness;ctx.strokeStyle=color;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke();
+    }
+    drawPath(length,"#527369",1.5);
+    const fraction=reduced.matches?1:cap((t-.06)/.66); const pos=at(length*fraction);
+    drawPath(length*fraction,ink,3);
+    for(const [point,r] of [[points[0],3],[pos,5]]){ctx.beginPath();ctx.arc(point.x,point.y,r,0,Math.PI*2);ctx.fillStyle=ink;ctx.fill();}
+    if(fraction>.95){
+      const end=points.at(-1),before=points.at(-2),angle=Math.atan2(end.y-before.y,end.x-before.x);
+      ctx.save();ctx.translate(end.x,end.y);ctx.rotate(angle);ctx.beginPath();ctx.moveTo(1,0);ctx.lineTo(-8,-4);ctx.lineTo(-8,4);ctx.closePath();ctx.fillStyle=ink;ctx.fill();ctx.restore();
+    }
+    if(!narrow){
+      const p=at(length*(.30+.42*fraction));
+      ctx.font="600 12px "+mono;
+      const w=ctx.measureText(token).width+12;
+      const x=cap(p.x-w/2,2,width-w-2);
+      box(x,p.y-23,w,19,4,"#182625",ink);
+      write(token,x+w/2,p.y-13,12,ink,{align:"center",code:true,weight:600});
+    }
+  }
+
+  function paint() {
+    if(!width||!steps) return;
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.fillStyle=colors.bg;ctx.fillRect(0,0,width,height);
+    const {term,runner,proc,doc,narrow}=layout();
+    const id=steps[index].id, p=progress, small=narrow||width<830;
+    const bright=(stage)=>stage===id;
+    const left=term.x+13,tw=term.w-26;
+    const taskOn=id==="task"||id==="answer";
+    box(term.x,term.y,term.w,term.h,10,"#101b1b",taskOn?colors.gold:"#527369",taskOn?2:1);
+    const head=narrow?25:36;
+    box(term.x+1,term.y+1,term.w-2,head,8,"#2a4339");
+    write("Codex",left,term.y+head/2+1,16,colors.ink,{weight:700});
+    write("exec_command",term.x+term.w-12,term.y+head/2+1,12,colors.muted,{align:"right",code:true});
+    const top=term.y+head+(narrow?14:28);
+    write("查找第 24 周讲义里的小节",left,top,narrow?13:16,colors.ink,{weight:650,max:tw});
+    const cmd="rg -n -m 1 -F --";
+    const visible=id==="task"&&!reduced.matches?Math.ceil(cmd.length*cap(p/.55)):cmd.length;
+    write("› "+cmd.slice(0,visible)+(id==="task"&&p<.62?"▍":""),left,top+(narrow?21:34),small?14:18,colors.gold,{code:true,weight:650,max:tw});
+    const argsVisible=has("task",.42);
+    if(argsVisible) write("'"+query+"'  "+(narrow?file.split("/").at(-1):""),left,top+(narrow?40:59),small?12:15,colors.muted,{code:true,max:tw});
+    if(!narrow&&argsVisible) write(file,left,top+82,small?13:15,colors.muted,{code:true,max:tw});
+    const replyY=term.y+term.h-(narrow?18:51);
+    if(!narrow){
+      ctx.fillStyle="#40594e";ctx.fillRect(left,replyY-35,tw,1);
+      write("工具结果",left,replyY-15,12,colors.muted);
+    }
+    const reply=key==="hit"?"第 "+line+" 行，找到了这个小节。":key==="empty"?"讲义里没有匹配到这个标题。":"文件名有误，还需要核对。";
+    write(has("answer",.53)?reply:"等待工具返回",left,replyY+(narrow?0:13),narrow?13:17,has("answer",.53)?colors.mint:colors.idle,{weight:600,max:tw});
+    if(!narrow&&has("answer",.53)) write("exit "+record.code,term.x+term.w-12,term.y+term.h-11,11,colors.muted,{code:true,align:"right"});
+
+    station(runner,"执行器 · Python 记录程序",has("send")?"PID "+evidence.parent:"等待任务",["send","wait"].includes(id),has("send"));
+    const rx=runner.x+12, rw=runner.w-24, r1=runner.y+(narrow?39:runner.h*.49), r2=runner.y+(narrow?56:runner.h*.76);
+    write(has("wait")?"stdout  "+record.outBytes+" B     stderr  "+record.errBytes+" B":"cwd  资料包根目录",rx,r1,small?12:15,has("wait")?colors.mint:colors.muted,{code:true,max:rw});
+    const runnerValue=has("wait")?"已等到子进程退出     exit "+record.code:has("pipe")?"读到 "+(key==="missing"?"stderr  "+record.errBytes:"stdout  "+record.outBytes)+" B":has("send")?"在 PATH 中找到 rg，准备管道":"等待命令和参数";
+    write(runnerValue,rx,r2,small?12:14,has("pipe")?colors.mint:colors.muted,{max:rw});
+
+    station(proc,"rg 子进程",has("start",.40)?"PID "+record.pid:"等待启动",["start","pipe"].includes(id),has("start"));
+    const px=proc.x+12,pw=proc.w-24;
+    const p1=proc.y+(narrow?40:proc.h*.50),p2=proc.y+(narrow?61:proc.h*.76);
+    const procText=has("wait")?"进程已退出":has("scan")&&key==="hit"?"匹配结果   "+line+":## 从你敲的命令…":has("open")?(key==="missing"?"打开失败   文件不存在":"已打开   "+file.split("/").at(-1)):has("start",.7)?"已装入 rg 可执行文件":has("start",.4)?"取得进程号，正在装入程序":"等待操作系统启动";
+    write(procText,px,p1,small?12:15,has("start",.4)?colors.ink:colors.idle,{max:pw});
+    const channel=has("pipe")?(key==="missing"?"fd 2 → stderr    "+record.errBytes+" B":"fd 1 → stdout    "+record.outBytes+" B"):"fd 1  标准输出      fd 2  标准错误";
+    write(channel,px,p2,small?11:13,has("pipe")?(key==="missing"?colors.error:colors.mint):colors.muted,{code:true,max:pw});
+
+    station(doc,"课程文件",has("open")?(key==="missing"?"打开失败":"已打开"):"等待读取",["open","scan"].includes(id),has("open"));
+    const dx=doc.x+12,dw=doc.w-24;
+    write(file,dx,doc.y+(narrow?39:doc.h*.43),small?12:15,has("open")?colors.ink:colors.idle,{code:true,max:dw});
+    const sliceY=doc.y+(narrow?58:doc.h*.58), sh=Math.min(narrow?45:34,doc.y+doc.h-sliceY-6);
+    if(sh>10) {
+      box(dx,sliceY,dw,sh,4,has("scan")&&key==="hit"?"#253f3b":"#182625",has("scan")&&key==="hit"?"#598375":null);
+      let preview="等待文件路径";
+      if(has("open")) preview=key==="missing"?"ENOENT   没有这个文件":"文件已打开，准备匹配各行";
+      if(id==="scan"&&!has("scan",.64)) {
+        const n=Math.max(1,Math.floor(cap(p/.65)*(key==="hit"?Number(line):68)));
+        preview="查找中    第 "+n+" 行";
+      } else if(has("scan",.64)) preview=key==="hit"?record.stdout.trim():"已读到文件末尾，匹配数 0";
+      write(preview,dx+6,sliceY+sh/2,small?12:14,key==="missing"&&has("open")?colors.error:has("scan",.64)?colors.mint:colors.muted,{code:true,max:dw-12});
+    }
+    const routes={send:[term,runner,.40,.52],start:[runner,proc,.70,.43],open:[proc,doc,.5,.44],scan:[doc,proc,.76,.59],pipe:[proc,runner,.78,.73],wait:[proc,runner,.47,.55],answer:[runner,term,.5,narrow?.87:.82]};
+    if(routes[id]) {
+      const [from,to,y1,y2]=routes[id];
+      const a=port(from,narrow||from!==term?"left":"right",y1),b=port(to,narrow||to!==term?"left":"right",y2);
+      const outside=narrow?12:(term.x+term.w+(runner.x-term.x-term.w)*(from===term||to===term?.51:.72));
+      track([a,{x:outside,y:a.y},{x:outside,y:b.y},b],steps[index].token,p,narrow,key==="missing"&&(id==="open"||id==="pipe"));
+    }
+  }
+
+  function resize() {
+    const rect=film.getBoundingClientRect();width=rect.width;height=rect.height;ratio=Math.min(devicePixelRatio||1,2);
+    film.width=Math.round(width*ratio);film.height=Math.round(height*ratio);paint();
+  }
+  function tick(now) {
+    if(!playing) return;
+    progress+=Math.max(0,now-lastTime)/steps[index].ms; lastTime=now;
+    if(progress>=1){
+      if(index===steps.length-1){progress=1;playing=false;sync();}
+      else{index++;progress=0;sync();}
+    }
+    paint();if(playing) raf=requestAnimationFrame(tick);
+  }
+  function stop(){playing=false;cancelAnimationFrame(raf);sync();}
+  function run(){if(playing)return;if(index===steps.length-1&&progress>=.99){index=0;progress=0;}
+    playing=true;lastTime=performance.now();sync();paint();raf=requestAnimationFrame(tick);}
+  function jump(i){stop();index=cap(i,0,steps.length-1);progress=1;sync();paint();}
+  $("play").onclick=()=>playing?stop():run();
+  $("next").onclick=()=>jump(index+1);$("prev").onclick=()=>jump(index-1);
+  $("scenario").onchange=()=>{stop();prepare($("scenario").value);paint();};
+  $("run-case").onclick=()=>{stop();prepare($("scenario").value);$("experiment").open=false;film.scrollIntoView({block:"nearest"});run();};
+  $("copy").onclick=async()=>{
+    try{await navigator.clipboard.writeText($("command").textContent);$("copy").textContent="已复制";}
+    catch{const r=document.createRange();r.selectNodeContents($("command"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$("copy").textContent=document.execCommand("copy")?"已复制":"已选中，可手动复制";}
+    clearTimeout(copyTimer);copyTimer=setTimeout(()=>{$("copy").textContent="复制命令";},1800);
+  };
+  function focus(on){document.body.classList.toggle("focus",on);$("expand").setAttribute("aria-pressed",String(on));$("expand").textContent=on?(document.fullscreenElement?"退出全屏":"退出专注"):"全屏演示";}
+  $("expand").onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return;}
+    if(document.body.classList.contains("focus")){focus(false);return;}try{await document.documentElement.requestFullscreen();}catch{focus(true);}};
+  document.addEventListener("fullscreenchange",()=>focus(Boolean(document.fullscreenElement)));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.fullscreenElement)focus(false);});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)stop();});
+  reduced.addEventListener("change",()=>{if(reduced.matches)jump(index);});
+  prepare("hit");new ResizeObserver(resize).observe(film);resize();
+  if(!reduced.matches&&!document.hidden)run();else jump(0);
+})();
+
+</script></body></html>

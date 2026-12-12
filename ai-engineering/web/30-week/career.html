@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>求职实战 · 学习工作台</title>
+<script>
+  // Keep previously bookmarked assignment links and the same local record key.
+  let target = "#agent";
+  try { if (localStorage.getItem("lbb-career-v1")) target = "#career"; } catch {}
+  const old = /^#week-(\d+)$/.exec(location.hash);
+  if (old) target = "#career-" + Number(old[1]);
+  else if (/^#(portfolio|projects|lab-[a-z]+)$/.test(location.hash)) target = "#career" + "-" + location.hash.slice(1);
+  location.replace("workbench.html" + target);
+</script>
+</head>
+<body><a href="workbench.html#agent">进入学习工作台</a> · <a href="docs/14-求职实战路线.md">阅读求职路线</a></body>
+</html>

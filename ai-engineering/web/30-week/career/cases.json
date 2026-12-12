@@ -1,0 +1,10 @@
+[
+  {"question":"退款到账需要多久？","want":"R1@2"},
+  {"question":"退货运费谁承担？","want":"R2@1"},
+  {"question":"发票抬头在哪里改？","want":"F1@1"},
+  {"question":"复核队列的内部代号是什么？","want":null},
+  {"question":"复核队列的内部代号是什么？","staff":true,"want":"S1@1"},
+  {"question":"如何申请延长保修？","want":null},
+  {"question":"钱几天能回到卡里？","want":"R1@2"},
+  {"question":"开票时公司名字填在哪儿？","want":"F1@1"}
+]

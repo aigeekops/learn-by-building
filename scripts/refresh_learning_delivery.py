@@ -124,7 +124,7 @@ def build(destination=DEFAULT_STAGE,source=RAW_SOURCE):
   html=module('integrate_robot_practicums').transform(html)
   marker='  render();\n  if(globalThis.Tweak)'
   if html.count(marker)!=1:raise ValueError('Navigation startup marker missing or repeated')
-  html=html.replace(marker,(ROOT/'web/learning-app/navigation.js').read_text()+'\n'+marker,1)
+  html=html.replace(marker,'\n'.join((ROOT/'web/learning-app'/name).read_text() for name in ('continuation.js','navigation.js'))+'\n'+marker,1)
   html=module('course_inspectors').transform(html)
   html=sync_plan_estimates(html)
   validate(html)

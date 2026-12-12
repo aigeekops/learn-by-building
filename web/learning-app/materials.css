@@ -1,0 +1,104 @@
+/* Shared layout for the course directory and the searchable resource index. */
+#lbb-course-prototype .material-library,
+#lbb-course-prototype .course-materials{
+  --material-secondary:color-mix(in srgb,var(--lbb-muted) 70%,var(--lbb-ink));
+  container-type:inline-size;
+  min-width:0;
+}
+#lbb-course-prototype .material-library{max-width:1250px;margin-inline:auto}
+#lbb-course-prototype .material-bar,
+#lbb-course-prototype .material-meta,
+#lbb-course-prototype .material-bar [role=group],
+#lbb-course-prototype .material-bar label{display:flex;align-items:center}
+#lbb-course-prototype .material-bar{justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+#lbb-course-prototype .material-bar label{
+  gap:9px;padding:0 13px;min-width:0;flex:1 1 220px;max-width:440px;
+  background:var(--lbb-paper);border:1px solid var(--lbb-line);border-radius:9px;color:var(--material-secondary)
+}
+#lbb-course-prototype .material-bar label:focus-within{outline:2px solid var(--lbb-purple);outline-offset:2px}
+#lbb-course-prototype .material-bar input{
+  background:none;color:var(--lbb-ink);width:100%;height:44px;
+  min-width:0;border:none;padding:0;outline:none;font-size:14px
+}
+#lbb-course-prototype .material-bar [role=group]{gap:4px;flex-wrap:wrap}
+#lbb-course-prototype .material-bar button,
+#lbb-course-prototype .material-meta button,
+#lbb-course-prototype .material-course .button{
+  font-size:14px;line-height:1.5;font-weight:500;padding:8px 12px;cursor:pointer;
+  min-height:40px;border:0;border-radius:7px;background:transparent;color:var(--lbb-ink)
+}
+#lbb-course-prototype .material-bar button:hover,
+#lbb-course-prototype .material-bar [aria-pressed=true]{color:var(--lbb-purple-ink);background:var(--lbb-soft)}
+#lbb-course-prototype .material-bar [aria-pressed=true]{font-weight:650}
+#lbb-course-prototype .material-meta{gap:18px;min-height:46px;color:var(--material-secondary);font-size:13px}
+#lbb-course-prototype .material-meta button,
+#lbb-course-prototype .material-course .button{padding:6px 0;font-size:13px;color:var(--lbb-purple-ink)}
+#lbb-course-prototype .material-meta button:hover,
+#lbb-course-prototype .material-course .button:hover{text-decoration:underline}
+#lbb-course-prototype .material-results{
+  padding:0 clamp(14px,2.3cqw,28px);border:1px solid var(--lbb-line);
+  border-radius:12px;background:var(--lbb-paper)
+}
+#lbb-course-prototype .material-course{
+  display:grid;grid-template-columns:minmax(0,23%) minmax(0,1fr);align-items:start;
+  gap:22px;padding:21px 0;overflow-wrap:anywhere
+}
+#lbb-course-prototype .material-course+.material-course{border-top:1px solid var(--lbb-line)}
+#lbb-course-prototype .material-course header{padding-top:5px}
+#lbb-course-prototype .material-course header>div{display:flex;gap:0 14px;flex-wrap:wrap}
+#lbb-course-prototype .material-course h2{font-size:18px;line-height:1.4}
+#lbb-course-prototype .material-course p{font-size:13px;color:var(--material-secondary);margin-top:4px}
+#lbb-course-prototype .material-empty{padding:40px 8px;text-align:center}
+#lbb-course-prototype .material-links{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;align-items:start
+}
+#lbb-course-prototype .material-links a{
+  display:flex;min-width:0;gap:10px;align-items:flex-start;font-weight:500;
+  border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;
+  color:var(--lbb-ink);text-decoration:none;text-align:left
+}
+#lbb-course-prototype .material-links svg{color:var(--lbb-purple-ink);flex:none;margin-top:1px}
+#lbb-course-prototype .material-links [data-material-kind=video] svg{color:var(--lbb-green)}
+#lbb-course-prototype .material-links [data-material-kind=site] svg{color:var(--material-secondary)}
+#lbb-course-prototype .material-links small{font-size:12px;display:block;color:var(--material-secondary);margin-bottom:2px}
+#lbb-course-prototype .material-links .material-out{font-size:12px;color:var(--material-secondary);white-space:nowrap}
+#lbb-course-prototype .material-links a:is(:hover,:focus-visible){color:var(--lbb-purple-ink);background:var(--lbb-soft)}
+#lbb-course-prototype .course-materials{border-block:1px solid var(--lbb-line);margin:12px 0}
+#lbb-course-prototype .course-materials summary{
+  display:flex;align-items:center;min-height:46px;gap:6px 16px;cursor:pointer;list-style:none;
+  color:var(--lbb-purple-ink);font-size:14px;line-height:1.5;padding:8px 2px
+}
+#lbb-course-prototype .course-materials summary::-webkit-details-marker{display:none}
+#lbb-course-prototype .course-materials summary:focus-visible{outline:2px solid var(--lbb-purple);outline-offset:2px}
+#lbb-course-prototype .course-materials summary span{font-size:13px;color:var(--material-secondary)}
+#lbb-course-prototype .course-materials summary::after{
+  content:'';height:7px;width:7px;flex:none;border-right:2px solid;border-bottom:2px solid;
+  transform:rotate(45deg);margin:0 6px 4px auto
+}
+#lbb-course-prototype .course-materials[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+#lbb-course-prototype .course-materials .material-links{padding:0 0 12px}
+@container (max-width:760px){
+  #lbb-course-prototype .material-bar label{flex-basis:100%;max-width:none}
+  #lbb-course-prototype .material-bar input{font-size:16px}
+  #lbb-course-prototype .material-bar [role=group]{gap:0;justify-content:space-between;width:100%}
+  #lbb-course-prototype .material-bar button{padding:6px 8px;min-height:42px}
+  #lbb-course-prototype .material-course{grid-template-columns:1fr;gap:8px;padding:16px 0}
+  #lbb-course-prototype .material-course header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:0}
+  #lbb-course-prototype .material-course header>div{grid-area:1/2/3;display:grid;text-align:right}
+  #lbb-course-prototype .material-course header .workspace-current-tag{grid-column:1}
+  #lbb-course-prototype .material-course h2,#lbb-course-prototype .material-course p{grid-column:1}
+  #lbb-course-prototype .material-course .button{min-height:44px}
+}
+@container (max-width:555px){
+  #lbb-course-prototype .material-links{grid-template-columns:1fr;gap:1px}
+  #lbb-course-prototype .material-links a{padding:8px 0}
+  #lbb-course-prototype .material-bar button{font-size:13px;padding:6px;min-height:44px}
+  #lbb-course-prototype .material-meta{min-height:40px}
+  #lbb-course-prototype .course-materials summary{gap:8px}
+  #lbb-course-prototype .course-materials summary span{font-size:12px}
+}
+@container (max-width:340px){
+  #lbb-course-prototype .material-bar button{padding-inline:3px;font-size:12px}
+  #lbb-course-prototype .course-materials summary{display:grid;grid-template-columns:1fr auto;gap:2px}
+  #lbb-course-prototype .course-materials summary::after{grid-area:1/2/3}
+}

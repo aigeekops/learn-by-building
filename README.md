@@ -26,13 +26,13 @@ Python 3.11+ 标准库 + SQLite + 原生 HTML/CSS/JS，**零第三方依赖、�
 
 六门进阶课新增28讲，含已实跑的PyTorch、CPU DDP、FSDL完整本地项目与机械设计文件；见[课程更新与复现](docs/course-expansion-2026-11-09.md)。
 
-新版课程地图、各课程配套课件、双栏教学演示、个人路线和学习记录已纳入项目源码。第二批新增 MIT 18.06、MIT 18.05 与 CS229 各6讲，并同步地图、课程目录与新个人计划；范围与剩余课程见 [第二批说明](docs/map-math-batch2.md)，当前讲数以构建清单为准：
+新版课程地图、课程视频、课件与 GitHub 代码索引、双栏教学演示、个人路线和学习记录已纳入项目源码。第二批新增 MIT 18.06、MIT 18.05 与 CS229 各6讲，并同步地图、课程目录与新个人计划；范围与剩余课程见 [第二批说明](docs/map-math-batch2.md)，当前讲数以构建清单为准：
 
 ```bash
 python3 scripts/build_learning_app.py --serve   # http://127.0.0.1:8766/
 ```
 
-只构建时去掉 `--serve`，产物位于 `dist/learning/`；其中 `standalone.html` 可以离线打开。公开站点的根 `index.html` 就是同一套完整学习站，打开网站即进入课程地图与课件，`learning/` 保留同内容副本以兼容既有链接与回归脚本；旧工作台页面不再发布。开发与数据迁移说明见 [docs/learning-app.md](docs/learning-app.md)。
+只构建时去掉 `--serve`，产物位于 `dist/learning/`；其中 `standalone.html` 可以离线打开。公开站点的根 `index.html` 就是同一套完整学习站，打开网站即进入课程地图与课件，`learning/` 保留同内容副本以兼容既有链接与回归脚本；旧工作台页面不再发布。打开学习站后，可在导航栏选择“学习资料”，按课程、B 站、YouTube、课件或 GitHub 查找。开发与数据迁移说明见 [docs/learning-app.md](docs/learning-app.md)。
 
 ### 方式一 · 静态站点（推荐，不需要 Python 服务）
 

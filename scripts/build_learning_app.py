@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -69,9 +70,38 @@ def sidebar_branding():
     return '<section class="sidebar-links" aria-label="项目与作者"><div class="sidebar-author">' + content + repository + '</div></section>' if content or repository else ''
 
 
+
+def validate_materials(materials, courses):
+    """Check public course links before embedding them in the offline app."""
+    if not isinstance(materials, dict) or set(materials) != {course['id'] for course in courses}:
+        raise ValueError('学习资料与课程目录不一致')
+    for course, links in materials.items():
+        if not isinstance(links, list) or not links:
+            raise ValueError(f'{course} 没有学习资料')
+        seen = set()
+        for link in links:
+            if not isinstance(link, dict):
+                raise ValueError(f'{course} 的学习资料字段无效')
+            title, kind, source, url = (link.get(key) for key in ('title', 'kind', 'source', 'url'))
+            if not all(isinstance(value, str) for value in (title, kind, source, url)):
+                raise ValueError(f'{course} 的学习资料字段无效')
+            parts = urlsplit(url)
+            if (set(link) != {'title', 'kind', 'source', 'url'} or not title.strip()
+                    or source not in ('原课', '往期', '配套', '补充')
+                    or kind not in ('video', 'notes', 'code')
+                    or parts.scheme != 'https' or not parts.hostname or parts.username is not None
+                    or any(c.isspace() or c in '<>"\\' for c in url) or url in seen):
+                raise ValueError(f'{course} 的学习资料无效或重复：{url}')
+            seen.add(url)
+        if {link['kind'] for link in links} != {'video', 'notes', 'code'}:
+            raise ValueError(f'{course} 缺少视频、课件或代码')
+
 def assemble_source(destination):
     from scripts.build_static import public_configuration, public_value
     html = (SOURCE / 'layout.html').read_text()
+    courses = json.loads((ROOT / 'config/learning_app_catalog.json').read_text())
+    materials = json.loads((ROOT / 'config/course_materials.json').read_text())
+    validate_materials(materials, courses)
 
     def expand(match):
         kind, name = match.groups()
@@ -79,6 +109,12 @@ def assemble_source(destination):
         if source.is_symlink() or not source.is_file():
             raise ValueError('页面模块必须为项目内普通文件：' + name)
         text = source.read_text().strip('\n')
+        if name == 'workspace.js':
+            marker = '/* COURSE_MATERIALS */'
+            module = (SOURCE / 'materials.js').read_text()
+            if text.count(marker) != 1 or module.count('__COURSE_MATERIALS__') != 1:
+                raise ValueError('学习资料插槽缺失或重复')
+            text = text.replace(marker, module.replace('__COURSE_MATERIALS__', encoded(materials)))
         tag = 'style' if kind == 'STYLE' else 'script'
         return '<' + tag + '>\n' + text.replace('</script', '<\\/script') + '\n</' + tag + '>'
 
@@ -90,7 +126,7 @@ def assemble_source(destination):
     engine = (SOURCE / 'data-engine.js').read_text()
     values = {
         '__LEARNING_APP_PUBLIC_CONFIG__': public_value(public_configuration()),
-        '__LEARNING_APP_COURSE_LIST__': json.loads((ROOT / 'config/learning_app_catalog.json').read_text()),
+        '__LEARNING_APP_COURSE_LIST__': courses,
     }
     for token, value in values.items():
         if engine.count(token) != 1:
@@ -134,7 +170,7 @@ def split_assets(html, destination):
         (destination / name).write_bytes(raw)
         inventory.append({'path': name, 'kind': kind, 'sha256': checksum, 'bytes': len(raw)})
         return (f'<link rel="stylesheet" href="./{name}">' if kind == 'style'
-                else f'<script src="./{name}"></script>')
+                else f'<script defer src="./{name}"></script>')
 
     result = TAGS.sub(replace, html)
     return result, inventory

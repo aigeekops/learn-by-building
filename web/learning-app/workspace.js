@@ -240,7 +240,7 @@
     if(state.view!=='map'){atlasController?.dispose();atlasController=null;}
     ++workspaceTicket;main.hidden=false;renderAppChrome();
     if(state.view==='map')renderMap();
-    else if(state.view==='course')renderCourse();
+    else if(state.view==='course'){renderCourse();renderCourseMaterials();}
     else if(state.view==='lesson')renderLesson();
     else if(state.view==='personal')renderPersonalRoutes();
     else renderUnifiedPage(state.view);
@@ -265,6 +265,7 @@
     const headerSearch=root.querySelector('#lbb-map-search');if(headerSearch)headerSearch.value=state.search;
     const full = state.mapMode === 'courses';
     main.innerHTML = `<section class="branching-screen" aria-label="动态学习地图"><div class="atlas-view-toolbar"><button type="button" id="atlas-expand-control" class="atlas-expand-control cursor-interaction" aria-controls="atlas-map-panel" aria-expanded="${full}" data-action="atlas-mode" data-value="${full?'overview':'courses'}"><i data-lucide="${full?'git-merge':'git-branch'}" aria-hidden="true"></i><span>${full?'收起课程，查看主干':'展开全部课程'}</span><small>26</small></button><button type="button" class="atlas-motion cursor-interaction" data-action="atlas-motion" aria-pressed="${atlasSettings.playing}" aria-label="${atlasSettings.playing?'暂停地图动画':'播放地图动画'}"><i data-lucide="${atlasSettings.playing?'pause':'play'}" aria-hidden="true"></i><span>${atlasSettings.playing?'动画开启':'动画暂停'}</span></button><div class="atlas-zoom-controls" role="group" aria-label="地图缩放"><button type="button" data-atlas-zoom="out" aria-label="缩小学习地图" title="缩小">−</button><output class="atlas-zoom-value" aria-label="地图缩放比例" aria-live="polite">适应中</output><button type="button" data-atlas-zoom="in" aria-label="放大学习地图" title="放大">＋</button><button type="button" class="atlas-fit-button" data-atlas-zoom="fit" aria-pressed="true">适应一屏</button></div><label class="atlas-fullscreen-search"><span class="sr-label">全屏地图搜索</span><input type="search" data-atlas-search placeholder="搜索课程与知识点" value="${esc(state.search)}"></label><button type="button" class="atlas-fullscreen-toggle" data-atlas-fullscreen aria-pressed="${atlasFullscreenWanted}">${atlasFullscreenWanted?'退出全屏':'全屏地图'}</button></div><span class="sr-label" id="atlas-zoom-help">悬停节点预览详情，点击节点固定展开。用加减按钮缩放，放大后可在图内滚动。</span><div id="atlas-map-panel" class="atlas-map-frame" role="region" aria-label="动态学习地图"><div class="atlas-map-viewport" tabindex="0" aria-label="可缩放学习地图" aria-describedby="atlas-zoom-help"><div class="atlas-map-canvas">${full?atlasFullMarkup():document.getElementById('lbb-atlas-overview').innerHTML}</div></div><div class="atlas-map-overlay"><div class="atlas-footer"><span class="atlas-legend"><span><i class="legend-a"></i>模型研发</span><span><i class="legend-b"></i>AI 应用</span><span><i class="legend-c"></i>机器人</span><span><i class="legend-join"></i>能力交汇</span></span><span class="atlas-explore-label">悬停查看详情 · 点击节点固定</span></div><p class="map-caption" id="lbb-map-results"></p></div></div><section class="node-detail" id="lbb-node-detail" aria-label="当前知识点详情" ${state.nodeOpen?'':'hidden'}></section></section>`;
+    showCourseChoices();
     const toolbar=main.querySelector('.atlas-view-toolbar'),mapFrame=main.querySelector('.atlas-map-frame');
     if(toolbar&&mapFrame){
       mapFrame.prepend(toolbar);
@@ -302,6 +303,7 @@
   }
   function filterMap(){
     const q = state.search.trim().toLowerCase();
+    filterCourseChoices(q);
     let matches = 0;
     main.querySelectorAll('.atlas-clickable').forEach(el=>{
       const n=nodes[el.dataset.value];
@@ -1015,7 +1017,8 @@
     }else if(event.target.id==='lbb-current-learning-route'){
       const p=personalRoutes.items.find(p=>p.id===event.target.value&&p.status==='active');if(!p)return;
       if(state.view==='personal')syncPersonalDraft();
-      personalRoutes.activeId=p.id;taskScope='today';recordScope='route';resourceScope='route';projectScope='route';writePersonal();render();
+      selectedTrack=null;personalRoutes.activeId=p.id;taskScope='today';recordScope='route';resourceScope='route';projectScope='route';writePersonal();render();
+      if(state.view==='lesson')lessonFollowup();
     }else if(event.target.id==='lbb-personal-direction'){
       const direction=event.target.value;syncPersonalDraft();const old=personalDraft;
       if(direction!=='custom')personalDraft={...newDraft(direction),minutes:old.minutes,days:old.days,start:old.start,device:old.device,...(customPersonalName(old.name)?{name:old.name}:{})};
@@ -1032,9 +1035,9 @@
   }
   function mountWorkspaceCardFlow(){
     stopWorkspaceCardFlow();
-    const grid=main.querySelector('.workspace-resource-grid,.workspace-project-grid,.workspace-record-grid');
+    const grid=main.querySelector('.workspace-project-grid,.workspace-record-grid');
     if(!grid)return;
-    const cards=[...grid.children].filter(el=>el.matches('.workspace-resource,.workspace-project,.workspace-note'));
+    const cards=[...grid.children].filter(el=>el.matches('.workspace-project,.workspace-note'));
     if(!cards.length)return;
     const generation=workspaceCardGeneration;
     function layout(){
@@ -1055,7 +1058,7 @@
   let taskScope='today',recordScope='route',resourceScope='route',projectScope='route';
   let courseChangeBusy=false;
   const openTaskGroups=new Set(),taskGroupLimits=new Map(),taskListLimits=new Map();
-  const cleanLearningText=(s='')=>String(s).replace(/^\[个人路线 [A-Za-z0-9-]{16,80}(?: \/ [^\n\]]+)?\]\n?/gm,'').replace(/^\[个人路线配置 \{[^\n]*\}\]\n?/gm,'').replace(/^\[课程id [a-z0-9-]+\]\n?/gm,'');
+  const cleanLearningText=(s='')=>String(s).replace(/^\[个人路线 [A-Za-z0-9-]{16,80}(?: \/ [^\n\]]+)?\]\n?/gm,'').replace(/^\[个人路线配置 \{[^\n]*\}\]\n?/gm,'').replace(/^\[(?:课程id|讲次id) [a-z0-9-]+\]\n?/gm,'');
   const taskCourse=t=>t.note?.match(/^\[课程id ([a-z0-9-]+)\]$/m)?.[1]||null;
   const taskRoute=t=>t.note?.match(/^\[个人路线 ([A-Za-z0-9-]{16,80})(?: \/ [^\n\]]+)?\]$/m)?.[1]||null;
   const personalTasks=(p=activePersonal())=>p?workspaceData.tasks.filter(t=>p.taskIds?.includes(t.id)||taskRoute(t)===p.id):[];
@@ -1079,15 +1082,29 @@
   function renderUnifiedPage(view){
     const ticket=++workspaceTicket;
     paintWorkspace(view);
-    refreshWorkspace().then(()=>{if(ticket===workspaceTicket&&state.view===view){paintWorkspace(view);}recoverPriorFocus();}).catch(e=>{const el=main.querySelector('.workspace-status');if(el)el.textContent=e.message;});
+    refreshWorkspace().then(()=>{if(ticket===workspaceTicket&&state.view===view&&view!=='resources'){paintWorkspace(view);}recoverPriorFocus();}).catch(e=>{const el=main.querySelector('.workspace-status');if(el)el.textContent=e.message;});
     retryActivities();
   }
   function paintWorkspace(view){
     if(view==='today')renderTodayPage();else if(view==='routes')renderRoutePage();else if(view==='records')renderRecordsPage();else if(view==='resources')renderResourcesPage();else renderProjectPage();
     syncModuleHeader();mountWorkspaceCardFlow();icons();drawPersonalFocus();
   }
-  function recordCards(rows,compact=false){return rows.map(e=>{const text=cleanLearningText(e.body||e.result||e.question||''),owner=personalRoutes.items.find(p=>personalEntries(p).some(x=>x.id===e.id));return `<article class="workspace-note"><div class="workspace-note-meta"><time>${esc(e.entry_date)}</time><span>${{activity:'学习动态',note:'阅读笔记',experiment:'实验记录',review:'阶段复盘'}[e.kind]||'学习记录'}</span><span>${owner?esc(owner.name):'独立学习记录'}</span></div><h3>${esc(e.title)}</h3><p>${esc(text.slice(0,compact?150:400))}</p>${e.result?'<div class="workspace-result"><b>结果</b><p>'+esc(e.result)+'</p></div>':''}${e.next_step?'<p class="workspace-next">下一步：'+esc(e.next_step)+'</p>':''}<div class="row">${button('查看记录','workspace-note-open',e.id)}${!e.id.startsWith('auto-')&&owner?.id===activePersonal()?.id?button('编辑','workspace-note-edit',e.id):''}</div></article>`;}).join('');}
-  function taskCard(t,next=false){const c=expansionById[taskCourse(t)],done=t.state==='done',title=c&&t.title.startsWith(c.label+' · ')?t.title.slice(c.label.length+3):t.title;return `<article class="workspace-task ${done?'is-done':''} ${next?'is-next-task':''}"><div class="workspace-task-content"><div class="workspace-note-meta"><span>${done?'已完成':next?'下一项':t.state==='doing'?'进行中':t.due<routeDay()?'待续练':'待开始'}</span><span>${esc(t.due||'未排期')}</span><span>计划 ${t.minutes} 分钟</span>${c?'<span>'+esc(c.label)+'</span>':''}</div><h3 title="${esc(t.title)}">${esc(title)}</h3><details><summary>步骤与验收</summary><p class="workspace-prewrap">${esc(cleanLearningText(t.note))}</p>${t.evidence?'<p><b>已保存成果：</b>'+esc(t.evidence)+'</p>':''}</details></div><div class="workspace-task-actions">${!done?button('开始专注','workspace-start',t.id,true)+button('记录成果','workspace-complete',t.id):''}${button('编辑安排','workspace-task-edit',t.id)}</div></article>`;}
+  function recordCards(rows,compact=false){
+    if(!rows.length)return '';
+    const owners=new Map();
+    for(const p of personalRoutes.items){
+      for(const entry of personalEntries(p))if(!owners.has(entry.id))owners.set(entry.id,p);
+    }
+    return rows.map(e=>{const text=cleanLearningText(e.body||e.result||e.question||''),owner=owners.get(e.id);return `<article class="workspace-note"><div class="workspace-note-meta"><time>${esc(e.entry_date)}</time><span>${{activity:'学习动态',note:'阅读笔记',experiment:'实验记录',review:'阶段复盘'}[e.kind]||'学习记录'}</span><span>${owner?esc(owner.name):'独立学习记录'}</span></div><h3>${esc(e.title)}</h3><p>${esc(text.slice(0,compact?150:400))}</p>${e.result?'<div class="workspace-result"><b>结果</b><p>'+esc(e.result)+'</p></div>':''}${e.next_step?'<p class="workspace-next">下一步：'+esc(e.next_step)+'</p>':''}<div class="row">${button('查看记录','workspace-note-open',e.id)}${!e.id.startsWith('auto-')&&owner?.id===activePersonal()?.id?button('编辑','workspace-note-edit',e.id):''}</div></article>`;}).join('');}
+  function taskLessonIndex(c,t){
+    if(!c?.course||!t)return -1;
+    const id=t.note?.match(/^\[讲次id ([a-z0-9-]+)\]$/m)?.[1];
+    if(!id)return courses[c.course].lessons.findIndex(l=>t.title.startsWith(c.label+' · '+l[0]+' · '));
+    const topic=rfCourseTopics[c.course];
+    const items=topic?rfAPI.topicFor(topic).lessons:aidLessons(c.course);
+    return items.findIndex(l=>l.id===id);
+  }
+  function taskCard(t,next=false){const c=expansionById[taskCourse(t)],done=t.state==='done',title=c&&t.title.startsWith(c.label+' · ')?t.title.slice(c.label.length+3):t.title;return `<article class="workspace-task ${done?'is-done':''} ${next?'is-next-task':''}"><div class="workspace-task-content"><div class="workspace-note-meta"><span>${done?'已完成':next?'下一项':t.state==='doing'?'进行中':t.due<routeDay()?'待续练':'待开始'}</span><span>${esc(t.due||'未排期')}</span><span>计划 ${t.minutes} 分钟</span>${c?'<span>'+esc(c.label)+'</span>':''}</div><h3 title="${esc(t.title)}">${esc(title)}</h3><details><summary>步骤与验收</summary><p class="workspace-prewrap">${esc(cleanLearningText(t.note))}</p>${t.evidence?'<p><b>已保存成果：</b>'+esc(t.evidence)+'</p>':''}</details></div><div class="workspace-task-actions">${taskLessonIndex(c,t)>=0?button('打开本讲','workspace-task-lesson',t.id):''}${!done?button('开始专注','workspace-start',t.id,true)+button('记录成果','workspace-complete',t.id):''}${button('编辑安排','workspace-task-edit',t.id)}</div></article>`;}
   const taskOrder=(a,b)=>Number(a.state==='done')-Number(b.state==='done')||(a.due||'').localeCompare(b.due||'')||a.id-b.id;
   const taskGroupKey=(p,id)=>p.id+':'+id;
   function routeTaskGroups(p,tasks=personalTasks(p)){
@@ -1128,7 +1145,9 @@
   function renderTodayPage(){
     const p=activePersonal(),c=currentCourse();
     main.innerHTML=workspaceHeading('TODAY / 一步一步做出来','今日学习台','围绕当前课程推进今天的一小步，留下可以回看的结果。',p?button('＋ 新建任务','workspace-task-new'):button('制定路线','personal',null,true));
-    if(!p){main.insertAdjacentHTML('beforeend',scopedEmpty('先选一条属于你的路线。','从地图选择课程，按目标、时间和起点生成学习安排。'));return;}
+    if(!p){
+      main.insertAdjacentHTML('beforeend',startPanel()+'<p class="workspace-inline-empty">试学无需制定路线。想按天安排课程时，可以在这里制定路线。</p>');return;
+    }
     const tasks=personalTasks(),current=tasks.filter(t=>taskCourse(t)===c.id),today=routeDay();
     const ids=new Set(tasks.map(t=>t.id)),sessions=workspaceData.sessions.filter(s=>ids.has(s.task_id)&&dayOf(s.created_at)===routeDay()),minutes=sessions.reduce((n,s)=>n+s.minutes,0),done=tasks.filter(t=>t.state==='done').length;
     let shown=taskScope==='all'?tasks:taskScope==='course'?current:tasks.filter(t=>t.state!=='done'&&(!t.due||t.due<=today));
@@ -1136,9 +1155,11 @@
     const next=shown.find(t=>t.state!=='done');
     const description=taskScope==='today'?'整条路线截至 '+today+' 的未完成任务':taskScope==='course'?c.label+' 的全部任务（含后续安排和已完成）':'整条路线的全部任务（含后续安排和已完成）';
     const empty=taskScope==='today'?'今天没有待办或待续任务。后续安排可查看「本课程任务」或「整条路线」。':taskScope==='course'?'这门课程尚未安排学习任务。可以新建任务，或到「我的路线」调整后续安排。':'这条路线还没有学习任务，可以新建任务或调整路线。';
+    const upcoming=workspaceLoaded&&taskScope==='today'&&!shown.length&&tasks.filter(t=>t.state!=='done'&&t.due>today).sort(taskOrder)[0];
+    const preview=upcoming?'<p class="study-upcoming"><b>下次安排 · '+esc(upcoming.due)+'</b>'+esc(upcoming.title)+'</p>':'';
     const listLimit=taskListLimits.get(taskGroupKey(p,taskScope==='course'?c.id:'today'))||40;
     const taskList=taskScope==='all'?renderRouteTaskGroups(p,tasks):'<div class="workspace-task-list">'+(shown.length?shown.slice(0,listLimit).map(t=>taskCard(t,next?.id===t.id)).join(''):'<div class="workspace-inline-empty">'+(workspaceLoaded?empty:'正在读取学习安排…')+'</div>')+'</div>'+(shown.length>listLimit?'<div class="workspace-task-pagination"><span>已显示 '+listLimit+' / '+shown.length+' 项</span>'+button('显示更多任务','workspace-task-list-more')+'</div>':'');
-    main.insertAdjacentHTML('beforeend',`<section class="workspace-day-summary" aria-label="今日学习概况"><div class="workspace-day-count"><span>今日实际投入</span><strong>${minutes}<small> / ${p.minutes} 分钟</small></strong></div><progress value="${Math.min(minutes,p.minutes)}" max="${p.minutes}" aria-label="当日已记录 ${minutes} 分钟"></progress><span class="workspace-day-completed">路线任务 ${done} / ${tasks.length} 已完成</span>${button(c.course?'进入当前课程 →':'打开当前课程资料 ↗','workspace-open-current')}</section><div class="workspace-content-grid"><section class="workspace-card"><div class="workspace-section-top"><h2>我的学习任务</h2><div class="workspace-view-switch" role="group" aria-label="任务显示范围" aria-describedby="lbb-task-scope-description">${[['today','今日与待续'],['course','本课程任务'],['all','整条路线']].map(([id,label])=>`<button type="button" data-action="workspace-task-scope" data-value="${id}" aria-pressed="${taskScope===id}">${label}</button>`).join('')}</div></div><p id="lbb-task-scope-description" class="workspace-task-description" role="status">${esc(description)} · ${shown.length} 项</p>${taskList}</section><aside class="workspace-card"><div class="workspace-section-top"><h2>最近的学习记录</h2>${button('全部记录 →','records')}</div>${recordCards(personalEntries().filter(e=>!e.archived).slice(0,3),true)||'<p class="workspace-inline-empty">完成一次专注、保存成果或补充笔记后，记录会出现在这里。</p>'}${button('＋ 记下收获','workspace-note-new')}</aside></div><p class="workspace-status" role="status">${workspaceLoaded?'':'正在读取学习安排…'}</p>`);
+    main.insertAdjacentHTML('beforeend',`<section class="workspace-day-summary" aria-label="今日学习概况"><div class="workspace-day-count"><span>今日实际投入</span><strong>${minutes}<small> / ${p.minutes} 分钟</small></strong></div><progress value="${Math.min(minutes,p.minutes)}" max="${p.minutes}" aria-label="当日已记录 ${minutes} 分钟"></progress><span class="workspace-day-completed">路线任务 ${done} / ${tasks.length} 已完成</span>${button(c.course?'进入当前课程 →':'打开当前课程资料 ↗','workspace-open-current')}</section><div class="workspace-content-grid"><section class="workspace-card"><div class="workspace-section-top"><h2>我的学习任务</h2><div class="workspace-view-switch" role="group" aria-label="任务显示范围" aria-describedby="lbb-task-scope-description">${[['today','今日与待续'],['course','本课程任务'],['all','整条路线']].map(([id,label])=>`<button type="button" data-action="workspace-task-scope" data-value="${id}" aria-pressed="${taskScope===id}">${label}</button>`).join('')}</div></div><p id="lbb-task-scope-description" class="workspace-task-description" role="status">${esc(description)} · ${shown.length} 项</p>${taskList}${preview}</section><aside class="workspace-card"><div class="workspace-section-top"><h2>最近的学习记录</h2>${button('全部记录 →','records')}</div>${recordCards(personalEntries().filter(e=>!e.archived).slice(0,3),true)||'<p class="workspace-inline-empty">完成一次专注、保存成果或补充笔记后，记录会出现在这里。</p>'}${button('＋ 记下收获','workspace-note-new')}</aside></div><p class="workspace-status" role="status">${workspaceLoaded?'':'正在读取学习安排…'}</p>`);
   }
   function renderRoutePage(){
     const p=activePersonal(),c=currentCourse();main.innerHTML=workspaceHeading('MY PATH / 从选择到实践','我的学习路线','课程、阶段、今日任务和记录，沿着同一条路线连接。',button('新建路线','workspace-new-route')+(p?button('备份','workspace-export')+button('调整路线','workspace-edit-route',null,true):''));
@@ -1151,11 +1172,7 @@
     main.innerHTML=workspaceHeading('LEARNING JOURNAL / 观察、解释、复现','学习记录','把真实投入、操作、成果与问题，积累在自己的路线上。',button('备份与恢复','workspace-backup')+(p?button('＋ 记下收获','workspace-note-new',null,true):''));
     main.insertAdjacentHTML('beforeend',`<div class="workspace-record-summary"><span><b>${rows.length}</b> 篇记录</span><span><b>${count}</b> 次实验记录</span><div class="workspace-view-switch">${p?`<button type="button" data-action="workspace-record-scope" data-value="route" aria-pressed="${recordScope==='route'}">本路线</button>`:''}<button type="button" data-action="workspace-record-scope" data-value="all" aria-pressed="${recordScope==='all'}">全部记录</button></div></div><div class="workspace-record-grid">${recordCards(rows)||'<section class="workspace-empty workspace-record-empty"><span class="workspace-empty-icon" aria-hidden="true">▤</span><h2>先做一小步，记录会慢慢长出来。</h2><p>专注结束和成果保存会留下操作记录，也可以主动写下想法和问题。</p><div class="row">'+button(p?'去今日学习':'先制定路线',p?'workspace':'personal',null,true)+'</div></section>'}</div><p class="workspace-status" role="status">${workspaceLoaded?'':'正在读取学习记录…'}</p>`);
   }
-  function renderResourcesPage(){
-    const p=activePersonal();if(!p)resourceScope='all';const rows=resourceScope==='all'?expansionCourses:p.courseIds.map(id=>expansionById[id]);
-    main.innerHTML=workspaceHeading('RESOURCES / 为当前问题找依据','学习资料','课程讲义、官方教程与实践工具，放在该用到的课程旁。');
-    main.insertAdjacentHTML('beforeend',`<div class="workspace-section-top workspace-resource-toolbar"><span>${rows.length} 组课程与材料</span><div class="workspace-view-switch">${p?`<button type="button" data-action="workspace-resource-scope" data-value="route" aria-pressed="${resourceScope==='route'}">本路线资料</button>`:''}<button type="button" data-action="workspace-resource-scope" data-value="all" aria-pressed="${resourceScope==='all'}">全部资料</button></div></div><div class="workspace-resource-grid">${rows.map(item=>`<article class="workspace-card workspace-resource"><div class="workspace-note-meta"><span>${item.course?'当前专题 · 含课例':esc(item.phase)}</span>${p&&(p.currentCourseId||p.startCourseId)===item.id?'<span class="workspace-current-tag">正在学习</span>':''}</div><h2>${esc(item.label)}</h2><h3>${esc(item.title)}</h3><div class="workspace-source-list">${item.sources.map(([title,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(title)} <span>↗</span></a>`).join('')}</div><div class="row">${item.course?button('打开站内课程 →','workspace-open-course',item.id,true):button('查看学习目标','workspace-course-info',item.id)}${p&&!p.courseIds.includes(item.id)?button('加入个人路线','personal-add',item.id):''}</div></article>`).join('')}</div>`);
-  }
+  /* COURSE_MATERIALS */
   const integratedProjects=[
     {id:'rag-notes',title:'文档问答 RAG',subtitle:'用 Python 和可选的自有模型实现按版本检索、引用核验和资料不足时的拒答。',courses:['hfagents','cme295','fsdl'],outcome:'交付可调用的问答接口和留出评测。切换一次故障索引，按请求 ID 查明原因并完成回滚。',step:'在浏览器终端跑起步程序，对同一个问题请求 v1 和 v2，观察两份引用是否不同。',aiPracticum:'rag/build'},
     {id:'inventory-agent',title:'库存补货 Agent',subtitle:'让模型查库存、询价并提交可确认的补货草稿。',courses:['hfagents','cs146s'],outcome:'展示报价超时、停止等待、草稿核对和重复投递的实测结果。',step:'发送一次低库存请求，再按同一个业务键重放，核对最终草稿编号。',aiPracticum:'agent/build'},
@@ -1183,7 +1200,7 @@
   function workspaceModal(title,fields,handler,submitText='保存'){
     let dialog=root.querySelector('#lbb-workspace-dialog');if(!dialog){dialog=document.createElement('dialog');dialog.id='lbb-workspace-dialog';dialog.className='workspace-dialog';root.append(dialog);}
     dialog.innerHTML=`<form id="lbb-workspace-form"><div class="workspace-dialog-heading"><h2>${title}</h2><button type="button" data-action="workspace-dialog-close" aria-label="关闭窗口">×</button></div>${fields}<p class="workspace-form-error" role="alert"></p><div class="row workspace-dialog-actions"><button type="button" class="button" data-action="workspace-dialog-close">取消</button><button type="submit" class="button primary">${submitText}</button></div></form>`;
-    const form=dialog.querySelector('form');form.addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;form.querySelector('.workspace-form-error').textContent='';try{await handler(Object.fromEntries(new FormData(form)),form);dialog.close();}catch(err){form.querySelector('.workspace-form-error').textContent=err.message;}finally{b.disabled=false;}});dialog.showModal();return {dialog,form};
+    const form=dialog.querySelector('form');form.addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter||form.querySelector('[type="submit"]');if(b.disabled)return;b.disabled=true;form.querySelector('.workspace-form-error').textContent='';try{await handler(Object.fromEntries(new FormData(form)),form);dialog.close();}catch(err){form.querySelector('.workspace-form-error').textContent=err.message;}finally{b.disabled=b.dataset.blocked==='true';}});dialog.showModal();return {dialog,form};
   }
   function workspaceToast(message){let status=root.querySelector('#lbb-workspace-toast');if(!status){status=document.createElement('div');status.id='lbb-workspace-toast';status.setAttribute('role','status');root.append(status);}status.textContent=message;setTimeout(()=>{if(status.textContent===message)status.textContent='';},6000);}
   const workspaceField=(label,name,control)=>`<label for="workspace-${name}">${label}</label>${control.replace('<input','<input id="workspace-'+name+'"').replace('<textarea','<textarea id="workspace-'+name+'"').replace('<select','<select id="workspace-'+name+'"')}`;
@@ -1197,9 +1214,50 @@
   }
   let personalFocus=null,focusImported=false,focusOpening=false,focusSaving=false,focusHydration=null;
   const focusStoreKey=personalStoreKey+':focus-v2';
-  try{personalFocus=JSON.parse(localStorage.getItem(focusStoreKey)||'null');if(personalFocus){personalFocus.running=false;personalFocus.started=0;}}catch{}
+  // A tab holds the lock for the whole session, including the save dialog.
+  // Other tabs can display a snapshot but may not flush it on pagehide.
+  let releaseFocusLock=null,focusVersion=null,focusElsewhere=false,focusClaim=null;
+  function readFocusSnapshot(){
+    try{
+      focusVersion=localStorage.getItem(focusStoreKey);
+      personalFocus=JSON.parse(focusVersion||'null');
+      focusElsewhere=!!personalFocus?.running;
+      if(personalFocus){personalFocus.running=false;personalFocus.started=0;}
+    }catch{personalFocus=null;}
+  }
+  readFocusSnapshot();
+  function dropFocusLock(){
+    releaseFocusLock?.();releaseFocusLock=null;
+  }
+  async function claimFocus(){
+    if(releaseFocusLock)return;
+    if(focusClaim)return focusClaim;
+    focusClaim=new Promise((resolve,reject)=>{
+      const claim=lock=>{
+        if(!lock){reject(Error('另一个标签页正在专注，请在那里暂停并保存，或关闭该页后继续。'));return;}
+        readFocusSnapshot();
+        if(!globalThis.navigator?.locks&&focusElsewhere&&Date.now()-JSON.parse(focusVersion).started<6000){
+          reject(Error('另一个标签页正在计时，请稍后再试。'));return;
+        }
+        focusElsewhere=false;
+        return new Promise(release=>{releaseFocusLock=release;resolve();});
+      };
+      if(globalThis.navigator?.locks)navigator.locks.request(focusStoreKey,{ifAvailable:true},claim).catch(reject);
+      else claim(true);
+    });
+    try{await focusClaim;}finally{focusClaim=null;}
+  }
   const focusElapsed=()=>personalFocus?Math.min(86400,Math.max(0,personalFocus.seconds+(personalFocus.running?(Date.now()-personalFocus.started)/1000:0))):0;
-  function persistPersonalFocus(){if(personalFocus){personalFocus.seconds=focusElapsed();personalFocus.started=personalFocus.running?Date.now():0;}localStorage.setItem(focusStoreKey,JSON.stringify(personalFocus));}
+  function persistPersonalFocus(){
+    if(localStorage.getItem(focusStoreKey)!==focusVersion){
+      dropFocusLock();readFocusSnapshot();drawPersonalFocus();
+      throw Error('计时已在另一个页面更新，已保留最新记录。');
+    }
+    if(personalFocus){personalFocus.seconds=focusElapsed();personalFocus.started=personalFocus.running?Date.now():0;}
+    const next=JSON.stringify(personalFocus);
+    localStorage.setItem(focusStoreKey,next);focusVersion=next;
+    if(!personalFocus)dropFocusLock();
+  }
   function hydratePersonalFocus(){
     if(!personalFocus||workspaceLoaded||focusHydration)return;
     focusHydration=refreshWorkspace().then(drawPersonalFocus).catch(()=>{}).finally(()=>{focusHydration=null;});
@@ -1208,6 +1266,8 @@
     if(focusImported||personalFocus)return;focusImported=true;
     const old=await workbenchCall('resumeFocus').catch(()=>null);
     if(old?.key&&Number.isFinite(old.seconds)){
+      try{await claimFocus();}catch{return;}
+      if(personalFocus)return;
       const task=workspaceData.tasks.find(t=>t.id===Number(old.taskId));
       personalFocus={key:old.key,taskId:old.taskId,taskTitle:task?.title||old.taskTitle||'',routeId:old.routeId||taskRoute(task||{}),seconds:old.seconds,running:false,started:0,finishPayload:old.finishPayload||null};
       persistPersonalFocus();await workbenchCall('releaseFocus',{key:old.key}).catch(()=>{});drawPersonalFocus();hydratePersonalFocus();
@@ -1219,9 +1279,9 @@
     if(!personalFocus){dock.hidden=true;dock.dataset.key='';return;}
     dock.hidden=false;
     const task=workspaceData.tasks.find(t=>t.id===Number(personalFocus.taskId)),p=personalRoutes.items.find(p=>p.id===personalFocus.routeId),pending=!!personalFocus.finishPayload,busy=focusOpening||focusSaving,orphan=workspaceLoaded&&!task;
-    const s=Math.floor(focusElapsed()),clock=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),key=[personalFocus.key,personalFocus.running,pending,busy,workspaceLoaded,task?.title,p?.name].join('|');
+    const s=Math.floor(focusElapsed()),clock=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),key=[personalFocus.key,personalFocus.running,pending,busy,focusElsewhere,workspaceLoaded,task?.title,p?.name].join('|');
     if(dock.dataset.key===key&&dock.querySelector('output')){dock.querySelector('output').textContent=clock;return;}dock.dataset.key=key;
-    const status=focusSaving?'正在保存':focusOpening?'正在读取':pending?'等待保存':personalFocus.running?'正在专注':'已暂停';
+    const status=focusElsewhere?'其他页面的计时':focusSaving?'正在保存':focusOpening?'正在读取':pending?'等待保存':personalFocus.running?'正在专注':'已暂停';
     dock.innerHTML=`<div><small>${status} · ${p?esc(p.name):'学习任务'}</small><b>${esc(task?.title||personalFocus.taskTitle||(workspaceLoaded?'关联任务未找到':'正在读取原任务…'))}</b></div><output aria-label="专注时长">${clock}</output><div class="row">${pending?'':button(personalFocus.running?'暂停':'继续','workspace-focus-toggle')}${button(orphan?'处理计时':pending?'重试保存':'结束并保存','workspace-focus-finish',null,true)}</div>`;
     dock.querySelectorAll('button').forEach(b=>{b.disabled=busy;});
   }
@@ -1244,6 +1304,7 @@
     }finally{focusOpening=false;drawPersonalFocus();}
   }
   async function startPersonalFocus(task){
+    await claimFocus();
     if(personalFocus){if(Number(personalFocus.taskId)!==task.id)throw Error('请先保存当前专注，再开始另一项任务。');return drawPersonalFocus();}
     const p=personalRoutes.items.find(p=>p.id===taskRoute(task));
     personalFocus={key:crypto.randomUUID(),taskId:task.id,taskTitle:task.title,routeId:p?.id||taskRoute(task),seconds:0,running:true,started:Date.now()};persistPersonalFocus();drawPersonalFocus();
@@ -1272,7 +1333,51 @@
   function editWorkspaceNote(entry){const p=activePersonal();if(!p){go('personal');return;}const id=entry?.id||crypto.randomUUID(),e=entry||{title:'',entry_date:routeDay(),kind:'note',evidence_type:'reading',body:'',next_step:'',result:''};workspaceModal(entry?'编辑学习记录':'记下这次学习',workspaceField('标题','title',`<input name="title" value="${esc(e.title)}" maxlength="300" required>`)+`<div class="workspace-form-grid"><div>${workspaceField('日期','entry_date',`<input name="entry_date" type="date" value="${e.entry_date}" required>`)}</div><div>${workspaceField('类型','kind',`<select name="kind">${[['note','阅读笔记'],['experiment','实验记录'],['review','阶段复盘']].map(([id,n])=>`<option value="${id}" ${e.kind===id?'selected':''}>${n}</option>`).join('')}</select>`)}</div></div>`+workspaceField('学习收获','body',`<textarea name="body" rows="5" required maxlength="9000">${esc(cleanLearningText(e.body))}</textarea>`)+workspaceField('实际观察 / 结果','result',`<textarea name="result" rows="3" maxlength="9000">${esc(e.result||'')}</textarea>`)+workspaceField('结果依据','evidence_type',`<select name="evidence_type">${[['reading','阅读理解'],['calculation','计算'],['simulation','仿真'],['hardware','实际硬件测量'],['mixed','多种证据，分别注明']].map(([id,n])=>`<option value="${id}" ${e.evidence_type===id?'selected':''}>${n}</option>`).join('')}</select>`)+workspaceField('下一步','next_step',`<textarea name="next_step" rows="2" maxlength="9000">${esc(e.next_step||'')}</textarea>`),async values=>{await workbenchCall('journal',{profile:p,id,expectedUpdatedAt:e.updated_at,task_id:e.task_id,values:{...values,status:'recorded'}});await refreshWorkspace();go('records');},'保存学习记录');}
   function downloadWorkspace(name,value,type='application/json'){const url=URL.createObjectURL(new Blob([typeof value==='string'?value:JSON.stringify(value,null,2)],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   async function exportWorkspace(){const records=await workbenchCall('backup');downloadWorkspace('动手学-学习数据-'+routeDay()+'.json',{format:'learn-by-building-workspace',version:2,created_at:new Date().toISOString(),routes:personalRoutes,records});}
-  function openWorkspaceBackup(){let incoming=null,preview=null;const {form,dialog}=workspaceModal('备份与恢复',`<p class="lead">备份包含个人路线、任务、时长和学习记录。</p><div class="row">${button('下载完整备份','workspace-export')}</div><label for="workspace-backup-file">恢复备份文件</label><input id="workspace-backup-file" type="file" accept=".json,application/json"><div id="workspace-backup-preview"></div>`,async()=>{if(!incoming||!preview)throw Error('请先选择文件并检查预览。');if(personalFocus)throw Error('先结束并保存当前专注，再恢复备份。');await workbenchCall('backupRestore',{backup:incoming.records||incoming,checksum:preview.checksum,revision:preview.revision,confirmation:'replace-learning-records'});if(incoming.format==='learn-by-building-workspace'){personalRoutes=validateRouteRegistry(incoming.routes);writePersonal();}else{const profiles=await workbenchCall('routeIndex');personalRoutes={version:1,activeId:profiles[0]?.id||null,items:profiles};writePersonal();}await refreshWorkspace();renderAppChrome();go('records');},'确认恢复预览中的数据');form.querySelector('#workspace-backup-file').addEventListener('change',async event=>{const f=event.target.files[0];if(!f)return;try{if(f.size>12*1024*1024)throw Error('备份文件超过 12 MB');incoming=JSON.parse(await f.text());if(incoming.format==='learn-by-building-workspace')validateRouteRegistry(incoming.routes);preview=await workbenchCall('backupPreview',{backup:incoming.records||incoming});form.querySelector('#workspace-backup-preview').innerHTML=`<p class="lead">文件含 ${preview.counts.tasks} 个任务、${preview.counts.sessions} 条时长、${preview.counts.learning_entries} 篇记录。恢复会替换当前记录，系统会先保存一份安全备份。</p>`;}catch(e){form.querySelector('.workspace-form-error').textContent=e.message;}});}
+  function openWorkspaceBackup(){
+    let selection=0,ready=null;
+    const {form}=workspaceModal('备份与恢复',`<p class="lead">备份包含个人路线、任务、时长和学习记录。请在相同网址和浏览器中继续学习。</p>
+      <div class="row">${button('下载完整备份','workspace-export')}${button('下载上次恢复前的安全备份','workspace-safety-export')}</div>
+      <label for="workspace-backup-file">恢复备份文件</label>
+      <input id="workspace-backup-file" type="file" accept=".json,application/json">
+      <div id="workspace-backup-preview" role="status"></div>`,async()=>{
+      if(!ready||ready.file!==input.files[0])throw Error('请先选择文件并检查预览。');
+      if(personalFocus||JSON.parse(localStorage.getItem(focusStoreKey)||'null'))throw Error('先结束并保存当前专注，再恢复备份。');
+      const {backup,preview,routes}=ready;
+      input.disabled=true;
+      try{
+        await workbenchCall('backupRestore',{backup,checksum:preview.checksum,revision:preview.revision,confirmation:'replace-learning-records'});
+        ready=null;submit.dataset.blocked='true';
+        if(routes)personalRoutes=routes;
+        else{
+          const profiles=await workbenchCall('routeIndex');
+          personalRoutes={version:1,activeId:profiles[0]?.id||null,items:profiles};
+        }
+        writePersonal();await refreshWorkspace();renderAppChrome();go('records');
+      }finally{input.disabled=false;}
+    },'确认恢复预览中的数据');
+    const input=form.querySelector('#workspace-backup-file'),submit=form.querySelector('[type="submit"]');
+    const status=form.querySelector('#workspace-backup-preview'),error=form.querySelector('.workspace-form-error');
+    submit.disabled=true;submit.dataset.blocked='true';
+    input.addEventListener('change',async()=>{
+      const file=input.files[0],ticket=++selection;
+      ready=null;submit.disabled=true;submit.dataset.blocked='true';status.textContent='';error.textContent='';
+      if(!file)return;
+      status.textContent='正在检查备份…';
+      try{
+        if(file.size>12*1024*1024)throw Error('备份文件超过 12 MB');
+        const incoming=JSON.parse(await file.text()),wrapped=incoming?.format==='learn-by-building-workspace';
+        const routes=wrapped?validateRouteRegistry(incoming.routes):null,backup=wrapped?incoming.records:incoming;
+        const preview=await workbenchCall('backupPreview',{backup});
+        if(ticket!==selection)return;
+        const counts=preview.counts;
+        status.textContent=`${file.name} 含 ${counts.tasks} 个任务、${counts.sessions} 条时长、${counts.learning_entries} 篇记录。恢复会替换当前记录，系统会先保存一份安全备份。`;
+        ready={file,backup,preview,routes};submit.disabled=false;submit.dataset.blocked='false';
+      }catch(e){
+        if(ticket!==selection)return;
+        status.textContent='';error.textContent=e instanceof SyntaxError?'文件不是有效的 JSON 备份，请重新选择。':e.message;
+      }
+    });
+  }
   function openWorkspaceCourse(id,lesson){const c=expansionById[id];if(!c)return;if(c.course){state.node=c.node;go('course',c.course);enqueueActivity(id,'course','打开了课程地图与目录。');if(lesson&&lesson<=courses[c.course].lessons.length){state.selected=lesson;renderLessonPreview();save();}}else{workspaceModal(c.label,`<p class="lead">${esc(c.title)}</p><p>${esc(c.summary)}</p><h3>开始前</h3><p>${esc(c.prereq)}</p><h3>怎样检验</h3><p>${esc(c.check)}</p><div class="workspace-source-list">${c.sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(n)} ↗</a>`).join('')}</div>`,async()=>{},'知道了');}}
   let activities=[];try{activities=JSON.parse(localStorage.getItem(personalStoreKey+':activities')||'[]');}catch{}
   let activityBusy=false;
@@ -1307,8 +1412,11 @@
       else if(action==='workspace-task-edit'&&task)editWorkspaceTask(task);
       else if(action==='workspace-start'&&task)await startPersonalFocus(task);
       else if(action==='workspace-complete'&&task)finishWorkspaceTask(task);
-      else if(action==='workspace-focus-toggle'&&personalFocus){if(focusOpening||focusSaving)return;if(personalFocus.finishPayload)throw Error('本次结果正在等待保存，请点击“重试保存”。');persistPersonalFocus();personalFocus.running=!personalFocus.running;personalFocus.started=personalFocus.running?Date.now():0;persistPersonalFocus();drawPersonalFocus();}
-      else if(action==='workspace-focus-finish'&&personalFocus)await openPersonalFocusResult();
+      else if(action==='workspace-focus-toggle'&&personalFocus){if(focusOpening||focusSaving)return;await claimFocus();if(!personalFocus){dropFocusLock();drawPersonalFocus();return;}if(personalFocus.finishPayload)throw Error('本次结果正在等待保存，请点击“重试保存”。');persistPersonalFocus();personalFocus.running=!personalFocus.running;personalFocus.started=personalFocus.running?Date.now():0;persistPersonalFocus();drawPersonalFocus();}
+      else if(action==='workspace-focus-finish'&&personalFocus){
+        await claimFocus();
+        if(personalFocus)await openPersonalFocusResult();else{dropFocusLock();drawPersonalFocus();}
+      }
       else if(action==='workspace-focus-export'&&personalFocus)downloadWorkspace('保留的专注计时-'+personalFocus.key+'.json',{format:'learn-by-building-pending-focus',version:1,created_at:new Date().toISOString(),focus:personalFocus});
       else if(action==='workspace-dialog-close')root.querySelector('#lbb-workspace-dialog')?.close();
       else if(action==='workspace-note-new')editWorkspaceNote();
@@ -1316,15 +1424,44 @@
       else if(action==='workspace-note-open'){const e=workspaceData.entries.find(e=>e.id===id);if(e)workspaceModal(esc(e.title),`<p class="small muted">${esc(e.entry_date)}</p>`+Object.entries({body:'学习收获',question:'问题',prediction:'预测',procedure:'操作与条件',result:'实际结果',conclusion:'结论',next_step:'下一步'}).filter(([k])=>e[k]).map(([k,label])=>'<h3>'+label+'</h3><p class="workspace-prewrap">'+esc(cleanLearningText(e[k]))+'</p>').join(''),async()=>{},'关闭');}
       else if(action==='workspace-export')await exportWorkspace();
       else if(action==='workspace-backup')openWorkspaceBackup();
+      else if(action==='workspace-safety-export'){
+        try{downloadWorkspace('动手学-恢复前安全备份-'+routeDay()+'.json',await workbenchCall('safetyBackup'));}
+        catch(e){b.closest('form').querySelector('.workspace-form-error').textContent=e.message;}
+      }
       else if(action==='workspace-open-course'||action==='workspace-course-info')openWorkspaceCourse(id);
-      else if(action==='workspace-open-current'){const c=currentCourse(),next=personalTasks().filter(t=>taskCourse(t)===c.id&&t.state!=='done').sort((a,b)=>a.due.localeCompare(b.due))[0];const index=c.course?courses[c.course].lessons.findIndex(l=>next?.title.startsWith(c.label+' · '+l[0]+' · ')):-1;openWorkspaceCourse(c.id,index>=0?index+1:undefined);}
+      else if(action==='workspace-task-lesson'&&task){
+        const c=expansionById[taskCourse(task)],index=taskLessonIndex(c,task);
+        if(index>=0)openWorkspaceCourse(c.id,index+1);
+      }
+      else if(action==='workspace-open-current'){
+        const c=currentCourse(),next=personalTasks().filter(t=>taskCourse(t)===c.id&&t.state!=='done').sort(taskOrder)[0];
+        const index=taskLessonIndex(c,next);
+        openWorkspaceCourse(c.id,index>=0?index+1:undefined);
+      }
       else if(action==='workspace-course-current'){b.disabled=true;try{await switchCurrentCourse(id);}finally{b.disabled=false;}}
       else if(action.startsWith('workspace-project-')){const x=integratedProjects.find(x=>x.id===id);if(!x)return;if(action==='workspace-project-task')editWorkspaceTask(null,x);else if(action==='workspace-project-sample'){state.node=courses[x.sample].node;go('lesson',x.sample);enqueueActivity(x.sample,'sample','打开了项目中的站内课例。');}else workspaceModal(x.title,`<p class="lead">${x.subtitle}</p><h3>先做这一小步</h3><p>${x.step}</p><h3>验收产出</h3><p>${x.outcome}</p>`,async()=>{},'知道了');}
       icons();
     }catch(e){workspaceToast(e.message);}
   });
-  setInterval(()=>{if(personalFocus){if(personalFocus.running)persistPersonalFocus();drawPersonalFocus();}},1000);
-  addEventListener('pagehide',()=>{if(personalFocus){persistPersonalFocus();personalFocus.running=false;personalFocus.started=0;persistPersonalFocus();}});
+  function syncOtherFocus(){
+    if(releaseFocusLock||focusClaim)return;
+    readFocusSnapshot();drawPersonalFocus();hydratePersonalFocus();
+  }
+  addEventListener('storage',event=>{if(event.key===focusStoreKey||event.key===null)syncOtherFocus();});
+  addEventListener('pageshow',event=>{if(event.persisted)syncOtherFocus();});
+  setInterval(()=>{
+    if(!personalFocus?.running||!releaseFocusLock)return;
+    try{persistPersonalFocus();drawPersonalFocus();}
+    catch(e){workspaceToast(e.message);}
+  },1000);
+  addEventListener('pagehide',()=>{
+    if(!releaseFocusLock)return;
+    try{
+      if(personalFocus?.running){
+        personalFocus.seconds=focusElapsed();personalFocus.running=false;personalFocus.started=0;persistPersonalFocus();
+      }
+    }finally{dropFocusLock();}
+  });
 
   render();
   if(globalThis.Tweak){

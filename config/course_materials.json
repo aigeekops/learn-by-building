@@ -1,0 +1,169 @@
+{
+  "cs50p": [
+    {"kind": "video", "source": "补充", "title": "黑马程序员 · Python 零基础入门", "url": "https://www.bilibili.com/video/BV1Az4y1S7oK/"},
+    {"kind": "video", "source": "原课", "title": "哈佛第 0 讲 · 函数和变量", "url": "https://www.youtube.com/watch?v=JP7ITIXGpHk"},
+    {"kind": "notes", "source": "原课", "title": "第 0 讲笔记与代码讲解", "url": "https://cs50.harvard.edu/python/notes/0/"},
+    {"kind": "code", "source": "原课", "title": "哈佛课堂示例源文件", "url": "https://cdn.cs50.net/python/2022/x/lectures/0/src0/"},
+    {"kind": "code", "source": "补充", "title": "CS50 的 Python 工具库", "url": "https://github.com/cs50/python-cs50"}
+  ],
+  "tools": [
+    {"kind": "video", "source": "补充", "title": "尚硅谷 · Git 与 GitHub 基础", "url": "https://www.bilibili.com/video/BV1pW411A7a5/"},
+    {"kind": "video", "source": "原课", "title": "MIT 2026 第 1 讲 · Shell 入门", "url": "https://www.youtube.com/watch?v=MSgoeuMqUmU"},
+    {"kind": "notes", "source": "原课", "title": "Shell 命令、管道与课后练习", "url": "https://missing.csail.mit.edu/2026/course-shell/"},
+    {"kind": "code", "source": "原课", "title": "课程网站源码与讲义中的示例", "url": "https://github.com/missing-semester/missing-semester"}
+  ],
+  "linear": [
+    {"kind": "video", "source": "补充", "title": "李沐 · 向量与矩阵运算", "url": "https://www.bilibili.com/video/BV1eK4y1U7Qy/"},
+    {"kind": "video", "source": "原课", "title": "Strang 第 1 讲 · 线性方程的几何意义", "url": "https://www.youtube.com/watch?v=J7DzL2_Na80"},
+    {"kind": "video", "source": "原课", "title": "MIT OCW · 2010 版全套录像", "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/"},
+    {"kind": "notes", "source": "原课", "title": "MIT 习题与参考解答", "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/assignments/"},
+    {"kind": "notes", "source": "配套", "title": "MIT 18.06 · 2025 版讲义仓库", "url": "https://github.com/mitmath/1806"},
+    {"kind": "code", "source": "补充", "title": "用 Python 实现矩阵运算", "url": "https://github.com/TheAlgorithms/Python/tree/master/linear_algebra"}
+  ],
+  "probability": [
+    {"kind": "video", "source": "补充", "title": "3Blue1Brown · 直观理解贝叶斯定理", "url": "https://www.bilibili.com/video/BV1R7411a76r/"},
+    {"kind": "video", "source": "补充", "title": "MIT 6.041SC · 条件概率与贝叶斯法则", "url": "https://www.youtube.com/watch?v=TluTv5V0RmE"},
+    {"kind": "notes", "source": "原课", "title": "18.05 课前阅读与课堂练习", "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials/"},
+    {"kind": "code", "source": "补充", "title": "Think Stats 第三版 · Python 实验", "url": "https://github.com/AllenDowney/ThinkStats"}
+  ],
+  "cs229": [
+    {"kind": "video", "source": "补充", "title": "李沐 · 线性回归与基础优化算法", "url": "https://www.bilibili.com/video/BV1PX4y1g7KC/"},
+    {"kind": "video", "source": "往期", "title": "吴恩达 2018 第 1 讲 · 机器学习", "url": "https://www.youtube.com/watch?v=jGwO_UgTS7I"},
+    {"kind": "notes", "source": "往期", "title": "斯坦福 2022 机器学习讲义（PDF）", "url": "https://cs229.stanford.edu/notes2022fall/main_notes.pdf"},
+    {"kind": "code", "source": "补充", "title": "scikit-learn 线性模型示例", "url": "https://github.com/scikit-learn/scikit-learn/tree/main/examples/linear_model"}
+  ],
+  "d2l": [
+    {"kind": "video", "source": "原课", "title": "李沐第 4 讲 · 数据操作与预处理", "url": "https://www.bilibili.com/video/BV1CV411Y7i4/"},
+    {"kind": "video", "source": "配套", "title": "Alex Smola · 张量操作与广播", "url": "https://www.youtube.com/watch?v=DBp9zEyVaYE"},
+    {"kind": "notes", "source": "原课", "title": "中文版 · 数据操作与习题", "url": "https://zh.d2l.ai/chapter_preliminaries/ndarray.html"},
+    {"kind": "notes", "source": "原课", "title": "李沐中文课表与各讲材料", "url": "https://courses.d2l.ai/zh-v2/"},
+    {"kind": "code", "source": "原课", "title": "中文版教材与可运行代码", "url": "https://github.com/d2l-ai/d2l-zh"}
+  ],
+  "cme295": [
+    {"kind": "video", "source": "补充", "title": "李沐 · 自注意力如何计算", "url": "https://www.bilibili.com/video/BV19o4y1m7mo/"},
+    {"kind": "video", "source": "原课", "title": "斯坦福 2026 第 1 讲 · Transformer", "url": "https://www.youtube.com/watch?v=114i2Kz-LZA"},
+    {"kind": "notes", "source": "原课", "title": "2026 第 1 讲幻灯片（PDF）", "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf"},
+    {"kind": "code", "source": "补充", "title": "Hugging Face Transformers 实现", "url": "https://github.com/huggingface/transformers"}
+  ],
+  "cs336": [
+    {"kind": "video", "source": "补充", "title": "3Blue1Brown · 从 GPT 看 Transformer", "url": "https://www.bilibili.com/video/BV13z421U7cs/"},
+    {"kind": "video", "source": "原课", "title": "斯坦福 2026 第 1 讲 · 分词", "url": "https://www.youtube.com/watch?v=JuoVZkPBiKk"},
+    {"kind": "video", "source": "原课", "title": "2026 春季课程播放列表", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV"},
+    {"kind": "notes", "source": "原课", "title": "第 3 讲幻灯片（PDF）", "url": "https://github.com/stanford-cs336/lectures/blob/main/lecture_03.pdf"},
+    {"kind": "code", "source": "原课", "title": "第 1 讲 · 可运行的 Python 讲义", "url": "https://github.com/stanford-cs336/lectures/blob/main/lecture_01.py"},
+    {"kind": "code", "source": "原课", "title": "作业 1 · 从分词到训练", "url": "https://github.com/stanford-cs336/assignment1-basics"}
+  ],
+  "hfagents": [
+    {"kind": "video", "source": "补充", "title": "Hello-Agents · 智能体范式与实现", "url": "https://www.bilibili.com/video/BV12Z63BCEn6/"},
+    {"kind": "video", "source": "原课", "title": "Hugging Face · 课程导览与答疑", "url": "https://www.youtube.com/watch?v=iLVyYDbdSmM"},
+    {"kind": "notes", "source": "原课", "title": "第一单元中文版 · 什么是智能体", "url": "https://huggingface.co/learn/agents-course/zh-CN/unit1/what-are-agents"},
+    {"kind": "code", "source": "原课", "title": "课程实验笔记本", "url": "https://github.com/huggingface/agents-course/tree/main/notebooks"},
+    {"kind": "code", "source": "配套", "title": "smolagents 工具调用框架", "url": "https://github.com/huggingface/smolagents"}
+  ],
+  "cs146s": [
+    {"kind": "video", "source": "补充", "title": "用 OpenCode 实践 Agent Skills", "url": "https://www.bilibili.com/video/BV1qs6jBrEh6/"},
+    {"kind": "video", "source": "补充", "title": "freeCodeCamp · 编程智能体实操", "url": "https://www.youtube.com/watch?v=ajfQWhGQGLE"},
+    {"kind": "video", "source": "补充", "title": "讲师 Mihail Eric 访谈 · AI 编程教学", "url": "https://www.youtube.com/watch?v=0_JtfuXVI10"},
+    {"kind": "notes", "source": "原课", "title": "2026 编程智能体运行框架（Google 幻灯片）", "url": "https://docs.google.com/presentation/d/1RZu-p18Qybbgm8WVP2RH04ESc4Bn377B-T9j5-TBFdQ/edit"},
+    {"kind": "code", "source": "原课", "title": "每周作业说明与项目起点", "url": "https://github.com/mihail911/modern-software-dev-assignments"}
+  ],
+  "cs231n": [
+    {"kind": "video", "source": "补充", "title": "李沐 · 卷积层", "url": "https://www.bilibili.com/video/BV1L64y1m7Nh/"},
+    {"kind": "video", "source": "原课", "title": "斯坦福 2025 第 1 讲 · 计算机视觉", "url": "https://www.youtube.com/watch?v=2fq9wYslV0A"},
+    {"kind": "notes", "source": "原课", "title": "2025 课表与每讲幻灯片", "url": "https://cs231n.stanford.edu/2025/schedule.html"},
+    {"kind": "notes", "source": "原课", "title": "作业 1 · 图像分类与代码包", "url": "https://cs231n.github.io/assignments2025/assignment1/"},
+    {"kind": "code", "source": "补充", "title": "TorchVision 视觉模型源码", "url": "https://github.com/pytorch/vision/tree/main/torchvision/models"}
+  ],
+  "fsdl": [
+    {"kind": "video", "source": "补充", "title": "李沐 · 模型评估", "url": "https://www.bilibili.com/video/BV1tQ4y1S7Ty/"},
+    {"kind": "video", "source": "原课", "title": "FSDL 2022 第 1 讲 · 何时使用机器学习", "url": "https://www.youtube.com/watch?v=-Iob-FW5jVM"},
+    {"kind": "notes", "source": "原课", "title": "实验 0 · 环境与实验安排", "url": "https://fullstackdeeplearning.com/course/2022/lab-0-overview/"},
+    {"kind": "code", "source": "原课", "title": "FSDL 2022 文字识别实验", "url": "https://github.com/the-full-stack/fsdl-text-recognizer-2022-labs"}
+  ],
+  "cs234": [
+    {"kind": "video", "source": "补充", "title": "赵世钰 · 状态、动作与策略", "url": "https://www.bilibili.com/video/BV1Dg41127zU/"},
+    {"kind": "video", "source": "往期", "title": "斯坦福 2024 第 1 讲 · 强化学习", "url": "https://www.youtube.com/watch?v=WsvFL-LjA6U"},
+    {"kind": "notes", "source": "原课", "title": "2026 每讲幻灯片与阅读材料", "url": "https://web.stanford.edu/class/cs234/modules.html"},
+    {"kind": "code", "source": "补充", "title": "Gymnasium 强化学习环境", "url": "https://github.com/Farama-Foundation/Gymnasium"}
+  ],
+  "arduino": [
+    {"kind": "video", "source": "补充", "title": "科技传播坊 · Arduino 入门", "url": "https://www.bilibili.com/video/BV1nx411U7Ht/"},
+    {"kind": "video", "source": "原课", "title": "Paul McWhorter 第 2 讲 · LED 原理", "url": "https://www.youtube.com/watch?v=9uHZB7-T_XA"},
+    {"kind": "notes", "source": "配套", "title": "Arduino 官方教程 · 让 LED 闪烁", "url": "https://docs.arduino.cc/built-in-examples/basics/Blink"},
+    {"kind": "code", "source": "配套", "title": "Arduino 官方 Blink 示例", "url": "https://github.com/arduino/arduino-examples/tree/main/examples/01.Basics/Blink"}
+  ],
+  "mit2007": [
+    {"kind": "video", "source": "补充", "title": "多级齿轮传动比怎么算", "url": "https://www.bilibili.com/video/BV1twkQBwEJu/"},
+    {"kind": "video", "source": "补充", "title": "齿轮比、运动与扭矩", "url": "https://www.youtube.com/watch?v=49DxlXs8tyk"},
+    {"kind": "notes", "source": "原课", "title": "MIT 2.007 设计与制造讲义", "url": "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/lecture-notes/"},
+    {"kind": "code", "source": "补充", "title": "CadQuery 参数化 CAD 示例", "url": "https://github.com/CadQuery/cadquery/tree/master/examples"}
+  ],
+  "modern": [
+    {"kind": "video", "source": "补充", "title": "动手学机器人学 · 齐次坐标与变换矩阵", "url": "https://www.bilibili.com/video/BV1Vt4y1h73W/"},
+    {"kind": "video", "source": "原课", "title": "第 3.3.1 节 · 齐次变换矩阵", "url": "https://www.youtube.com/watch?v=vlb3P7arbkU"},
+    {"kind": "notes", "source": "原课", "title": "3.3.1 配套文字讲解与视频", "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/"},
+    {"kind": "code", "source": "原课", "title": "作者配套代码库", "url": "https://github.com/NxRLab/ModernRobotics"}
+  ],
+  "pid": [
+    {"kind": "video", "source": "补充", "title": "用动画理解 PID 曲线与调参", "url": "https://www.bilibili.com/video/BV1zM4y157pk/"},
+    {"kind": "video", "source": "原课", "title": "MathWorks 第 1 讲 · 什么是 PID", "url": "https://www.youtube.com/watch?v=wkfEZmsQqiA"},
+    {"kind": "video", "source": "原课", "title": "MathWorks · PID 视频系列", "url": "https://www.mathworks.com/videos/series/understanding-pid-control.html"},
+    {"kind": "notes", "source": "配套", "title": "MathWorks · 控制器类型与公式", "url": "https://www.mathworks.com/help/control/ug/pid-controller-types-for-tuning.html"},
+    {"kind": "code", "source": "补充", "title": "Arduino PID 控制器实现", "url": "https://github.com/br3ttb/Arduino-PID-Library"}
+  ],
+  "kalman": [
+    {"kind": "video", "source": "补充", "title": "卡尔曼滤波 · 数据融合与协方差", "url": "https://www.bilibili.com/video/BV12D4y1S7fU/"},
+    {"kind": "video", "source": "补充", "title": "MathWorks · 为什么用卡尔曼滤波", "url": "https://www.youtube.com/watch?v=mwn8xhgNpFY"},
+    {"kind": "notes", "source": "原课", "title": "作者在线教材与各章入口", "url": "https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/"},
+    {"kind": "code", "source": "原课", "title": "第 4 章 · 一维卡尔曼滤波笔记本", "url": "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python/blob/master/04-One-Dimensional-Kalman-Filters.ipynb"}
+  ],
+  "ros": [
+    {"kind": "video", "source": "补充", "title": "鱼香 ROS · ROS 2 基础入门", "url": "https://www.bilibili.com/video/BV1gr4y1Q7j5/"},
+    {"kind": "video", "source": "补充", "title": "Jazzy 与 Gazebo 移动机器人仿真", "url": "https://www.youtube.com/watch?v=wOa1m8hzrgQ"},
+    {"kind": "notes", "source": "原课", "title": "ROS 2 Jazzy · Python 发布与订阅", "url": "https://github.com/ros2/ros2_documentation/blob/jazzy/source/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.rst"},
+    {"kind": "notes", "source": "原课", "title": "Gazebo Harmonic 与 ROS 安装说明", "url": "https://gazebosim.org/docs/harmonic/ros_installation/"},
+    {"kind": "code", "source": "原课", "title": "ROS 2 Jazzy 的 rclpy 示例", "url": "https://github.com/ros2/examples/tree/jazzy/rclpy"}
+  ],
+  "bonn": [
+    {"kind": "video", "source": "补充", "title": "摄像头怎样辅助定位与建图", "url": "https://www.bilibili.com/video/BV1ee411j7du/"},
+    {"kind": "video", "source": "原课", "title": "波恩大学 2020 · 机器人运动模型", "url": "https://www.youtube.com/watch?v=IVTV7vJgIkU"},
+    {"kind": "notes", "source": "补充", "title": "PythonRobotics · 粒子滤波定位", "url": "https://atsushisakai.github.io/PythonRobotics/modules/2_localization/particle_filter_localization/particle_filter_localization.html"},
+    {"kind": "code", "source": "补充", "title": "PythonRobotics 定位算法示例", "url": "https://github.com/AtsushiSakai/PythonRobotics/tree/master/Localization"}
+  ],
+  "manipulation": [
+    {"kind": "video", "source": "补充", "title": "机械臂视觉抓取代码讲解", "url": "https://www.bilibili.com/video/BV1wd9wYQECQ/"},
+    {"kind": "video", "source": "往期", "title": "MIT 2023 秋季课程播放列表", "url": "https://www.youtube.com/playlist?list=PLkx8KyIQkMfWr191lqbN8WfV08j-ui8WX"},
+    {"kind": "notes", "source": "原课", "title": "Tedrake 在线教材 · 第三章从抓取开始", "url": "https://manipulation.mit.edu/"},
+    {"kind": "code", "source": "原课", "title": "第 3 章 · 刚体变换练习笔记本", "url": "https://github.com/RussTedrake/manipulation/blob/master/book/pick/exercises/07_rigid_transforms.ipynb"}
+  ],
+  "nav2": [
+    {"kind": "video", "source": "补充", "title": "仿真、SLAM 建图与 Nav2 导航", "url": "https://www.bilibili.com/video/BV1PuTf6oErt/"},
+    {"kind": "video", "source": "补充", "title": "Automatic Addison · Jazzy 安装与导航", "url": "https://www.youtube.com/watch?v=gyskLlvX3oI"},
+    {"kind": "notes", "source": "原课", "title": "Nav2 Jazzy 官方入门教程", "url": "https://docs.nav2.org/jazzy/getting_started/"},
+    {"kind": "code", "source": "原课", "title": "Nav2 Simple Commander 示例", "url": "https://github.com/ros-navigation/navigation2/tree/main/nav2_simple_commander"}
+  ],
+  "moveit": [
+    {"kind": "video", "source": "补充", "title": "用 MTC 规划机械臂抓取任务", "url": "https://www.bilibili.com/video/BV1JC9UYjErK/"},
+    {"kind": "video", "source": "往期", "title": "PickNik · MoveIt 2 入门（2021）", "url": "https://www.youtube.com/watch?v=TZhZpXW_sLI"},
+    {"kind": "notes", "source": "原课", "title": "在 RViz 中完成第一次规划", "url": "https://moveit.picknik.ai/main/doc/tutorials/quickstart_in_rviz/quickstart_in_rviz_tutorial.html"},
+    {"kind": "code", "source": "原课", "title": "MoveIt 2 教程源码与配套示例", "url": "https://github.com/moveit/moveit2_tutorials/tree/main/doc/tutorials"}
+  ],
+  "lerobot": [
+    {"kind": "video", "source": "补充", "title": "LeRobot v0.5 代码与数据集结构", "url": "https://www.bilibili.com/video/BV1WMXLBmEKM/"},
+    {"kind": "video", "source": "配套", "title": "Hugging Face · 训练机器人叠衬衫", "url": "https://www.youtube.com/watch?v=dPe9v4gqbdg"},
+    {"kind": "notes", "source": "原课", "title": "LeRobotDataset v3.0 数据格式", "url": "https://huggingface.co/docs/lerobot/lerobot-dataset-v3"},
+    {"kind": "code", "source": "原课", "title": "LeRobot 训练与推理代码", "url": "https://github.com/huggingface/lerobot"}
+  ],
+  "cs224r": [
+    {"kind": "video", "source": "补充", "title": "赵世钰 · 策略梯度与 REINFORCE", "url": "https://www.bilibili.com/video/BV1gM41167Lz/"},
+    {"kind": "video", "source": "往期", "title": "斯坦福 2025 春季课程播放列表", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rPwxE0ONYRa_itZFdaKCylL"},
+    {"kind": "notes", "source": "原课", "title": "2026 第 2 讲 · 模仿学习（PDF）", "url": "https://cs224r.stanford.edu/slides/02_cs224r_imitation_2026.pdf"},
+    {"kind": "code", "source": "补充", "title": "CleanRL · 单文件 PPO 实现", "url": "https://github.com/vwxyzjn/cleanrl/blob/master/cleanrl/ppo.py"}
+  ],
+  "underactuated": [
+    {"kind": "video", "source": "补充", "title": "小车倒立摆动力学与 LQR 仿真", "url": "https://www.bilibili.com/video/BV1AF411R7T6/"},
+    {"kind": "video", "source": "往期", "title": "MIT 2022 春季课程播放列表", "url": "https://www.youtube.com/playlist?list=PLkx8KyIQkMfXyKku6DstXjD9xU93ptDyc"},
+    {"kind": "notes", "source": "原课", "title": "第 3 章 · 双连杆、倒立摆与四旋翼", "url": "https://underactuated.mit.edu/acrobot.html"},
+    {"kind": "code", "source": "原课", "title": "小车倒立摆平衡练习笔记本", "url": "https://github.com/RussTedrake/underactuated/blob/master/book/acrobot/exercises/cartpole_balancing.ipynb"}
+  ]
+}

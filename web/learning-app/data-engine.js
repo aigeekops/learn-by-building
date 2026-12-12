@@ -41,7 +41,8 @@
         const marker=`[个人路线 ${body.id} / ${i+1}]`,task=planned.tasks[i];
         const courseId=task.unit_id.replace('curriculum:personal-','').split('--')[0];
         const configuration=i===0?'[个人路线配置 '+JSON.stringify({...body,currentCourseId:body.startCourseId,status:'active'})+']\n':'';
-        const note=(marker+'\n[课程id '+courseId+']\n'+configuration+task.note).slice(0,5000);
+        const lesson=task.phase==='review'?null:byId[courseId]?.units[Number(task.unit_id.split('--')[1])]?.lesson_id;
+        const note=(marker+'\n[课程id '+courseId+']\n'+(lesson?'[讲次id '+lesson+']\n':'')+configuration+task.note).slice(0,5000);
         tasks.push({...task,note,evidence:'',state:'todo'});
       }
       const ids=await StaticSite.adoptTasks(tasks);
@@ -75,7 +76,16 @@
     throw Error('其他页面正在保存，请重试。');
   }
   async function updateTask(body){
-    return mutateTask(body,t=>{const metadata=t.note.split('\n').filter(x=>/^\[(个人路线|课程id)/.test(x)).join('\n');return {title:body.title,due:body.due,minutes:body.minutes,note:metadata+'\n'+(body.note||'')};});
+    return mutateTask(body,t=>{
+      const course=byId[courseOf(t)];
+      let metadata=t.note.split('\n').filter(x=>/^\[(个人路线|课程id|讲次id)/.test(x)).join('\n');
+      // Preserve a pre-upgrade planned lesson while its original title is available.
+      if(course&&!metadata.includes('[讲次id ')&&/^\[个人路线 [A-Za-z0-9-]+ \/ \d+\]/.test(t.note)){
+        const lesson=course.units.find(u=>t.title.startsWith(course.label+' · '+u.title+' · '))?.lesson_id;
+        if(lesson)metadata+='\n[讲次id '+lesson+']';
+      }
+      return {title:body.title,due:body.due,minutes:body.minutes,note:metadata+'\n'+(body.note||'')};
+    });
   }
   async function checkpoint(body){
     const s=await snapshot(),t=s.tasks.find(t=>routeOf(t)===body.routeId&&t.note.includes('[个人路线配置 '));

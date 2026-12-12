@@ -44,6 +44,13 @@
     root.querySelector('#lbb-workspace-dialog[open]')?.close();
     const url=new URL(location.href);url.hash=hash;
     history[replace?'replaceState':'pushState'](entry,'',url);navigationKey=hash;
+    updateStudyPosition(hash);
+  }
+  function updateStudyPosition(hash){
+    if(state.view!=='lesson')return;
+    selectedTrack=null;
+    rememberLesson(hash);
+    lessonFollowup();
   }
   function navigationSchedule(){
     if(!navigationReady||navigationRestoring||navigationQueued)return;
@@ -78,6 +85,7 @@
       render();
       if(p.kind==='robotics')rfAPI.setTab(p.tab);
       main.scrollTop=0;navigationKey=navigationHash(navigationLocation());
+      if(navigationReady)updateStudyPosition(navigationKey);
     }finally{navigationRestoring=false;}
     if(navigationReady&&location.hash!==navigationKey){navigationKey='';navigationCommit(true);}
   }
@@ -85,9 +93,14 @@
   go=function(view,course){const result=navigationOldGo(view,course);navigationSchedule();return result;};
   aidSetTab=function(tab){navigationOldTab(tab);navigationSchedule();};
   // Capture at the document, ahead of course handlers that stop propagation.
-  // The microtask observes the final tab/view, including keyboard tab changes.
-  document.addEventListener('click',event=>{if(root.contains(event.target))navigationSchedule();},true);
-  document.addEventListener('keydown',event=>{if(root.contains(event.target))navigationSchedule();},true);
+  // Robotics tab handlers run later on the host. Observe them after dispatch.
+  function scheduleAfterInput(event){
+    if(!root.contains(event.target))return;
+    if(event.target.closest('.rf-tabs'))setTimeout(navigationSchedule,0);
+    else navigationSchedule();
+  }
+  document.addEventListener('click',scheduleAfterInput,true);
+  document.addEventListener('keydown',scheduleAfterInput,true);
   addEventListener('popstate',()=>{
     const p=navigationParse(location.hash)||{view:'map'};navigationRestore(p,history.state);
   });

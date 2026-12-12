@@ -60,7 +60,7 @@ kbd{font-size:.71rem;color:var(--muted);background:var(--surface);border:1px sol
 .side-intro{padding:0 8px}.side-title{font-size:1rem;font-weight:750;letter-spacing:.015em}
 .count{font-family:var(--mono);font-size:.77rem;color:var(--muted);font-weight:570;border-radius:5px;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
 .start-btn{justify-content:flex-start;color:var(--blue);font-size:.86rem;font-weight:580;padding:9px 8px;margin:13px 0 12px;width:100%;border:1px solid var(--line);background:var(--surface)}
-.start-btn .ico:last-child{margin-left:auto}
+.start-btn .ico:last-child:not(:first-child){margin-left:auto}
 .group-tree{display:flex;flex-direction:column}
 .group{border-top:1px solid var(--line);padding:4px 0}
 .group-toggle{display:flex;gap:8px;align-items:center;width:100%;min-height:43px;padding:7px 7px;border-radius:6px;text-align:left;font-size:.91rem;font-weight:680}
